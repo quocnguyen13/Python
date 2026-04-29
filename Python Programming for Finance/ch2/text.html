@@ -1,0 +1,1300 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 8: Text Analytics &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/text';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Hyperparameter Tuning for Classification Models" href="hyper.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Chapter 2: Handling Panel Data with pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_brief.html">Chapter 3: Numerical Python with NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualisation.html">Chapter 4: Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_ts.html">Chapter 5: Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arima.html">Chapter 6: Timeseries Forecasting with ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ml.html">Chapter 7: Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 8: Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch2/text.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch2/text.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 8: Text Analytics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-of-basic-string-operations">Review of Basic String Operations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-case">Changing Case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#splitting-text">Splitting Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-whitespace">Removing Whitespace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-text">Joining Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-and-replacing-text">Finding and Replacing Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-unique-words">Finding Unique Words</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-regular-expressions">Introduction to Regular Expressions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-pattern-matching">Basic Pattern Matching</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#character-classes">Character Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quantifiers">Quantifiers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anchors">Anchors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-and-capturing">Grouping and Capturing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#special-characters-and-escaping">Special Characters and Escaping</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-text-data">Understanding Text Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-processing-text-with-nltk">Pre-processing Text with NLTK</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploratory-text-analytics">Exploratory Text Analytics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sentiment-analysis-using-nltk">Sentiment Analysis Using NLTK</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-of-basic-sentiment-analysis">Limitations of Basic Sentiment Analysis</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-8-text-analytics">
+<h1>Chapter 8: Text Analytics<a class="headerlink" href="#chapter-8-text-analytics" title="Link to this heading">#</a></h1>
+<p>Text analytics is the process of extracting meaningful information and patterns from unstructured textual data. It combines techniques from linguistics, statistics, and machine learning to convert text into structured data suitable for analysis. Text analytics plays a crucial role in various domains, helping to uncover insights, summarise large volumes of information, and support decision-making.</p>
+<p>In earlier sections, we explored some basic text processing operations on strings, such as <code class="docutils literal notranslate"><span class="pre">split</span></code>, <code class="docutils literal notranslate"><span class="pre">lower</span></code>, <code class="docutils literal notranslate"><span class="pre">upper</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span></code>, and <code class="docutils literal notranslate"><span class="pre">replace</span></code>. These simple yet powerful operations form the foundation of working with text in programming. Let us begin by reviewing some of these operations to solidify our understanding before moving on to more advanced techniques.</p>
+<section id="review-of-basic-string-operations">
+<h2>Review of Basic String Operations<a class="headerlink" href="#review-of-basic-string-operations" title="Link to this heading">#</a></h2>
+<p>Before we move to more advanced text analytics techniques, let us revisit some fundamental string operations in Python. These operations are essential tools for basic text processing and data cleaning tasks.</p>
+<section id="changing-case">
+<h3>Changing Case<a class="headerlink" href="#changing-case" title="Link to this heading">#</a></h3>
+<p>Python provides simple methods to change the case of strings, which is often useful in text standardisation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The Stock Market is Volatile&quot;</span>
+
+<span class="c1"># Convert to lowercase</span>
+<span class="n">lower_text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lower_text</span><span class="p">)</span>  <span class="c1"># Output: the stock market is volatile</span>
+
+<span class="c1"># Convert to uppercase</span>
+<span class="n">upper_text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">upper_text</span><span class="p">)</span>  <span class="c1"># Output: THE STOCK MARKET IS VOLATILE</span>
+
+<span class="c1"># Convert to title case</span>
+<span class="n">title_text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">title_text</span><span class="p">)</span>  <span class="c1"># Output: The Stock Market Is Volatile</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>the stock market is volatile
+THE STOCK MARKET IS VOLATILE
+The Stock Market Is Volatile
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="splitting-text">
+<h3>Splitting Text<a class="headerlink" href="#splitting-text" title="Link to this heading">#</a></h3>
+<p>Splitting a string into parts is one of the most common operations. The <code class="docutils literal notranslate"><span class="pre">split()</span></code> method can be used for this purpose, with the default delimiter being a space character. However, a custom delimiter can also be specified if needed. For example, splitting a comma-separated string requires setting the delimiter as a comma.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Split a string into words</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;The&#39;, &#39;Stock&#39;, &#39;Market&#39;, &#39;is&#39;, &#39;Volatile&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Below is an example of splitting a string with a different delimiter:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Split a comma-separated string</span>
+<span class="n">csv_text</span> <span class="o">=</span> <span class="s2">&quot;Stocks, Bonds, Real Estate, Commodities&quot;</span>
+<span class="n">items</span> <span class="o">=</span> <span class="n">csv_text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;Stocks&#39;, &#39;Bonds&#39;, &#39;Real Estate&#39;, &#39;Commodities&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Sometimes, text data spans multiple lines. The <code class="docutils literal notranslate"><span class="pre">splitlines()</span></code> method is useful for separating lines.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">multiline_text</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Stock prices fell today.</span>
+<span class="s2">Investors are worried about inflation.&quot;&quot;&quot;</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="n">multiline_text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;Stock prices fell today.&#39;, &#39;Investors are worried about inflation.&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="removing-whitespace">
+<h3>Removing Whitespace<a class="headerlink" href="#removing-whitespace" title="Link to this heading">#</a></h3>
+<p>Whitespace characters at the beginning or end of a string can cause issues during text processing. Python provides two useful methods for handling this: <code class="docutils literal notranslate"><span class="pre">strip()</span></code> and <code class="docutils literal notranslate"><span class="pre">rstrip()</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">strip()</span></code> method removes whitespace from both the beginning and the end of the string:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text_with_spaces</span> <span class="o">=</span> <span class="s2">&quot;   Stock prices fell today.   &quot;</span>
+<span class="n">cleaned_text</span> <span class="o">=</span> <span class="n">text_with_spaces</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cleaned_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Stock prices fell today.
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">rstrip()</span></code> method, on the other hand, only removes whitespace from the end of the string:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text_with_trailing_space</span> <span class="o">=</span> <span class="s2">&quot;Stock prices fell today.   &quot;</span>
+<span class="n">cleaned_text</span> <span class="o">=</span> <span class="n">text_with_trailing_space</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cleaned_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Stock prices fell today.
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text_with_space</span> <span class="o">=</span> <span class="s2">&quot;Stock prices fell today.   &quot;</span>
+<span class="n">cleaned_text</span> <span class="o">=</span> <span class="n">text_with_space</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cleaned_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Stock prices fell today.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="joining-text">
+<h3>Joining Text<a class="headerlink" href="#joining-text" title="Link to this heading">#</a></h3>
+<p>Conversely, after splitting a string into parts, you may want to join a list of words back into a single string. This can be done with <code class="docutils literal notranslate"><span class="pre">join()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Stock&#39;</span><span class="p">,</span> <span class="s1">&#39;prices&#39;</span><span class="p">,</span> <span class="s1">&#39;fell&#39;</span><span class="p">,</span> <span class="s1">&#39;today&#39;</span><span class="p">]</span>
+<span class="n">joined_text</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">joined_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Stock prices fell today
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">join()</span></code> method works by combining the elements of a list into a single string, using a specified delimiter. The delimiter, also known as the joiner, is the string placed between each pair of elements. In the earlier example, we used a space character as the joiner.</p>
+<p>You can choose different delimiters depending on the context. For example, joining words with a comma:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Stocks&#39;</span><span class="p">,</span> <span class="s1">&#39;Bonds&#39;</span><span class="p">,</span> <span class="s1">&#39;Real Estate&#39;</span><span class="p">,</span> <span class="s1">&#39;Commodities&#39;</span><span class="p">]</span>
+<span class="n">joined_text</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">joined_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Stocks, Bonds, Real Estate, Commodities
+</pre></div>
+</div>
+</div>
+</div>
+<p>Or joining words with a hyphen:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">joined_text</span> <span class="o">=</span> <span class="s2">&quot;-&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">joined_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Stocks-Bonds-Real Estate-Commodities
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="finding-and-replacing-text">
+<h3>Finding and Replacing Text<a class="headerlink" href="#finding-and-replacing-text" title="Link to this heading">#</a></h3>
+<p>You can search for the position of a substring using <code class="docutils literal notranslate"><span class="pre">find()</span></code> or <code class="docutils literal notranslate"><span class="pre">rfind()</span></code>. The <code class="docutils literal notranslate"><span class="pre">find()</span></code> method returns the first occurrence, while <code class="docutils literal notranslate"><span class="pre">rfind()</span></code> returns the last occurrence.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The market reacted strongly to the news.&quot;</span>
+
+<span class="n">first_position</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">&quot;market&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first_position</span><span class="p">)</span>
+
+<span class="n">last_position</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">&quot;the&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">last_position</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4
+31
+</pre></div>
+</div>
+</div>
+</div>
+<p>To replace a substring with another, use the <code class="docutils literal notranslate"><span class="pre">replace()</span></code> method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">updated_text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;market&quot;</span><span class="p">,</span> <span class="s2">&quot;economy&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">updated_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The economy reacted strongly to the news.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="finding-unique-words">
+<h3>Finding Unique Words<a class="headerlink" href="#finding-unique-words" title="Link to this heading">#</a></h3>
+<p>A set is a built-in Python data structure similar to a list or tuple but with two important differences: sets are unordered and cannot contain duplicate elements. Using a set, we can find the unique words in a string. This is useful for tasks such as vocabulary building and basic exploratory analysis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Stocks rose today but some stocks declined&quot;</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="n">unique_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">unique_words</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;but&#39;, &#39;some&#39;, &#39;stocks&#39;, &#39;declined&#39;, &#39;rose&#39;, &#39;today&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="introduction-to-regular-expressions">
+<h2>Introduction to Regular Expressions<a class="headerlink" href="#introduction-to-regular-expressions" title="Link to this heading">#</a></h2>
+<p>Regular expressions, or regex, are a powerful tool for identifying patterns in text. They enable flexible searching, matching, and manipulation of text data. Python provides support for regular expressions through the <code class="docutils literal notranslate"><span class="pre">re</span></code> module.</p>
+<section id="basic-pattern-matching">
+<h3>Basic Pattern Matching<a class="headerlink" href="#basic-pattern-matching" title="Link to this heading">#</a></h3>
+<p>At its simplest, a regular expression is a pattern that matches sequences of characters in a string.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The stock price increased by 10 percent.&quot;</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;stock&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found &#39;stock&#39; at position&quot;</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Found &#39;stock&#39; at position 4
+</pre></div>
+</div>
+</div>
+</div>
+<!-- TODO: details of the match object needs to be covered. such as .group(), .span(), .start(), and .end() -->
+<p>Here, the pattern <code class="docutils literal notranslate"><span class="pre">stock</span></code> searches for the word “stock” in the text.</p>
+</section>
+<section id="character-classes">
+<h3>Character Classes<a class="headerlink" href="#character-classes" title="Link to this heading">#</a></h3>
+<p>Character classes match any one of a set of characters. Square brackets `[]` define a character class.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[aeiou]&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;e&#39;, &#39;o&#39;, &#39;i&#39;, &#39;e&#39;, &#39;i&#39;, &#39;e&#39;, &#39;a&#39;, &#39;e&#39;, &#39;e&#39;, &#39;e&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<!-- TODO: finditer is also important if a match object is needed for all matches. -->
+<p>This finds all vowels in the text.</p>
+<p>Negating a character class is done by placing a caret `^` at the beginning of the brackets.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[^aeiou\s]&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;T&#39;,
+ &#39;h&#39;,
+ &#39;s&#39;,
+ &#39;t&#39;,
+ &#39;c&#39;,
+ &#39;k&#39;,
+ &#39;p&#39;,
+ &#39;r&#39;,
+ &#39;c&#39;,
+ &#39;n&#39;,
+ &#39;c&#39;,
+ &#39;r&#39;,
+ &#39;s&#39;,
+ &#39;d&#39;,
+ &#39;b&#39;,
+ &#39;y&#39;,
+ &#39;1&#39;,
+ &#39;0&#39;,
+ &#39;p&#39;,
+ &#39;r&#39;,
+ &#39;c&#39;,
+ &#39;n&#39;,
+ &#39;t&#39;,
+ &#39;.&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>This finds all characters that are not vowels or whitespace.</p>
+</section>
+<section id="quantifiers">
+<h3>Quantifiers<a class="headerlink" href="#quantifiers" title="Link to this heading">#</a></h3>
+<p>Quantifiers control how many times a part of a pattern must occur:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">*</span></code> matches zero or more repetitions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> matches one or more repetitions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">?</span></code> matches zero or one repetition.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">{n}</span></code> matches exactly n repetitions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">{n,}</span></code> matches n or more repetitions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">{n,m}</span></code> matches between n and m repetitions.</p></li>
+</ul>
+<p>Examples:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;o+&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\d</span><span class="si">{2}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;Year 2024&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;20&#39;, &#39;24&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="anchors">
+<h3>Anchors<a class="headerlink" href="#anchors" title="Link to this heading">#</a></h3>
+<p>Anchors match a position rather than a character.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">^</span></code> matches the beginning of a string.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$</span></code> matches the end of a string.</p></li>
+</ul>
+<p>Examples:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^The&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;percent\.$&quot;</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;re.Match object; span=(32, 40), match=&#39;percent.&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="grouping-and-capturing">
+<h3>Grouping and Capturing<a class="headerlink" href="#grouping-and-capturing" title="Link to this heading">#</a></h3>
+<p>Parentheses <code class="docutils literal notranslate"><span class="pre">()</span></code> are used to group parts of a pattern and capture matched sub-parts.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;(\d+) percent&quot;</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Captured number:&quot;</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Captured number: 10
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">(\d+)</span></code> captures one or more digits preceding the word “percent.”</p>
+</section>
+<section id="special-characters-and-escaping">
+<h3>Special Characters and Escaping<a class="headerlink" href="#special-characters-and-escaping" title="Link to this heading">#</a></h3>
+<p>Several characters have special meanings in regex. These include <code class="docutils literal notranslate"><span class="pre">.</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">?</span></code>, <code class="docutils literal notranslate"><span class="pre">(</span></code>, <code class="docutils literal notranslate"><span class="pre">)</span></code>, <code class="docutils literal notranslate"><span class="pre">[</span></code>, <code class="docutils literal notranslate"><span class="pre">]</span></code>, <code class="docutils literal notranslate"><span class="pre">{</span></code>, <code class="docutils literal notranslate"><span class="pre">}</span></code>, <code class="docutils literal notranslate"><span class="pre">|</span></code>, <code class="docutils literal notranslate"><span class="pre">\\</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code>, and <code class="docutils literal notranslate"><span class="pre">$</span></code>. To match these characters literally, they must be escaped using a backslash <code class="docutils literal notranslate"><span class="pre">\\</span></code>.</p>
+<p>Example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\.&quot;</span><span class="p">,</span> <span class="s2">&quot;Price increased by 10.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;re.Match object; span=(21, 22), match=&#39;.&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>This matches a literal period <code class="docutils literal notranslate"><span class="pre">.</span></code>.</p>
+</section>
+</section>
+<section id="understanding-text-data">
+<h2>Understanding Text Data<a class="headerlink" href="#understanding-text-data" title="Link to this heading">#</a></h2>
+<p>Text data differs from numerical data in several fundamental ways. It is inherently unstructured, often ambiguous, and susceptible to variations in format, spelling, and grammar. While basic string operations and regular expressions provide useful tools for simple text manipulations, they often fall short when dealing with the complexity of natural language. Patterns in real-world text are rarely regular or neatly structured, requiring more sophisticated approaches for effective processing and analysis.</p>
+<p>To move beyond the limitations of basic text handling, we turn to specialised libraries such as the Natural Language Toolkit (NLTK). While NLTK provides a comprehensive suite of tools for managing the complexities of human language – including tokenisation, stemming, and lemmatisation – it represents an earlier generation of natural language processing techniques. Today, large language models (LLMs), such as those based on transformer architectures, have become the state of the art in text analytics, offering remarkable abilities to understand, summarise, and generate human-like text.</p>
+<p>Despite their capabilities, LLMs come with higher computational costs and often require significant resources to deploy and fine-tune. In contrast, NLTK remains a highly practical and efficient tool for many common tasks where full semantic understanding is not necessary. It is particularly well suited for foundational learning and for scenarios where simpler text processing is sufficient. In the next sections, we will build on the foundations of basic text processing and explore how NLTK can help tackle more challenging, yet computationally manageable, text analytics problems.</p>
+<section id="pre-processing-text-with-nltk">
+<h3>Pre-processing Text with NLTK<a class="headerlink" href="#pre-processing-text-with-nltk" title="Link to this heading">#</a></h3>
+<p>The Natural Language Toolkit (NLTK) is one of the most widely used libraries for text processing in Python. It provides simple interfaces for many standard tasks in natural language processing.</p>
+<p>Before we can fully utilise NLTK, we must first ensure it is installed and that necessary datasets are downloaded. If you have not already done so, you can install the package and download all standard NLTK resources using:</p>
+<div class="cell tag_remove-output docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">nltk</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;all&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>This command will open an interactive window allowing you to download corpora, tokenisers, stemmers, and other useful components. For lighter installations, you can selectively download only what you need.</p>
+<p>One of the first steps in text analysis is tokenisation, which involves splitting text into smaller units such as words or sentences. NLTK provides convenient functions for both levels of tokenisation:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk.tokenize</span> <span class="kn">import</span> <span class="n">word_tokenize</span><span class="p">,</span> <span class="n">sent_tokenize</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Stock prices soared after the announcement. The company reported strong earnings.&quot;</span>
+
+<span class="c1"># Sentence tokenisation</span>
+<span class="n">sentences</span> <span class="o">=</span> <span class="n">sent_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sentences</span><span class="p">)</span>
+
+<span class="c1"># Word tokenisation</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">word_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;Stock prices soared after the announcement.&#39;, &#39;The company reported strong earnings.&#39;]
+[&#39;Stock&#39;, &#39;prices&#39;, &#39;soared&#39;, &#39;after&#39;, &#39;the&#39;, &#39;announcement&#39;, &#39;.&#39;, &#39;The&#39;, &#39;company&#39;, &#39;reported&#39;, &#39;strong&#39;, &#39;earnings&#39;, &#39;.&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Once tokenised, text often needs to be cleaned. Common cleaning steps include converting all words to lowercase, removing punctuation, and filtering out common words known as stopwords. In natural language processing, stopwords are common words such as ‘the’, ‘is’, ‘in’, and ‘of’ that often carry little meaning and are typically removed from text before analysis. NLTK provides a list of standard English stopwords, which can be customised or replaced with domain-specific lists if needed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk.corpus</span> <span class="kn">import</span> <span class="n">stopwords</span>
+<span class="kn">import</span> <span class="nn">string</span>
+
+<span class="n">stop_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">stopwords</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="s1">&#39;english&#39;</span><span class="p">))</span>
+<span class="n">cleaned_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stop_words</span> <span class="ow">and</span> <span class="n">w</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">string</span><span class="o">.</span><span class="n">punctuation</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cleaned_words</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;stock&#39;, &#39;prices&#39;, &#39;soared&#39;, &#39;announcement&#39;, &#39;company&#39;, &#39;reported&#39;, &#39;strong&#39;, &#39;earnings&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Two additional important concepts in pre-processing are stemming and lemmatisation. Both techniques aim to reduce words to a simpler form but do so in different ways.</p>
+<p>Stemming reduces a word to its root form by removing common suffixes. This process is often crude, as it simply chops off recognised endings without considering the actual meaning of the word. For example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk.stem</span> <span class="kn">import</span> <span class="n">PorterStemmer</span>
+
+<span class="n">stemmer</span> <span class="o">=</span> <span class="n">PorterStemmer</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="s2">&quot;running&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="s2">&quot;investment&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="s2">&quot;better&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>run
+invest
+better
+</pre></div>
+</div>
+</div>
+</div>
+<p>While stemming is fast and easy to apply, it can produce words that are not actual dictionary words.</p>
+<p>Lemmatisation, by contrast, uses a vocabulary and morphological analysis to return the base or dictionary form of a word, known as the lemma. It typically requires knowledge of the part of speech to produce accurate results. For example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk.stem</span> <span class="kn">import</span> <span class="n">WordNetLemmatizer</span>
+
+<span class="n">lemmatizer</span> <span class="o">=</span> <span class="n">WordNetLemmatizer</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lemmatizer</span><span class="o">.</span><span class="n">lemmatize</span><span class="p">(</span><span class="s2">&quot;running&quot;</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">&quot;v&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lemmatizer</span><span class="o">.</span><span class="n">lemmatize</span><span class="p">(</span><span class="s2">&quot;investment&quot;</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">&quot;n&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lemmatizer</span><span class="o">.</span><span class="n">lemmatize</span><span class="p">(</span><span class="s2">&quot;better&quot;</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>run
+investment
+good
+</pre></div>
+</div>
+</div>
+</div>
+<p>Lemmatisation tends to produce more accurate and meaningful results than stemming, particularly when analysing text where nuances in meaning matter. In finance, where precision is crucial, lemmatisation is often preferred over stemming.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">pos</span></code> parameter in the <code class="docutils literal notranslate"><span class="pre">lemmatize</span></code> function specifies the part of speech of the word. Providing the correct part of speech helps the lemmatiser produce more accurate results. Common values for the <code class="docutils literal notranslate"><span class="pre">pos</span></code> parameter include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span></code> for nouns</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">v</span></code> for verbs</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span></code> for adjectives</p></li>
+</ul>
+<p>If no part of speech is specified, the default is noun (<code class="docutils literal notranslate"><span class="pre">n</span></code>). Specifying the part of speech is important because words may have different lemmas depending on their grammatical role. For example, “better” as an adjective is lemmatised to “good”, but without specifying the correct part of speech, it may not be accurately processed.</p>
+</section>
+<section id="exploratory-text-analytics">
+<h3>Exploratory Text Analytics<a class="headerlink" href="#exploratory-text-analytics" title="Link to this heading">#</a></h3>
+<p>Once the text has been pre-processed, exploratory analysis can begin. A simple and powerful method is to examine word frequencies. NLTK’s <code class="docutils literal notranslate"><span class="pre">FreqDist</span></code> class can be used to identify the most common words in a corpus.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk</span> <span class="kn">import</span> <span class="n">FreqDist</span>
+
+<span class="n">fdist</span> <span class="o">=</span> <span class="n">FreqDist</span><span class="p">(</span><span class="n">cleaned_words</span><span class="p">)</span>
+<span class="n">fdist</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[(&#39;stock&#39;, 1),
+ (&#39;prices&#39;, 1),
+ (&#39;soared&#39;, 1),
+ (&#39;announcement&#39;, 1),
+ (&#39;company&#39;, 1),
+ (&#39;reported&#39;, 1),
+ (&#39;strong&#39;, 1),
+ (&#39;earnings&#39;, 1)]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Analysing common bigrams and trigrams, which are pairs or triplets of consecutive words, is also particularly useful in finance. Financial documents frequently contain significant multi-word expressions such as “interest rate” or “market risk.”</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk</span> <span class="kn">import</span> <span class="n">bigrams</span><span class="p">,</span> <span class="n">trigrams</span>
+
+<span class="n">bigrams_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">bigrams</span><span class="p">(</span><span class="n">cleaned_words</span><span class="p">))</span>
+<span class="n">trigrams_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">trigrams</span><span class="p">(</span><span class="n">cleaned_words</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">bigrams_list</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">trigrams_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[(&#39;stock&#39;, &#39;prices&#39;), (&#39;prices&#39;, &#39;soared&#39;), (&#39;soared&#39;, &#39;announcement&#39;), (&#39;announcement&#39;, &#39;company&#39;), (&#39;company&#39;, &#39;reported&#39;), (&#39;reported&#39;, &#39;strong&#39;), (&#39;strong&#39;, &#39;earnings&#39;)]
+[(&#39;stock&#39;, &#39;prices&#39;, &#39;soared&#39;), (&#39;prices&#39;, &#39;soared&#39;, &#39;announcement&#39;), (&#39;soared&#39;, &#39;announcement&#39;, &#39;company&#39;), (&#39;announcement&#39;, &#39;company&#39;, &#39;reported&#39;), (&#39;company&#39;, &#39;reported&#39;, &#39;strong&#39;), (&#39;reported&#39;, &#39;strong&#39;, &#39;earnings&#39;)]
+</pre></div>
+</div>
+</div>
+</div>
+<p>These analyses provide a quick insight into dominant themes and topics within a text corpus.</p>
+<!-- 
+## Representing Text Numerically
+
+Machine learning models require numerical input, making it necessary to represent text data numerically. The simplest approach is the Bag of Words model, which counts the occurrences of each word in a document.
+
+Another approach is Term Frequency-Inverse Document Frequency (TF-IDF), which weighs words not just by their frequency in a document but also by how rare they are across a collection of documents. Although TF-IDF will be covered more fully in later chapters, introducing the idea at this stage helps students appreciate that not all words contribute equally to the meaning of a document.
+
+## Sentiment Analysis in Finance
+
+Sentiment analysis involves determining the emotional tone behind a body of text. In finance, sentiment analysis is particularly useful for predicting market movements based on news articles, earnings call transcripts, or social media posts.
+
+A common method for performing sentiment analysis is using a lexicon-based approach. This involves scoring a piece of text based on the presence of positive and negative words. General sentiment lexicons like VADER (Valence Aware Dictionary and sEntiment Reasoner) are available, but in finance, domain-specific resources provide more accurate insights. One of the most commonly used finance-specific resources is the Loughran-McDonald sentiment word list, which categorises words into positive, negative, uncertainty, litigious, strong modal, and weak modal categories.
+
+Here is an example using a simple rule-based approach for sentiment scoring:
+
+```python
+positive_words = ['gain', 'growth', 'positive', 'profit']
+negative_words = ['loss', 'decline', 'negative', 'debt']
+
+text = "The company's profit showed significant growth despite rising debt."
+words = word_tokenize(text.lower())
+
+positive_score = sum(1 for word in words if word in positive_words)
+negative_score = sum(1 for word in words if word in negative_words)
+
+sentiment = 'Positive' if positive_score > negative_score else 'Negative' if negative_score > positive_score else 'Neutral'
+print(sentiment)
+```
+
+This approach can be expanded by weighting words differently or accounting for negations and modifiers. More sophisticated sentiment analysis can be performed using machine learning models trained on labelled datasets, a topic that will be discussed in later chapters.
+
+It is important to note that financial sentiment analysis differs from general sentiment analysis. For example, the word "liability" is negative in finance but neutral or even positive in everyday English depending on context. Therefore, using finance-specific lexicons or training models on financial text is critical.
+
+## Moving Beyond NLTK
+
+While NLTK provides an excellent foundation for learning text processing, more advanced tasks often require additional libraries. For example, scikit-learn can be used for building text classification models. Specialized tools such as VADER, TextBlob, or even transformers from Hugging Face's library allow users to access powerful pre-trained models.
+
+In addition, other packages such as spaCy offer faster tokenisation and advanced features like named entity recognition, which can be valuable for extracting company names, dates, or monetary amounts from financial documents. -->
+</section>
+<section id="sentiment-analysis-using-nltk">
+<h3>Sentiment Analysis Using NLTK<a class="headerlink" href="#sentiment-analysis-using-nltk" title="Link to this heading">#</a></h3>
+<p>Sentiment analysis is a technique used to determine the emotional tone conveyed by a piece of text, often classifying it as positive, negative, or neutral. Although more sophisticated methods exist today, NLTK provides accessible tools to perform basic sentiment analysis suitable for many applications.</p>
+<p>One popular tool integrated into NLTK is VADER (Valence Aware Dictionary and sEntiment Reasoner). VADER is specifically designed to perform well on text from social media and short communications but can also be adapted to longer financial texts. It uses a lexicon-based approach, associating words with sentiment scores and accounting for factors such as punctuation, capitalisation, and degree modifiers (e.g., “very good” vs. “good”).</p>
+<p>To use VADER with NLTK:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">nltk.sentiment</span> <span class="kn">import</span> <span class="n">SentimentIntensityAnalyzer</span>
+
+<span class="c1"># Create the sentiment analyser</span>
+<span class="n">sia</span> <span class="o">=</span> <span class="n">SentimentIntensityAnalyzer</span><span class="p">()</span>
+
+<span class="c1"># Example text</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The company&#39;s earnings growth exceeded expectations, but concerns remain about rising debt.&quot;</span>
+
+<span class="c1"># Calculate sentiment scores</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">sia</span><span class="o">.</span><span class="n">polarity_scores</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;neg&#39;: 0.216, &#39;neu&#39;: 0.664, &#39;pos&#39;: 0.12, &#39;compound&#39;: -0.3506}
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">polarity_scores</span></code> function returns a dictionary with four values:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">neg</span></code>: proportion of the text that is negative</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">neu</span></code>: proportion that is neutral</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code>: proportion that is positive</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compound</span></code>: a single score that summarises the overall sentiment</p></li>
+</ul>
+<p>Typically, the <code class="docutils literal notranslate"><span class="pre">compound</span></code> score is used to classify sentiment:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compound_score</span> <span class="o">=</span> <span class="n">scores</span><span class="p">[</span><span class="s1">&#39;compound&#39;</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">compound_score</span> <span class="o">&gt;=</span> <span class="mf">0.05</span><span class="p">:</span>
+    <span class="n">sentiment</span> <span class="o">=</span> <span class="s1">&#39;Positive&#39;</span>
+<span class="k">elif</span> <span class="n">compound_score</span> <span class="o">&lt;=</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">:</span>
+    <span class="n">sentiment</span> <span class="o">=</span> <span class="s1">&#39;Negative&#39;</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">sentiment</span> <span class="o">=</span> <span class="s1">&#39;Neutral&#39;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sentiment</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Negative
+</pre></div>
+</div>
+</div>
+</div>
+<p>This approach provides a quick and interpretable way to estimate sentiment without requiring labelled training data. It is particularly useful when fast, lightweight analysis is needed.</p>
+<!-- ### Loughran-McDonald Lexicon and FinText
+
+While general sentiment analysis tools like VADER perform well on everyday text, they often fall short when dealing with the specialised language used in finance. Financial documents such as annual reports, earnings calls, and regulatory filings use words differently from general English. For example, a word like "liability" might be neutral in common usage but carries a strong negative connotation in financial texts.
+
+To address these challenges, researchers developed the *Loughran-McDonald* sentiment word list, which categorises words specifically for financial contexts. It includes categories such as positive, negative, uncertainty, litigious, strong modal, and weak modal words.
+
+Rather than manually downloading and handling these lists, we can access them easily in Python using the `fintext` library. `fintext` is a specialised package that provides finance-specific lexicons and datasets for text analytics.
+
+Let's now install the `fintext` package in Jypyter Notebook:
+
+```{code-cell} ipython3
+:tags: [remove-output]
+!pip install fintext
+```
+
+We can now access the lexicon and use it for simple sentiment analysis:
+
+```{code-cell} ipython3
+from fintext import load_loughran_mcdonald
+from nltk.tokenize import word_tokenize
+
+# Load the Loughran-McDonald sentiment categories
+lm_dict = load_loughran_mcdonald()
+positive_words = lm_dict['positive']
+negative_words = lm_dict['negative']
+
+# Example text
+text = "The company's earnings growth exceeded expectations, but debt levels remain high."
+words = word_tokenize(text.lower())
+
+# Score the text
+positive_score = sum(1 for word in words if word in positive_words)
+negative_score = sum(1 for word in words if word in negative_words)
+
+# Classify the sentiment
+if positive_score > negative_score:
+    sentiment = 'Positive'
+elif negative_score > positive_score:
+    sentiment = 'Negative'
+else:
+    sentiment = 'Neutral'
+
+print(f"Sentiment: {sentiment}")
+```
+
+Using FinText simplifies financial sentiment analysis by providing immediate access to well-curated, domain-specific resources. Although this method is rule-based and relatively simple compared to machine learning models, it provides a strong and interpretable foundation for financial text analytics. -->
+</section>
+<section id="limitations-of-basic-sentiment-analysis">
+<h3>Limitations of Basic Sentiment Analysis<a class="headerlink" href="#limitations-of-basic-sentiment-analysis" title="Link to this heading">#</a></h3>
+<p>While NLTK provides an accessible and efficient set of tools for foundational text analytics tasks, it also has important limitations. Its rule-based methods are well suited to simpler processing tasks but often fall short when dealing with the complexity, ambiguity, and nuance present in real-world text. Today, large language models (LLMs) represent the state of the art in text analytics. These models, built using deep learning techniques, are capable of understanding context, generating human-like text, and performing sophisticated analysis far beyond what traditional methods can achieve.</p>
+<p>One widely used deep learning model is <em>BERT</em> (Bidirectional Encoder Representations from Transformers), which reads text bidirectionally to understand the meaning of words in context. Specialised versions such as <em>FinBERT</em>, trained specifically on financial documents, have been developed to improve performance on tasks like sentiment analysis in finance. These models typically require the use of deep learning frameworks such as <em>PyTorch</em> or <em>TensorFlow</em>, and gaining familiarity with these tools opens the door to working with more powerful models. Readers interested in exploring modern approaches to text analytics may wish to look into models like FinBERT, <em>FinancialBERT</em>, or finance-adapted versions of <em>RoBERTa</em> and <em>DeBERTa</em>, many of which are accessible through libraries such as Hugging Face’s Transformers. In later chapters, we will discuss the fundamentals of deep learning, laying the groundwork for understanding and using these advanced methods.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="hyper.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Hyperparameter Tuning for Classification Models</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-of-basic-string-operations">Review of Basic String Operations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-case">Changing Case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#splitting-text">Splitting Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-whitespace">Removing Whitespace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-text">Joining Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-and-replacing-text">Finding and Replacing Text</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-unique-words">Finding Unique Words</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-regular-expressions">Introduction to Regular Expressions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-pattern-matching">Basic Pattern Matching</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#character-classes">Character Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quantifiers">Quantifiers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anchors">Anchors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-and-capturing">Grouping and Capturing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#special-characters-and-escaping">Special Characters and Escaping</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-text-data">Understanding Text Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-processing-text-with-nltk">Pre-processing Text with NLTK</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exploratory-text-analytics">Exploratory Text Analytics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sentiment-analysis-using-nltk">Sentiment Analysis Using NLTK</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-of-basic-sentiment-analysis">Limitations of Basic Sentiment Analysis</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Aggregating and Transforming Data with Pandas &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/pandas-agg';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Introduction to Pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_brief.html">Introduction to NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualisation.html"><strong>Introduction to Plotting with Matplotlib</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_ts.html">Essentials of Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arima.html">Introduction to ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ml.html">Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch2/pandas-agg.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch2/pandas-agg.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Aggregating and Transforming Data with Pandas</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-and-aggregation">Grouping and Aggregation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-data-with-groupby">Grouping Data with <code class="docutils literal notranslate"><span class="pre">groupby()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-by-a-single-column">Grouping by a Single Column</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-grouping-by-multiple-columns">Example: Grouping by Multiple Columns</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-by-multiple-columns-with-multiple-keys">Grouping by Multiple Columns with Multiple Keys</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-useful-groupby-functions">Other Useful Groupby Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#find-top-and-bottom-values">Find Top and Bottom Values</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-multiple-aggregations">Applying Multiple Aggregations</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-different-functions-to-different-columns">Applying Different Functions to Different Columns</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-apply-to-apply-custom-logic">Using <code class="docutils literal notranslate"><span class="pre">apply()</span></code> to Apply Custom Logic</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-to-rows">Apply to Rows</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-and-ranking">Sorting and Ranking</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-data">Sorting Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ranking-data">Ranking Data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reshaping-data">Reshaping Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concatenating-data">Concatenating Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stacking-and-unstacking">Stacking and Unstacking</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#melting-and-pivoting-data">Melting and Pivoting Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#melting-data">Melting Data</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pivoting-data">Pivoting Data</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pivot-table">Pivot Table</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-date-and-time-data">Working with Date and Time Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-to-datetime">Converting to DateTime</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregating-by-date">Aggregating by Date</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-first-and-last-date">Finding the First and Last Date</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-offsets">Using Offsets</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="aggregating-and-transforming-data-with-pandas">
+<h1>Aggregating and Transforming Data with Pandas<a class="headerlink" href="#aggregating-and-transforming-data-with-pandas" title="Link to this heading">#</a></h1>
+<p>In this section, we will explore advanced data manipulation and transformation techniques using the <code class="docutils literal notranslate"><span class="pre">supermarket_sales.csv</span></code> dataset. We will cover essential operations like grouping, aggregation, applying custom functions, sorting, ranking, reshaping, and working with date and time data. These techniques are widely used in business and financial analysis to summarize data, detect patterns, and generate insights efficiently.</p>
+<p>We will cover the following key functions and techniques:</p>
+<ul class="simple">
+<li><p>Grouping and Aggregation (<code class="docutils literal notranslate"><span class="pre">groupby</span></code>, <code class="docutils literal notranslate"><span class="pre">agg</span></code>, <code class="docutils literal notranslate"><span class="pre">apply</span></code>)</p></li>
+<li><p>Sorting and Ranking (<code class="docutils literal notranslate"><span class="pre">sort_values</span></code>, <code class="docutils literal notranslate"><span class="pre">rank</span></code>)</p></li>
+<li><p>Reshaping Data (<code class="docutils literal notranslate"><span class="pre">stack</span></code>, <code class="docutils literal notranslate"><span class="pre">unstack</span></code>, <code class="docutils literal notranslate"><span class="pre">melt</span></code>, <code class="docutils literal notranslate"><span class="pre">concat</span></code>)</p></li>
+<li><p>Working with Date and Time Data (<code class="docutils literal notranslate"><span class="pre">pd.to_datetime</span></code>, <code class="docutils literal notranslate"><span class="pre">pd.DateOffset</span></code>)</p></li>
+</ul>
+<section id="grouping-and-aggregation">
+<h2>Grouping and Aggregation<a class="headerlink" href="#grouping-and-aggregation" title="Link to this heading">#</a></h2>
+<p>When working with large datasets, it is often necessary to summarize and analyze data efficiently. Summarizing data allows us to identify patterns, detect anomalies, and understand key business metrics such as sales performance or customer behaviour. Aggregation functions help in condensing large volumes of data into meaningful summaries.</p>
+<p>Pandas provides several powerful aggregation functions to compute summary statistics directly from a DataFrame. Some of these functions have already been introduced in earlier sections, but here we will explore how to use them more effectively in combination with other aggregation methods.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mean()</span></code> – Computes the average value within a column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sum()</span></code> – Computes the total value within a column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min()</span></code> and <code class="docutils literal notranslate"><span class="pre">max()</span></code> – Find the minimum and maximum values within a column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std()</span></code> – Computes the standard deviation within a column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">count()</span></code> – Counts the number of non-null entries within a column.</p></li>
+</ul>
+<p>Understanding how to efficiently apply these functions to different types of data is essential for deriving insights and making data-driven decisions.</p>
+<section id="grouping-data-with-groupby">
+<h3>Grouping Data with <code class="docutils literal notranslate"><span class="pre">groupby()</span></code><a class="headerlink" href="#grouping-data-with-groupby" title="Link to this heading">#</a></h3>
+<p>When working with large datasets, it’s often necessary to group data based on specific categories and compute summary statistics to understand patterns and trends. The <code class="docutils literal notranslate"><span class="pre">groupby()</span></code> function in pandas allows you to group data by one or more columns and apply aggregation functions such as <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>, and others to summarize the data within each group.</p>
+<section id="grouping-by-a-single-column">
+<h4>Grouping by a Single Column<a class="headerlink" href="#grouping-by-a-single-column" title="Link to this heading">#</a></h4>
+<p>In this example, we aim to calculate the average total sales for each payment type. This helps us understand how different payment methods contribute to overall sales. The code achieves this by grouping the data by the <code class="docutils literal notranslate"><span class="pre">payment</span></code> column, applying the <code class="docutils literal notranslate"><span class="pre">mean()</span></code> function to the <code class="docutils literal notranslate"><span class="pre">total</span></code> column within each group (payment), and returning a summary DataFrame showing the average total sales per payment type. This is useful when analyzing customer preferences and identifying which payment methods generate higher average sales.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Group by payment type and calculate the mean total</span>
+<span class="n">mean_total_per_payment</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mean_total_per_payment</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="example-grouping-by-multiple-columns">
+<h4>Example: Grouping by Multiple Columns<a class="headerlink" href="#example-grouping-by-multiple-columns" title="Link to this heading">#</a></h4>
+<p>In this example, we aim to calculate the average total and quantity for each payment type. This helps us understand how different payment methods and product quantities are related to overall sales. The code groups the data by the <code class="docutils literal notranslate"><span class="pre">payment</span></code> column and then calculates the average for both <code class="docutils literal notranslate"><span class="pre">total</span></code> and <code class="docutils literal notranslate"><span class="pre">quantity</span></code> columns within each group using the <code class="docutils literal notranslate"><span class="pre">mean()</span></code> function. This creates a summary DataFrame that shows the average total and quantity per payment type, helping us understand how different payment methods and product quantities contribute to overall sales. This approach is useful when comparing performance across different categories or identifying patterns in customer behaviour.</p>
+<p>We can aggregate across multiple columns by specifying a list of column names in the DataFrame within double square brackets <code class="docutils literal notranslate"><span class="pre">[[</span> <span class="pre">]]</span></code>. This allows us to compute different aggregate statistics for multiple columns simultaneously, which is useful when analyzing relationships between different metrics within the same group.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Group by payment type and calculate the mean total and quantity</span>
+<span class="n">mean_total_quantity_per_payment</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)[[</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="s1">&#39;quantity&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mean_total_quantity_per_payment</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="grouping-by-multiple-columns-with-multiple-keys">
+<h4>Grouping by Multiple Columns with Multiple Keys<a class="headerlink" href="#grouping-by-multiple-columns-with-multiple-keys" title="Link to this heading">#</a></h4>
+<p>In this example, we aim to calculate the average total and quantity for each combination of city and payment type. Grouping by two keys allows us to examine how sales and quantity vary across different cities and payment methods.</p>
+<p>We can achieves this by grouping the data by the <code class="docutils literal notranslate"><span class="pre">city</span></code> and <code class="docutils literal notranslate"><span class="pre">payment</span></code> columns, applying the <code class="docutils literal notranslate"><span class="pre">mean()</span></code> function to the <code class="docutils literal notranslate"><span class="pre">total</span></code> and <code class="docutils literal notranslate"><span class="pre">quantity</span></code> columns within each group, and returning a summary DataFrame that shows the average total and quantity for each city and payment type.</p>
+<p>This approach allows for more granular analysis and helps in identifying performance variations across different regions and payment methods.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Group by city and payment type</span>
+<span class="n">mean_total_quantity_per_city_payment</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">&#39;city&#39;</span><span class="p">,</span> <span class="s1">&#39;payment&#39;</span><span class="p">])[[</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="s1">&#39;quantity&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mean_total_quantity_per_city_payment</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="other-useful-groupby-functions">
+<h3>Other Useful Groupby Functions<a class="headerlink" href="#other-useful-groupby-functions" title="Link to this heading">#</a></h3>
+<p>We are not limited to just the <code class="docutils literal notranslate"><span class="pre">mean()</span></code> function; we can apply other aggregation functions such as <code class="docutils literal notranslate"><span class="pre">sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">min()</span></code>, <code class="docutils literal notranslate"><span class="pre">max()</span></code>, <code class="docutils literal notranslate"><span class="pre">count()</span></code>, or even chain them with other useful functions such as the <code class="docutils literal notranslate"><span class="pre">idxmax()</span></code> and <code class="docutils literal notranslate"><span class="pre">idxmin()</span></code> functions. These functions are particularly useful when identifying the index (or label) of the row with the maximum or minimum value within a group. This can help in finding the top or bottom-performing categories or products.</p>
+<p>In the following example, we aim to identify the branch with the highest and lowest total sales. This is useful for understanding which branches are performing well and which ones may need attention. The code achieves this by grouping the data by the <code class="docutils literal notranslate"><span class="pre">branch</span></code> column, calculating the total sales within each branch using <code class="docutils literal notranslate"><span class="pre">sum()</span></code>, and finally using <code class="docutils literal notranslate"><span class="pre">idxmax()</span></code> or <code class="docutils literal notranslate"><span class="pre">idxmin()</span></code> to return the branch with the highest and lowest total sales, respectively.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Find the branch with the highest total sales</span>
+<span class="n">best_branch</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;branch&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">best_branch</span><span class="p">)</span>
+
+<span class="c1"># Find the branch with the lowest total sales</span>
+<span class="n">worst_branch</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;branch&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">worst_branch</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="find-top-and-bottom-values">
+<h4>Find Top and Bottom Values<a class="headerlink" href="#find-top-and-bottom-values" title="Link to this heading">#</a></h4>
+<p>Often, we need to identify the highest and lowest performing categories or products within a dataset. This is useful for understanding which areas are driving performance and which ones may require further attention.</p>
+<p>In this example, we aim to find the top and bottom two product lines by total sales. This helps in identifying the best and worst-performing product lines based on sales volume.</p>
+<p>We can achieves this by grouping the data by the <code class="docutils literal notranslate"><span class="pre">product_line</span></code> column, calculating the total sales for each product line using <code class="docutils literal notranslate"><span class="pre">sum()</span></code>, and finally using <code class="docutils literal notranslate"><span class="pre">nlargest(2)</span></code> or <code class="docutils literal notranslate"><span class="pre">nsmallest(2)</span></code> to return the top and bottom two product lines with the lowest total sales.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Top 2 product lines by total sales</span>
+<span class="n">top_product_lines</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;product_line&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">top_product_lines</span><span class="p">)</span>
+
+<span class="c1"># Bottom 2 product lines by total sales</span>
+<span class="n">bottom_product_lines</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;product_line&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">nsmallest</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bottom_product_lines</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="applying-multiple-aggregations">
+<h3>Applying Multiple Aggregations<a class="headerlink" href="#applying-multiple-aggregations" title="Link to this heading">#</a></h3>
+<p>There are scenarios where we would like to apply multiple aggregation functions at once or use different functions for different columns of data. The agg() function allows us to achieve this flexibility by defining multiple aggregation functions or applying custom logic to individual columns.</p>
+<p>In the example below, we calculate the mean and standard deviation of total sales for each payment type using the <code class="docutils literal notranslate"><span class="pre">agg()</span></code> function by passing a list of functions we want to apply. The <code class="docutils literal notranslate"><span class="pre">agg()</span></code> function recognizes a wide range of common aggregation functions by their string names (e.g., <code class="docutils literal notranslate"><span class="pre">'mean'</span></code>, <code class="docutils literal notranslate"><span class="pre">'sum'</span></code>, <code class="docutils literal notranslate"><span class="pre">'count'</span></code>) or by providing a function handle (e.g., <code class="docutils literal notranslate"><span class="pre">np.sum</span></code>, <code class="docutils literal notranslate"><span class="pre">np.mean</span></code>) from the NumPy module.</p>
+<p>This allows us to combine different aggregation functions within the same operation, giving greater flexibility when analyzing complex datasets.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Apply multiple aggregation functions</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+<section id="applying-different-functions-to-different-columns">
+<h4>Applying Different Functions to Different Columns<a class="headerlink" href="#applying-different-functions-to-different-columns" title="Link to this heading">#</a></h4>
+<p>We can also pass a dictionary to the <code class="docutils literal notranslate"><span class="pre">agg()</span></code> function to apply different aggregation functions to different columns simultaneously. The dictionary is structured as follows:</p>
+<ul class="simple">
+<li><p><strong>Keys</strong> – Represent the column names on which the aggregation functions should be applied.</p></li>
+<li><p><strong>Values</strong> – Represent the aggregation functions to apply. These can be passed as string names (e.g., <code class="docutils literal notranslate"><span class="pre">'mean'</span></code>, <code class="docutils literal notranslate"><span class="pre">'max'</span></code>) or as function handles (e.g., <code class="docutils literal notranslate"><span class="pre">np.mean</span></code>, <code class="docutils literal notranslate"><span class="pre">np.sum</span></code>).</p></li>
+</ul>
+<p>This allows for greater flexibility when summarizing data since you can compute different statistics for different columns at the same time.</p>
+<p>In the example below, we calculate the mean of the <code class="docutils literal notranslate"><span class="pre">total</span></code> column and the maximum of the <code class="docutils literal notranslate"><span class="pre">quantity</span></code> column:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Apply different functions to different columns</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s1">&#39;total&#39;</span><span class="p">:</span> <span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;quantity&#39;</span><span class="p">:</span> <span class="s1">&#39;max&#39;</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>You can also apply multiple functions to the same column by passing a list of functions as the value:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Apply multiple functions to different columns</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s1">&#39;total&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">],</span> <span class="s1">&#39;quantity&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">]})</span>
+</pre></div>
+</div>
+<p>We can also use functions from the <code class="docutils literal notranslate"><span class="pre">numpy</span></code> library or define custom aggregation functions using <code class="docutils literal notranslate"><span class="pre">lambda</span></code> expressions within the <code class="docutils literal notranslate"><span class="pre">agg()</span></code> function. Using <code class="docutils literal notranslate"><span class="pre">numpy</span></code> functions allows you to leverage a wide range of mathematical operations directly within the aggregation step. For example, <code class="docutils literal notranslate"><span class="pre">np.median</span></code> can be used to compute the median value alongside other functions like <code class="docutils literal notranslate"><span class="pre">mean</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="c1"># Calculate mean and median of total sales by payment type</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>You can also use <code class="docutils literal notranslate"><span class="pre">lambda</span></code> functions to define custom aggregation logic. This allows for greater flexibility when you need to calculate metrics that are not directly supported by built-in functions. For example, to compute the spread (difference between max and min):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate the spread (max - min) of total sales by payment type</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;payment&#39;</span><span class="p">)[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>This flexibility enables you to combine both standard and custom aggregation functions to analyze data more effectively.</p>
+</section>
+</section>
+<section id="using-apply-to-apply-custom-logic">
+<h3>Using <code class="docutils literal notranslate"><span class="pre">apply()</span></code> to Apply Custom Logic<a class="headerlink" href="#using-apply-to-apply-custom-logic" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">apply()</span></code> function is a powerful tool that allows us to apply custom functions to each row or column of a DataFrame. It is particularly useful when:</p>
+<ul class="simple">
+<li><p>Built-in aggregation functions (mean, sum, min, etc.) aren’t enough.</p></li>
+<li><p>You need to apply a complex or custom transformation.</p></li>
+<li><p>You want row- or column-wise computations.</p></li>
+<li><p>You need to manipulate data based on conditional logic.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">apply()</span></code> gives you the flexibility to define any logic you want and apply it across the entire DataFrame or a specific row/column. This makes it an essential tool for handling complex data transformations.</p>
+<p>In the example below, we aim to categorize sales into high, medium, and low categories based on their value. This helps in understanding the distribution of sales and identifying high-performing and low-performing transactions.</p>
+<p>To achieve this, we define a custom function <code class="docutils literal notranslate"><span class="pre">sales_category()</span></code> that takes a value as input and returns a category label based on predefined thresholds into ‘High’, ‘Medium’, and ‘Low’ categories.</p>
+<p>We then apply this function to the <code class="docutils literal notranslate"><span class="pre">total</span></code> column using the <code class="docutils literal notranslate"><span class="pre">apply()</span></code> method, which allows us to apply a custom function element-wise across a column.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Define a function to categorize sales</span>
+<span class="k">def</span> <span class="nf">sales_category</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">&#39;High&#39;</span>
+    <span class="k">elif</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">&#39;Medium&#39;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s1">&#39;Low&#39;</span>
+
+<span class="c1"># Apply the function to create a new column</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;category&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">sales_category</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<section id="apply-to-rows">
+<h4>Apply to Rows<a class="headerlink" href="#apply-to-rows" title="Link to this heading">#</a></h4>
+<p>Row-wise operations allow us to perform calculations or transformations on each row individually. This is useful when you need to compute values that depend on multiple columns or apply complex logic to each row.</p>
+<p>In this example, we aim to calculate a computed total by multiplying the <code class="docutils literal notranslate"><span class="pre">quantity</span></code> and <code class="docutils literal notranslate"><span class="pre">unit_price</span></code> columns for each row. This helps in verifying that the total column is calculated correctly or generating new insights.</p>
+<p>We can achieve this by using the <code class="docutils literal notranslate"><span class="pre">apply()</span></code> function to apply a lambda function row-wise. Setting <code class="docutils literal notranslate"><span class="pre">axis=1</span></code> instructs pandas to operate on rows rather than columns. Finally, the lambda function takes each row as input and computes the product of the <code class="docutils literal notranslate"><span class="pre">quantity</span></code> and <code class="docutils literal notranslate"><span class="pre">unit_price</span></code> columns.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calculate computed total</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;computed_total&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;quantity&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;unit_price&#39;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;quantity&#39;</span><span class="p">,</span> <span class="s1">&#39;unit_price&#39;</span><span class="p">,</span> <span class="s1">&#39;computed_total&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="sorting-and-ranking">
+<h2>Sorting and Ranking<a class="headerlink" href="#sorting-and-ranking" title="Link to this heading">#</a></h2>
+<p>Sorting and ranking are essential tools when working with data, especially when trying to identify patterns or outliers. Sorting allows us to arrange data in ascending or descending order based on one or more columns, which helps in identifying top or bottom performers, trends, and distributions. Ranking, on the other hand, assigns a relative rank to each value within a column, making it easier to compare performance or importance across different categories.</p>
+<section id="sorting-data">
+<h3>Sorting Data<a class="headerlink" href="#sorting-data" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">sort_values()</span></code> function allows us to sort a DataFrame based on the values of one or more columns. This is useful when you need to identify the highest or lowest values in a dataset, rank performance, or create ordered lists for reporting.</p>
+<p>The key parameters of <code class="docutils literal notranslate"><span class="pre">sort_values()</span></code> include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">by</span></code> – Specifies the column(s) to sort by.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ascending</span></code> – A Boolean value that determines the sorting order (<code class="docutils literal notranslate"><span class="pre">True</span></code> for ascending, <code class="docutils literal notranslate"><span class="pre">False</span></code> for descending).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inplace</span></code> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, modifies the DataFrame in place; if <code class="docutils literal notranslate"><span class="pre">False</span></code>, returns a new sorted DataFrame.</p></li>
+</ul>
+<p>In the example below, we aim to sort the data by total sales in descending order to identify the top-performing sales records:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sort data by total sales</span>
+<span class="n">sorted_df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sorted_df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="ranking-data">
+<h3>Ranking Data<a class="headerlink" href="#ranking-data" title="Link to this heading">#</a></h3>
+<p>Ranking allows us to assign a relative position to each value within a column based on its value. This is useful when you want to compare performance or importance across different categories, such as ranking products based on sales performance.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">rank()</span></code> function assigns ranks to values within a column, with the following key parameters:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code> – Specifies how to assign ranks to tied values:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'average'</span></code> – Assigns the average rank to tied values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'min'</span></code> – Assigns the lowest rank to tied values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'max'</span></code> – Assigns the highest rank to tied values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'first'</span></code> – Assigns ranks based on the order the values appear.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'dense'</span></code> – Like <code class="docutils literal notranslate"><span class="pre">min</span></code>, but ranks are consecutive.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ascending</span></code> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, ranks in ascending order; if <code class="docutils literal notranslate"><span class="pre">False</span></code>, ranks in descending order.</p></li>
+</ul>
+<p>In the example below, we aim to rank products by total sales using the <code class="docutils literal notranslate"><span class="pre">dense</span></code> method. This ensures that ranks are consecutive even if there are tied values. The <code class="docutils literal notranslate"><span class="pre">rank()</span></code> function creates a new column (<code class="docutils literal notranslate"><span class="pre">sales_rank</span></code>) in the DataFrame, which assigns a rank to each product line based on total sales.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Rank products by total sales</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;sales_rank&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;dense&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;product_line&#39;</span><span class="p">,</span> <span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="s1">&#39;sales_rank&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="reshaping-data">
+<h2>Reshaping Data<a class="headerlink" href="#reshaping-data" title="Link to this heading">#</a></h2>
+<p>Reshaping data allows us to restructure and reorganize DataFrames to better suit our analysis needs. Often, data is not in the ideal format for analysis, and reshaping functions allow us to convert between wide and long formats, combine datasets, or transform row and column structures.</p>
+<p>Pandas provides several powerful functions for reshaping data:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">concat()</span></code> – Combines multiple DataFrames along rows or columns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stack()</span></code> and <code class="docutils literal notranslate"><span class="pre">unstack()</span></code> – Pivot data by converting between row and column formats.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">melt()</span></code> – Converts data from wide format to long format.</p></li>
+</ul>
+<p>These functions are essential for preparing data for analysis, combining datasets, and creating more intuitive visualizations.</p>
+<section id="concatenating-data">
+<h3>Concatenating Data<a class="headerlink" href="#concatenating-data" title="Link to this heading">#</a></h3>
+<p>Concatenation allows us to combine multiple DataFrames along rows or columns. This is useful when working with data split across multiple files or sources, or when you want to merge additional data into an existing DataFrame.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">concat()</span></code> function works by aligning the DataFrames based on their index or column labels. The key parameters of <code class="docutils literal notranslate"><span class="pre">concat()</span></code> include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">objs</span></code> – A list of DataFrames to concatenate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">axis</span></code> – If set to <code class="docutils literal notranslate"><span class="pre">0</span></code>, concatenation happens along rows (stacking); if set to <code class="docutils literal notranslate"><span class="pre">1</span></code>, concatenation happens along columns (side-by-side).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ignore_index</span></code> – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the resulting DataFrame will have a new integer index.</p></li>
+</ul>
+<p>In the example below, we combine two small DataFrames vertically. The first DataFrame contains the first three rows of the dataset, and the second DataFrame contains the last three rows. The <code class="docutils literal notranslate"><span class="pre">concat()</span></code> function is used with <code class="docutils literal notranslate"><span class="pre">axis=0</span></code> to stack them vertically.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create two example DataFrames</span>
+<span class="n">df1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">&#39;invoice_id&#39;</span><span class="p">,</span> <span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="s1">&#39;total&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">df2</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">&#39;invoice_id&#39;</span><span class="p">,</span> <span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="s1">&#39;total&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># Concatenate vertically</span>
+<span class="n">combined</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="stacking-and-unstacking">
+<h3>Stacking and Unstacking<a class="headerlink" href="#stacking-and-unstacking" title="Link to this heading">#</a></h3>
+<p>Stacking and unstacking are useful when you need to pivot data between row and column formats. Stacking compresses data by converting column labels into row indices, while unstacking expands data by converting row indices into column labels. This is particularly helpful when working with hierarchical indices or preparing data for visualization.</p>
+<p>Stacking and unstacking are useful in scenarios where you need to:</p>
+<ul class="simple">
+<li><p>Simplify or compress data for easier manipulation.</p></li>
+<li><p>Create a more intuitive structure for plotting.</p></li>
+<li><p>Convert long format data into wide format (or vice versa).</p></li>
+</ul>
+<p>To better understand stacking and unstacking, let’s first look at a simple example using dummy data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a simple DataFrame</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;Category&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;Value1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span>
+    <span class="s1">&#39;Value2&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="n">example_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">example_df</span><span class="p">)</span>
+
+<span class="c1"># Stack the DataFrame</span>
+<span class="n">stacked</span> <span class="o">=</span> <span class="n">example_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;Category&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="p">)</span>
+
+<span class="c1"># Unstack the DataFrame</span>
+<span class="n">unstacked</span> <span class="o">=</span> <span class="n">stacked</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">unstacked</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">set_index()</span></code> sets the <code class="docutils literal notranslate"><span class="pre">Category</span></code> column as the index.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stack()</span></code> converts column names (<code class="docutils literal notranslate"><span class="pre">Value1</span></code>, <code class="docutils literal notranslate"><span class="pre">Value2</span></code>) into row indices, creating a multi-index.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">unstack()</span></code> reverses the operation by converting row indices back into column names.</p></li>
+</ul>
+<p>In the example below, we stack a DataFrame to convert column labels into row indices and then unstack it to restore the original structure.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Stack the DataFrame</span>
+<span class="n">df_stacked</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="s1">&#39;product_line&#39;</span><span class="p">,</span> <span class="s1">&#39;total&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_stacked</span><span class="p">)</span>
+
+<span class="c1"># Unstack the DataFrame</span>
+<span class="n">unstacked</span> <span class="o">=</span> <span class="n">df_stacked</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">unstacked</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="melting-and-pivoting-data">
+<h3>Melting and Pivoting Data<a class="headerlink" href="#melting-and-pivoting-data" title="Link to this heading">#</a></h3>
+<p>Melting and pivoting are two closely related operations that allow you to reshape data between wide and long formats. Melting is the process of transforming a wide-format DataFrame into a long-format DataFrame, which is useful for creating tidy data suitable for analysis and visualization. Pivoting, on the other hand, is the reverse process — it allows you to transform long-format data back into a wide-format DataFrame, which is often easier to interpret.</p>
+<section id="melting-data">
+<h4>Melting Data<a class="headerlink" href="#melting-data" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">melt()</span></code> function allows you to convert data from a wide format to a long format. This is useful when you have multiple columns representing similar variables and want to convert them into a single column.</p>
+<p>Key parameters of <code class="docutils literal notranslate"><span class="pre">melt()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">id_vars</span></code> – Specifies the columns to keep unchanged (e.g., identifiers like date or category).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value_vars</span></code> – Specifies the columns to be melted into a single column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">var_name</span></code> – Specifies the name of the new column that holds the melted variable names.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value_name</span></code> – Specifies the name of the new column that holds the values.</p></li>
+</ul>
+</section>
+<section id="pivoting-data">
+<h4>Pivoting Data<a class="headerlink" href="#pivoting-data" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">pivot()</span></code> function performs the reverse of <code class="docutils literal notranslate"><span class="pre">melt()</span></code>, transforming long-format data back into wide format. This is useful when you want to reorganize data into a more readable format for reporting or analysis.</p>
+<p>Key parameters of pivot():</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code> – Specifies the column to set as the index.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">columns</span></code> – Specifies the column whose unique values will become the new column names.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">values</span></code> – Specifies the column whose values will populate the new table.</p></li>
+</ul>
+<p>To better understand melting and pivoting, let’s start with a simple example using dummy data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a simple DataFrame</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;Product&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;Region1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">],</span>
+    <span class="s1">&#39;Region2&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">170</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="n">example_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">example_df</span><span class="p">)</span>
+
+<span class="c1"># Melt the DataFrame</span>
+<span class="n">melted</span> <span class="o">=</span> <span class="n">example_df</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Product&#39;</span><span class="p">],</span> <span class="n">value_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;Region1&#39;</span><span class="p">,</span> <span class="s1">&#39;Region2&#39;</span><span class="p">],</span> <span class="n">var_name</span><span class="o">=</span><span class="s1">&#39;Region&#39;</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s1">&#39;Sales&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">melted</span><span class="p">)</span>
+
+<span class="c1"># Pivot the DataFrame</span>
+<span class="n">pivoted</span> <span class="o">=</span> <span class="n">melted</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s1">&#39;Product&#39;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s1">&#39;Region&#39;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">&#39;Sales&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pivoted</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">melt()</span></code> converts the <code class="docutils literal notranslate"><span class="pre">Region1</span></code> and <code class="docutils literal notranslate"><span class="pre">Region2</span></code> columns into a single column called <code class="docutils literal notranslate"><span class="pre">Sales</span></code>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Region</span></code> column holds the original column names (<code class="docutils literal notranslate"><span class="pre">Region1</span></code>, <code class="docutils literal notranslate"><span class="pre">Region2</span></code>) to identify where each value came from.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pivot()</span></code> reverses the process, using the <code class="docutils literal notranslate"><span class="pre">Product</span></code> column as the index, the <code class="docutils literal notranslate"><span class="pre">Region</span></code> column to create new column names, and the <code class="docutils literal notranslate"><span class="pre">Sales</span></code> column to populate the values.</p></li>
+</ul>
+<p>We now use the supermarket data and convert the <code class="docutils literal notranslate"><span class="pre">total</span></code> and <code class="docutils literal notranslate"><span class="pre">quantity</span></code> columns into long format to make the data more suitable for visualization and analysis:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Melt the DataFrame</span>
+<span class="n">melted</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="s1">&#39;product_line&#39;</span><span class="p">],</span> <span class="n">value_vars</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="s1">&#39;quantity&#39;</span><span class="p">],</span> <span class="n">var_name</span><span class="o">=</span><span class="s1">&#39;Metric&#39;</span><span class="p">,</span> <span class="n">value_name</span><span class="o">=</span><span class="s1">&#39;Value&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">melted</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">branch</span></code> and <code class="docutils literal notranslate"><span class="pre">product_line</span></code> columns remain unchanged.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">total</span></code> and <code class="docutils literal notranslate"><span class="pre">quantity</span></code> columns are melted into a single column named <code class="docutils literal notranslate"><span class="pre">Value</span></code>, with their names stored in the <code class="docutils literal notranslate"><span class="pre">Metric</span></code> column.</p></li>
+</ul>
+<p>We now take the melted data and convert it back into wide format:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Pivot the DataFrame</span>
+<span class="n">pivoted</span> <span class="o">=</span> <span class="n">melted</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="s1">&#39;product_line&#39;</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="s1">&#39;Metric&#39;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">&#39;Value&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pivoted</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">branch</span></code> and <code class="docutils literal notranslate"><span class="pre">product_line</span></code> columns are set as the index.</p></li>
+<li><p>The unique values in the <code class="docutils literal notranslate"><span class="pre">Metric</span></code> column (<code class="docutils literal notranslate"><span class="pre">total</span></code>, <code class="docutils literal notranslate"><span class="pre">quantity</span></code>) become the new column headers.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Value</span></code> column fills in the values in the new table.</p></li>
+</ul>
+</section>
+</section>
+<section id="pivot-table">
+<h3>Pivot Table<a class="headerlink" href="#pivot-table" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">pivot_table()</span></code> function extends <code class="docutils literal notranslate"><span class="pre">pivot()</span></code> by allowing you to perform aggregation operations during the pivoting process. This is useful when you need to calculate summary statistics while reshaping data.</p>
+<p>Key parameters of <code class="docutils literal notranslate"><span class="pre">pivot_table()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code> – Specifies the column to group by.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">columns</span></code> – Specifies the column whose unique values will become new columns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">values</span></code> – Specifies the column whose values will populate the table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">aggfunc</span></code> – Specifies the aggregation function to apply (e.g., <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">sum</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>).</p></li>
+</ul>
+<p>In the example below, we create a pivot table to calculate the average total sales and quantity for each branch and product line:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a pivot table</span>
+<span class="n">pivot_table</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s1">&#39;product_line&#39;</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s1">&#39;total&#39;</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s1">&#39;mean&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pivot_table</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">branch</span></code> column becomes the index.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">product_line</span></code> column’s unique values become the new column headers.</p></li>
+<li><p>The average of the <code class="docutils literal notranslate"><span class="pre">total</span></code> column values is calculated using <code class="docutils literal notranslate"><span class="pre">mean</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="working-with-date-and-time-data">
+<h2>Working with Date and Time Data<a class="headerlink" href="#working-with-date-and-time-data" title="Link to this heading">#</a></h2>
+<p>Working with date and time data is essential for analysing time-based trends and patterns in business and financial data. This section covers converting date strings to datetime objects, extracting date components, and performing time-based aggregation and filtering. More details on time series operations with pandas will be covered in subsequent sections.</p>
+<section id="converting-to-datetime">
+<h3>Converting to DateTime<a class="headerlink" href="#converting-to-datetime" title="Link to this heading">#</a></h3>
+<p>For effective operations on date data—such as aggregation, filtering, and extracting components—it is more efficient to convert dates from string objects to pandas <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects. Converting to datetime allows pandas to recognise and handle dates correctly, enabling faster and more reliable time-based operations.</p>
+<p>This can be done using the <code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code> function, which converts a string column to a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object. The <code class="docutils literal notranslate"><span class="pre">format</span></code> parameter allows you to specify the format of the input strings, which is particularly useful when working with non-standard date formats. Refer to the <a class="reference internal" href="#%5Bhttps://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.to_datetime.html%5D(https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.to_datetime.html)"><span class="xref myst">pandas documentation</span></a> for details on supported formatting options.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert to datetime format</span>
+
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;date2&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;%m/</span><span class="si">%d</span><span class="s1">/%Y&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This example converts the <code class="docutils literal notranslate"><span class="pre">date</span></code> column from string format (<code class="docutils literal notranslate"><span class="pre">mm/dd/yyyy</span></code>) to a pandas <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object and stores the result in a new column called <code class="docutils literal notranslate"><span class="pre">date2</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert to datetime format</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;date2&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;%m/</span><span class="si">%d</span><span class="s1">/%Y&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="aggregating-by-date">
+<h3>Aggregating by Date<a class="headerlink" href="#aggregating-by-date" title="Link to this heading">#</a></h3>
+<p>Aggregation by date allows you to summarise data over time, helping to identify trends, patterns, and seasonality. By grouping data by date (or other time components like month or year), you can calculate summary statistics such as mean, sum, or count for each time period. This is useful for tracking sales performance, understanding daily or monthly trends, and comparing performance over different periods.</p>
+<p>In the example below, the code groups the data by both <code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">branch</span></code> and calculates the mean of the <code class="docutils literal notranslate"><span class="pre">total</span></code> column for each group. This helps to analyse the average sales performance for each branch on a daily basis, providing insights into how sales vary across different locations and over time.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Group by date and branch</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">&#39;date&#39;</span><span class="p">,</span> <span class="s1">&#39;branch&#39;</span><span class="p">])[</span><span class="s1">&#39;total&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="finding-the-first-and-last-date">
+<h3>Finding the First and Last Date<a class="headerlink" href="#finding-the-first-and-last-date" title="Link to this heading">#</a></h3>
+<p>Using <code class="docutils literal notranslate"><span class="pre">min()</span></code> and <code class="docutils literal notranslate"><span class="pre">max()</span></code> on date columns allows you to identify the earliest and latest dates in the dataset. This is useful for understanding the time range of the data and setting boundaries for time-based analysis or filtering.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Find the first and last date</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date2&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date2&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="using-offsets">
+<h3>Using Offsets<a class="headerlink" href="#using-offsets" title="Link to this heading">#</a></h3>
+<p>Offsets allow you to adjust dates or filter data based on a fixed time period, such as weeks, months, or years. This is useful for analysing recent trends, creating rolling windows, or comparing performance over specific time periods. Pandas provides the <code class="docutils literal notranslate"><span class="pre">pd.DateOffset</span></code> class to easily shift dates or define time-based cutoffs.</p>
+<p>In the example below, we aim to filter sales data from the last three weeks. The code first finds the latest date in the dataset using <code class="docutils literal notranslate"><span class="pre">max()</span></code> and then creates a cutoff date by subtracting three weeks using <code class="docutils literal notranslate"><span class="pre">pd.DateOffset(weeks=3)</span></code>. Finally, it filters the DataFrame to include only rows where the date is greater than or equal to the cutoff date, allowing us to focus on recent sales performance.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the last date in the dataset</span>
+<span class="n">last_date</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;date2&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+
+<span class="c1"># Create a cutoff date for the last 3 weeks</span>
+<span class="n">cutoff_date</span> <span class="o">=</span> <span class="n">last_date</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">DateOffset</span><span class="p">(</span><span class="n">weeks</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># Filter sales data within the last 3 weeks</span>
+<span class="n">filtered</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date2&#39;</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">cutoff_date</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">filtered</span><span class="p">[[</span><span class="s1">&#39;date2&#39;</span><span class="p">,</span> <span class="s1">&#39;branch&#39;</span><span class="p">,</span> <span class="s1">&#39;total&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-and-aggregation">Grouping and Aggregation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-data-with-groupby">Grouping Data with <code class="docutils literal notranslate"><span class="pre">groupby()</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-by-a-single-column">Grouping by a Single Column</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-grouping-by-multiple-columns">Example: Grouping by Multiple Columns</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping-by-multiple-columns-with-multiple-keys">Grouping by Multiple Columns with Multiple Keys</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-useful-groupby-functions">Other Useful Groupby Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#find-top-and-bottom-values">Find Top and Bottom Values</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-multiple-aggregations">Applying Multiple Aggregations</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#applying-different-functions-to-different-columns">Applying Different Functions to Different Columns</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-apply-to-apply-custom-logic">Using <code class="docutils literal notranslate"><span class="pre">apply()</span></code> to Apply Custom Logic</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-to-rows">Apply to Rows</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-and-ranking">Sorting and Ranking</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-data">Sorting Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ranking-data">Ranking Data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reshaping-data">Reshaping Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concatenating-data">Concatenating Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stacking-and-unstacking">Stacking and Unstacking</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#melting-and-pivoting-data">Melting and Pivoting Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#melting-data">Melting Data</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pivoting-data">Pivoting Data</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pivot-table">Pivot Table</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-date-and-time-data">Working with Date and Time Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-to-datetime">Converting to DateTime</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aggregating-by-date">Aggregating by Date</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-first-and-last-date">Finding the First and Last Date</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-offsets">Using Offsets</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Logistic Regression &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_build - Copy (2)/jupyter_execute/ch2/logit';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas.html">Chapter 2: Handling Panel Data with pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/numpy_brief.html">Chapter 3: Numerical Python with NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/visualisation.html">Chapter 4: Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas_ts.html">Chapter 5: Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/arima.html">Chapter 6: Timeseries Forecasting with ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch2/ml.html">Chapter 7: Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/text.html">Chapter 8: Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F_build - Copy (2)/jupyter_execute/ch2/logit.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_build - Copy (2)/jupyter_execute/ch2/logit.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Logistic Regression</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Introduction to Logistic Regression</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-with-scikit-learn">Regression with Scikit-Learn</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-synthetic-data">Generating Synthetic Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualising-the-data">Visualising the Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-test-sets">Training and Test Sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-a-logistic-regression-model">Fitting a Logistic Regression Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-the-model-parameters">Inspecting the Model Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#making-predictions">Making Predictions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-the-model">Evaluating the Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confusion-matrix">Confusion Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-metrics">Performance Metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-report">Classification Report</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#roc-curve-and-auc">ROC Curve and AUC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualising-the-decision-boundary">Visualising the Decision Boundary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-way-of-visualising-the-decision-boundary">Alternative Way of Visualising the Decision Boundary</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="introduction-to-logistic-regression">
+<h1>Introduction to Logistic Regression<a class="headerlink" href="#introduction-to-logistic-regression" title="Link to this heading">#</a></h1>
+<p>Logistic regression is a supervised learning algorithm used for <strong>classification</strong> tasks. While linear regression predicts continuous values, logistic regression predicts <strong>categorical outcomes</strong>. The output of a logistic regression model is a probability that an input belongs to a particular class, which is then converted into a class label (e.g., “yes” or “no”, “spam” or “not spam”).</p>
+<p>In a two-dimensional case, the data can be visualised as clusters of points in a 2D plot. The job of logistic regression is to find a straight line that best separates the two classes. This line is known as the <strong>decision boundary</strong>.</p>
+<figure class="align-default" id="reg-cls">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/reg_cls.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/reg_cls.png" src="_build - Copy (2)/jupyter_execute/ch2/images/reg_cls.png" style="height: 200px;" /></a>
+<figcaption>
+<p><span class="caption-text">Comparison of regression and classification. The left plot shows a linear regression task where the goal is to predict a continuous output value (e.g., price) based on the input. The red line represents the best-fit line found by the model. The right plot shows a logistic regression task where the goal is to predict a discrete class label (e.g., class 0 or class 1). The green line represents the decision boundary that separates the two classes.</span><a class="headerlink" href="#reg-cls" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The equation of the line has the general form:</p>
+<div class="math notranslate nohighlight">
+\[
+z = \sum_{i=1}^n \theta_i x_i + \theta_0
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is the number of input features, <span class="math notranslate nohighlight">\(x_i\)</span> are the input features, <span class="math notranslate nohighlight">\(\theta_i\)</span> are the model weights (or slopes) associated with each input feature, <span class="math notranslate nohighlight">\(\theta_0\)</span> is the intercept (or bias term), and <span class="math notranslate nohighlight">\(z\)</span> is the result of the linear combination of the input features and weights.</p>
+<p>Alternatively, the equation can be written more compactly by defining an additional input feature <span class="math notranslate nohighlight">\(x_0 = 1\)</span> and starting the summation from zero:</p>
+<div class="math notranslate nohighlight">
+\[
+z = \sum_{i=0}^n \theta_i x_i,
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_0\)</span> is always set to 1 and <span class="math notranslate nohighlight">\(\theta_0\)</span> becomes part of the sum as the coefficient of <span class="math notranslate nohighlight">\(x_0\)</span>. This makes the notation cleaner and consistent with many machine learning frameworks.</p>
+<p>The decision boundary separates the two classes in the following way. If <span class="math notranslate nohighlight">\(z &gt; 0\)</span>, the data point lies on one side of the line and belongs to one class. If <span class="math notranslate nohighlight">\(z &lt; 0\)</span>, the data point lies on the other side of the line and belongs to the other class. If <span class="math notranslate nohighlight">\(z = 0\)</span>, the data point lies exactly on the decision boundary.</p>
+<p>In other words, the <strong>sign</strong> of <span class="math notranslate nohighlight">\(z\)</span> determines which class a data point belongs to. A positive value of <span class="math notranslate nohighlight">\(z\)</span> suggests that the point is more likely to belong to one class, while a negative value suggests that it is more likely to belong to the other class.</p>
+<p>Logistic regression transforms this linear output into a probability using the <strong>sigmoid function</strong> (also called the logistic function), which is defined as:</p>
+<div class="math notranslate nohighlight">
+\[
+P(y = 1 \mid x) = \frac{1}{1 + e^{-z}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(z\)</span> is the linear combination of input features and weights as was the case in the linear formulation given above.</p>
+<p>The sigmoid function converts the raw linear output <span class="math notranslate nohighlight">\(z\)</span> into a value between 0 and 1, which can be interpreted as a probability. If the probability is greater than 0.5, the model assigns the positive class; otherwise, it assigns the negative class. The sigmoid function also has a smooth gradient, which makes it suitable for gradient-based optimisation methods used during training.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/sigmoid.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/sigmoid.png" src="_build - Copy (2)/jupyter_execute/ch2/images/sigmoid.png" style="height: 250px;" /></a>
+<figcaption>
+<p><span class="caption-text">The sigmoid function <span class="math notranslate nohighlight">\( \sigma(z) = \frac{1}{1 + e^{-z}} \)</span> maps any real input <span class="math notranslate nohighlight">\( z \)</span> to a value between 0 and 1. It has an S-shaped curve, with the output approaching 0 for large negative inputs and 1 for large positive inputs. The value at <span class="math notranslate nohighlight">\( z = 0 \)</span> is exactly 0.5, which is the decision threshold used in logistic regression.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="regression-with-scikit-learn">
+<h1>Regression with Scikit-Learn<a class="headerlink" href="#regression-with-scikit-learn" title="Link to this heading">#</a></h1>
+<p>In this section, we will walk through an example of using Scikit-Learn to create and train a logistic regression model to solve a binary classification task.</p>
+<p>Assume we have a dataset consisting of pairs of input and output values in a <strong>2D feature space</strong> (i.e., two input variables). The task is to predict a <strong>binary outcome</strong> (0 or 1) based on the input features.</p>
+<p>The relationship between the input and output is described by a logistic function:</p>
+<div class="math notranslate nohighlight">
+\[
+P(y = 1 \mid x_1, x_2) = \frac{1}{1 + e^{-(\theta_0 x_1 + \theta_1 x_2 + \theta_2)}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_1, x_2\)</span> are the two input features, <span class="math notranslate nohighlight">\(y\)</span> is the predicted class label (0 or 1), <span class="math notranslate nohighlight">\(\theta_0, \theta_1\)</span> are the weights (slopes) associated with the input features, and <span class="math notranslate nohighlight">\(\theta_2\)</span> is the bias term (intercept).</p>
+<p>The task of logistic regression is to estimate the weights <span class="math notranslate nohighlight">\(\theta_0, \theta_1\)</span> and the intercept <span class="math notranslate nohighlight">\(\theta_2\)</span> from the training data so that the predicted probabilities match the true class labels as closely as possible.</p>
+<p>In a two-dimensional case, the decision boundary is a <strong>straight line</strong> that separates the two classes. The job of the model is to find the equation of that line so that it correctly separates the two clusters of data.</p>
+<section id="generating-synthetic-data">
+<h2>Generating Synthetic Data<a class="headerlink" href="#generating-synthetic-data" title="Link to this heading">#</a></h2>
+<p>To create a dataset for this hypothetical logistic regression in two dimensions, we can generate two sets of data points from <strong>two normal distributions</strong> with different means. This will produce two clusters that are linearly separable:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="c1"># Set a random seed for reproducibility</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">num_samples</span> <span class="o">=</span> <span class="mi">150</span>
+
+<span class="c1"># Generate data for class 0 (centered at mean (2, 3))</span>
+<span class="n">X_class0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">num_samples</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">2.5</span> <span class="o">+</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+
+<span class="c1"># Generate data for class 1 (centered at mean (7, 7))</span>
+<span class="n">X_class1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">num_samples</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">2.5</span> <span class="o">+</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>
+
+<span class="c1"># Create labels</span>
+<span class="n">y_class0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_samples</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">y_class1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="n">num_samples</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># Combine the data</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">X_class0</span><span class="p">,</span> <span class="n">X_class1</span><span class="p">))</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">y_class0</span><span class="p">,</span> <span class="n">y_class1</span><span class="p">))</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
+<span class="c1"># Create a DataFrame</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;x1&#39;</span><span class="p">:</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="s1">&#39;x2&#39;</span><span class="p">:</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s1">&#39;y&#39;</span><span class="p">:</span> <span class="n">y</span>
+<span class="p">})</span>
+
+<span class="c1"># Display first few rows of data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>         x1        x2    y
+0  3.241785  2.654339  0.0
+1  3.619221  6.807575  0.0
+2  1.414617  2.414658  0.0
+3  5.948032  4.918587  0.0
+4  0.826314  4.356400  0.0
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">X_class0</span></code> generates 150 data points for class 0 centered at (2, 3) with some spread (Gaussian noise). <code class="docutils literal notranslate"><span class="pre">X_class1</span></code> generates 150 data points for class 1 centered at (7, 7). The variables <code class="docutils literal notranslate"><span class="pre">y_class0</span></code> and <code class="docutils literal notranslate"><span class="pre">y_class1</span></code> contain the binary labels for the two sets, and the function <code class="docutils literal notranslate"><span class="pre">np.vstack()</span></code> stacks the two sets of data together vertically for later processing with <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>.</p>
+</section>
+<section id="visualising-the-data">
+<h2>Visualising the Data<a class="headerlink" href="#visualising-the-data" title="Link to this heading">#</a></h2>
+<p>We can now plot the data to see how the two classes are distributed:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+
+<span class="c1"># Plot the data points</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x1&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;x2&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Generated Data for Logistic Regression&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/c048ad385bbbdd370a6922aa36447e199089421f24baa249d24378551ef69049.png" src="../../../_images/c048ad385bbbdd370a6922aa36447e199089421f24baa249d24378551ef69049.png" />
+</div>
+</div>
+<p>The plot shows two distinct clusters of points. The goal of logistic regression is to find a straight line that best separates the two classes. However, the two classes are not completely linearly separable due to the slight overlap between them. This reflects a realistic scenario since, in many real-world problems, class boundaries are often not perfectly distinct, and models need to handle some degree of uncertainty and misclassification.</p>
+</section>
+<section id="training-and-test-sets">
+<h2>Training and Test Sets<a class="headerlink" href="#training-and-test-sets" title="Link to this heading">#</a></h2>
+<p>We need to split the data into training and test sets so that we can evaluate the model’s ability to generalise on unseen data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.model_selection</span> <span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="c1"># Split into training and test sets (80% train, 20% test)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fitting-a-logistic-regression-model">
+<h2>Fitting a Logistic Regression Model<a class="headerlink" href="#fitting-a-logistic-regression-model" title="Link to this heading">#</a></h2>
+<p>We can now create and train a logistic regression model using Scikit-Learn’s <code class="docutils literal notranslate"><span class="pre">LogisticRegression</span></code> class:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.linear_model</span> <span class="kn">import</span> <span class="n">LogisticRegression</span>
+
+<span class="c1"># Create and train the model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="inspecting-the-model-parameters">
+<h2>Inspecting the Model Parameters<a class="headerlink" href="#inspecting-the-model-parameters" title="Link to this heading">#</a></h2>
+<p>After training, we can inspect the learned weights and intercept:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">weights</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">intercept</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">intercept_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model weights: </span><span class="si">{</span><span class="n">weights</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model intercept: </span><span class="si">{</span><span class="n">intercept</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model weights: [0.8526227 0.6350445]
+Model intercept: -7.057978767508432
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="making-predictions">
+<h2>Making Predictions<a class="headerlink" href="#making-predictions" title="Link to this heading">#</a></h2>
+<p>We can now use the trained model to make predictions on the test set:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="evaluating-the-model">
+<h2>Evaluating the Model<a class="headerlink" href="#evaluating-the-model" title="Link to this heading">#</a></h2>
+<p>Once the model has been trained, the next step is to evaluate how well it performs on the test data. A key aspect of classification performance is understanding how the model’s predictions align with the true labels. A useful starting point for this is the <em>confusion matrix</em>.</p>
+<section id="confusion-matrix">
+<h3>Confusion Matrix<a class="headerlink" href="#confusion-matrix" title="Link to this heading">#</a></h3>
+<p>A confusion matrix summarises the model’s performance by showing how many true and false predictions it made for each class. It is organised as follows:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Predicted Negative</p></th>
+<th class="head"><p>Predicted Positive</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Actual Negative</strong></p></td>
+<td><p>True Negative (TN)</p></td>
+<td><p>False Positive (FP)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Actual Positive</strong></p></td>
+<td><p>False Negative (FN)</p></td>
+<td><p>True Positive (TP)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>True Positive (TP):</strong> The number of positive samples that were correctly predicted as positive.</p></li>
+<li><p><strong>True Negative (TN):</strong> The number of negative samples that were correctly predicted as negative.</p></li>
+<li><p><strong>False Positive (FP):</strong> The number of negative samples that were incorrectly predicted as positive (Type I error).</p></li>
+<li><p><strong>False Negative (FN):</strong> The number of positive samples that were incorrectly predicted as negative (Type II error).</p></li>
+</ul>
+<p>We can generate and display the confusion matrix using Scikit-Learn as follows:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">ConfusionMatrixDisplay</span>
+
+<span class="c1"># Generate predictions on the test set</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="c1"># Compute the confusion matrix</span>
+<span class="n">cm</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+
+<span class="c1"># Display the confusion matrix</span>
+<span class="n">disp</span> <span class="o">=</span> <span class="n">ConfusionMatrixDisplay</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="o">=</span><span class="n">cm</span><span class="p">)</span>
+<span class="n">disp</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;Blues&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Confusion Matrix&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/3feead339408cba7d64018fb6445a6c3221949de57daa0decc571742f5e212e9.png" src="../../../_images/3feead339408cba7d64018fb6445a6c3221949de57daa0decc571742f5e212e9.png" />
+</div>
+</div>
+<!-- Alternatively, we can print the confusion matrix in a table format for easier interpretation:
+
+```python
+import pandas as pd
+
+cm_df = pd.DataFrame(cm, index=['Actual Negative', 'Actual Positive'], columns=['Predicted Negative', 'Predicted Positive'])
+print(cm_df)
+```
+
+For example, if the output is:
+
+```
+                Predicted Negative  Predicted Positive
+Actual Negative                 45                  5
+Actual Positive                  3                 47
+```
+
+This means that the model correctly classified 45 negative samples and 47 positive samples, but misclassified 5 negative samples as positive and 3 positive samples as negative.
+
+--- -->
+</section>
+<section id="performance-metrics">
+<h3>Performance Metrics<a class="headerlink" href="#performance-metrics" title="Link to this heading">#</a></h3>
+<p>From the confusion matrix, we can calculate several important classification metrics:</p>
+<ol class="arabic simple">
+<li><p><strong>Accuracy:</strong> The proportion of correct predictions out of all predictions:<br />
+$<span class="math notranslate nohighlight">\(
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\)</span>$</p></li>
+<li><p><strong>Precision:</strong> The proportion of positive predictions that are actually correct (out of all predicted positives):<br />
+$<span class="math notranslate nohighlight">\(
+\text{Precision} = \frac{TP}{TP + FP}
+\)</span>$
+High precision means that when the model predicts a positive outcome, it is likely to be correct.</p></li>
+<li><p><strong>Recall (Sensitivity or True Positive Rate):</strong> The proportion of actual positive cases that the model correctly identified:<br />
+$<span class="math notranslate nohighlight">\(
+\text{Recall} = \frac{TP}{TP + FN}
+\)</span>$
+High recall means the model is good at identifying positive cases.</p></li>
+<li><p><strong>F1 Score:</strong> The harmonic mean of precision and recall, which balances the trade-off between the two:<br />
+$<span class="math notranslate nohighlight">\(
+F1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\)</span>$
+The F1 score is useful when we want to balance precision and recall rather than optimise one over the other.</p></li>
+<li><p><strong>Specificity (True Negative Rate):</strong> The proportion of negative cases that the model correctly identified:<br />
+$<span class="math notranslate nohighlight">\(
+\text{Specificity} = \frac{TN}{TN + FP}
+\)</span>$</p></li>
+</ol>
+</section>
+<section id="classification-report">
+<h3>Classification Report<a class="headerlink" href="#classification-report" title="Link to this heading">#</a></h3>
+<p>Scikit-Learn provides a convenient function to compute and display these metrics directly:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">classification_report</span>
+
+<span class="c1"># Generate a classification report</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>              precision    recall  f1-score   support
+
+         0.0       0.90      0.93      0.92        29
+         1.0       0.93      0.90      0.92        31
+
+    accuracy                           0.92        60
+   macro avg       0.92      0.92      0.92        60
+weighted avg       0.92      0.92      0.92        60
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">precision</span></code>, <code class="docutils literal notranslate"><span class="pre">recall</span></code>, and <code class="docutils literal notranslate"><span class="pre">f1-score</span></code> are computed for each class separately.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">support</span></code> shows the number of true samples for each class in the dataset.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">accuracy</span></code> shows the overall accuracy of the model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">macro</span> <span class="pre">avg</span></code> computes the average of the metric for each class, treating them equally.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">weighted</span> <span class="pre">avg</span></code> computes the average of the metric for each class, weighted by the number of true samples in each class.</p></li>
+</ul>
+</section>
+<section id="roc-curve-and-auc">
+<h3>ROC Curve and AUC<a class="headerlink" href="#roc-curve-and-auc" title="Link to this heading">#</a></h3>
+<p>Another important metric for binary classification is the <em>Receiver Operating Characteristic (ROC) curve</em> and the <em>Area Under the Curve (AUC)</em>.</p>
+<ul class="simple">
+<li><p>The ROC curve shows the trade-off between the <em>true positive rate</em> (recall) and the <em>false positive rate</em> (1 - specificity) at different classification thresholds.</p></li>
+<li><p>The AUC (Area Under the Curve) measures how well the model separates the two classes; an AUC of 0.5 indicates random guessing, while an AUC of 1.0 indicates perfect separation.</p></li>
+</ul>
+<p>We can generate the ROC curve and compute the AUC using Scikit-Learn as follows:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">roc_curve</span><span class="p">,</span> <span class="n">auc</span>
+
+<span class="c1"># Get the predicted probabilities for the positive class</span>
+<span class="n">y_prob</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># Compute the ROC curve</span>
+<span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">,</span> <span class="n">thresholds</span> <span class="o">=</span> <span class="n">roc_curve</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_prob</span><span class="p">)</span>
+
+<span class="c1"># Compute the AUC</span>
+<span class="n">roc_auc</span> <span class="o">=</span> <span class="n">auc</span><span class="p">(</span><span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">)</span>
+
+<span class="c1"># Plot the ROC curve</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;ROC curve (AUC = </span><span class="si">{</span><span class="n">roc_auc</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span> <span class="c1"># Random classifier line</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;False Positive Rate&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;True Positive Rate&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Receiver Operating Characteristic (ROC) Curve&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">&quot;lower right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/308709a7111e7800245c6f595c65ff7c0c4cf44b132fe1b421de053fe0e3f539.png" src="../../../_images/308709a7111e7800245c6f595c65ff7c0c4cf44b132fe1b421de053fe0e3f539.png" />
+</div>
+</div>
+<p><strong>Explanation</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">predict_proba()</span></code> returns the predicted probability for each class. <code class="docutils literal notranslate"><span class="pre">[:,</span> <span class="pre">1]</span></code> selects the probability for the positive class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">roc_curve()</span></code> computes the true positive rate (TPR) and false positive rate (FPR) at different thresholds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">auc()</span></code> computes the area under the ROC curve.</p></li>
+<li><p>A perfect classifier would have an AUC of 1.0, while a random classifier would have an AUC of 0.5.</p></li>
+</ul>
+</section>
+</section>
+<section id="visualising-the-decision-boundary">
+<h2>Visualising the Decision Boundary<a class="headerlink" href="#visualising-the-decision-boundary" title="Link to this heading">#</a></h2>
+<p>In the previous section, we introduced the equation of the decision boundary for logistic regression. For the 2D case, the decision boundary takes the form:</p>
+<div class="math notranslate nohighlight">
+\[
+\theta_0 + \theta_1 x_1 + \theta_2 x_2 = 0
+\]</div>
+<p>To plot the decision boundary, we need to express this equation in terms of <span class="math notranslate nohighlight">\(x_2\)</span> as a function of <span class="math notranslate nohighlight">\(x_1\)</span>. Rearranging terms gives:</p>
+<div class="math notranslate nohighlight">
+\[
+x_2 = -\frac{\theta_0 + \theta_1 x_1}{\theta_2}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(-\frac{\theta_1}{\theta_2}\)</span> is the slope and <span class="math notranslate nohighlight">\(-\frac{\theta_0}{\theta_2}\)</span> is the intercept. We can make this clearer by writing:</p>
+<div class="math notranslate nohighlight">
+\[
+x_2 = \underbrace{-\frac{\theta_1}{\theta_2}}_{\text{slope}} x_1 + \underbrace{-\frac{\theta_0}{\theta_2}}_{\text{intercept}}
+\]</div>
+<p>In Scikit-Learn, the learned parameters are stored in <code class="docutils literal notranslate"><span class="pre">model.coef_</span></code> and <code class="docutils literal notranslate"><span class="pre">model.intercept_</span></code>. Specifically, <code class="docutils literal notranslate"><span class="pre">model.coef_[0][0]</span></code> and <code class="docutils literal notranslate"><span class="pre">model.coef_[0][1]</span></code> contain the values of <span class="math notranslate nohighlight">\(\theta_1\)</span> and <span class="math notranslate nohighlight">\(\theta_2\)</span>, while <code class="docutils literal notranslate"><span class="pre">model.intercept_[0]</span></code> contains the value of <span class="math notranslate nohighlight">\(\theta_0\)</span>.</p>
+<p>To plot the line, we need to sample values of <span class="math notranslate nohighlight">\(x_1\)</span> over a suitable range. The <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> function generates evenly spaced values between the minimum and maximum values of the data. After computing the corresponding values of <span class="math notranslate nohighlight">\(x_2\)</span> using the line equation, we can plot the decision boundary along with the data points.</p>
+<p>This approach leverages the linear nature of logistic regression while allowing for a probabilistic interpretation of the output through the sigmoid function. The decision boundary visually represents the threshold where the model assigns equal probability to each class.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot the data points</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">)</span>
+
+<span class="c1"># Get the model parameters (weights and intercept)</span>
+<span class="n">slope</span> <span class="o">=</span> <span class="o">-</span><span class="n">weights</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">weights</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">intercept</span> <span class="o">=</span> <span class="o">-</span><span class="n">intercept</span> <span class="o">/</span> <span class="n">weights</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># Generate x-values for the line</span>
+<span class="n">x_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">100</span><span class="p">)</span>
+
+<span class="c1"># Compute the corresponding y-values using the line equation</span>
+<span class="n">y_values</span> <span class="o">=</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">x_values</span> <span class="o">+</span> <span class="n">intercept</span>
+
+<span class="c1"># Plot the decision boundary line</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_values</span><span class="p">,</span> <span class="n">y_values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Decision Boundary&#39;</span><span class="p">)</span>
+
+<span class="c1"># Add labels and title</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x1&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;x2&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Logistic Regression Decision Boundary&#39;</span><span class="p">)</span>
+
+<span class="c1"># Add legend</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+<span class="c1"># Show the plot</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/833414949b4b53704fde60793d6c372b7e3cde725dbc530813aa7f77ec039834.png" src="../../../_images/833414949b4b53704fde60793d6c372b7e3cde725dbc530813aa7f77ec039834.png" />
+</div>
+</div>
+</section>
+<section id="alternative-way-of-visualising-the-decision-boundary">
+<h2>Alternative Way of Visualising the Decision Boundary<a class="headerlink" href="#alternative-way-of-visualising-the-decision-boundary" title="Link to this heading">#</a></h2>
+<p>In the previous case, we plotted the decision boundary by explicitly solving for the equation of the line. This approach works well for linear models in two dimensions because we can directly compute the slope and intercept from the learned model parameters. However, an alternative and more general approach is to visualise the decision boundary implicitly using the model’s ability to predict class labels across the input space.</p>
+<p>Therefore, instead of directly solving for the line equation, we can generate a grid of points that cover the entire input space and then use the trained classifier to predict the class label at each point. This allows us to visualise the decision boundary as the boundary between regions of different predicted class labels. This approach generalises well to more complex models where the decision boundary might not be a simple straight line.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a mesh grid for plotting decision boundary</span>
+<span class="n">xx</span><span class="p">,</span> <span class="n">yy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1"># Predict class probabilities over the grid</span>
+<span class="n">Z</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">xx</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">yy</span><span class="o">.</span><span class="n">ravel</span><span class="p">()])</span>
+<span class="n">Z</span> <span class="o">=</span> <span class="n">Z</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">xx</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># Plot the data points and the decision boundary</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">xx</span><span class="p">,</span> <span class="n">yy</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;coolwarm&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;x1&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;x2&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Logistic Regression Decision Boundary&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/35737c5885ac778a715be5436bf031428539fc5aa7a69e60991c0b1794d41b92.png" src="../../../_images/35737c5885ac778a715be5436bf031428539fc5aa7a69e60991c0b1794d41b92.png" />
+</div>
+</div>
+<p>In this approach, we first create a <strong>mesh grid</strong> using <code class="docutils literal notranslate"><span class="pre">np.meshgrid()</span></code> to cover the entire input space. <code class="docutils literal notranslate"><span class="pre">np.linspace()</span></code> generates evenly spaced values between the minimum and maximum values of each input feature, and <code class="docutils literal notranslate"><span class="pre">np.meshgrid()</span></code> creates a grid of these values. For example, if we have 100 points along each axis, this creates a grid of size 100 × 100, which corresponds to 10,000 points.</p>
+<p>Next, we use the trained model to predict class labels at each point on the grid. <code class="docutils literal notranslate"><span class="pre">np.c_[xx.ravel(),</span> <span class="pre">yy.ravel()]</span></code> flattens the grid and combines the x and y values into pairs of coordinates that match the model’s input format. <code class="docutils literal notranslate"><span class="pre">model.predict()</span></code> then predicts the class labels for these coordinates. <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">Z.reshape(xx.shape)</span></code> reshapes the predictions back to the original grid shape so that it can be visualised.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">plt.contourf()</span></code> function then creates a filled contour plot based on these predicted labels, effectively colouring the regions according to the model’s predicted class. Finally, <code class="docutils literal notranslate"><span class="pre">plt.scatter()</span></code> plots the original data points on top of the contour to show how the learned decision boundary separates the classes.</p>
+<p>The logistic regression model outputs a probability between 0 and 1. The decision boundary is the line where the predicted probability is exactly 0.5 which separates the two classes.</p>
+<p>This method of visualising the decision boundary is more general and works well for models with more complex, non-linear decision boundaries.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./_build - Copy (2)\jupyter_execute\ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Introduction to Logistic Regression</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#regression-with-scikit-learn">Regression with Scikit-Learn</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-synthetic-data">Generating Synthetic Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualising-the-data">Visualising the Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-test-sets">Training and Test Sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-a-logistic-regression-model">Fitting a Logistic Regression Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-the-model-parameters">Inspecting the Model Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#making-predictions">Making Predictions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-the-model">Evaluating the Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#confusion-matrix">Confusion Matrix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-metrics">Performance Metrics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-report">Classification Report</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#roc-curve-and-auc">ROC Curve and AUC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualising-the-decision-boundary">Visualising the Decision Boundary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-way-of-visualising-the-decision-boundary">Alternative Way of Visualising the Decision Boundary</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

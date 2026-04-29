@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Essentials of Pandas for Time Series Analysis &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/pandas_ts-bak';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Introduction to Pandas DataFrame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_ts.html">Essentials of Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arima.html">Introduction to ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ml.html">Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="ann.html">Artificial Neural Networks</a></li>
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch2/pandas_ts-bak.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch2/pandas_ts-bak.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Essentials of Pandas for Time Series Analysis</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-datetime-objects">1. Working with DateTime Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-strings-to-datetime-format">Converting Strings to Datetime Format</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-a-datetime-index">2. Setting a Datetime Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-time-series-data">3. Resampling Time Series Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explanation">Explanation:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-lag-features">4. Creating Lag Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-rolling-statistics">5. Calculating Rolling Statistics</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="essentials-of-pandas-for-time-series-analysis">
+<h1>Essentials of Pandas for Time Series Analysis<a class="headerlink" href="#essentials-of-pandas-for-time-series-analysis" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>Time series data is ubiquitous in finance, economics, engineering, and many other fields. Pandas provides extensive functionality to work with time series data efficiently. This section introduces the essential features of pandas for handling time series data, covering indexing, resampling, rolling statistics, missing value handling, and basic forecasting preparation.</p>
+</section>
+<hr class="docutils" />
+<section id="working-with-datetime-objects">
+<h2>1. Working with DateTime Objects<a class="headerlink" href="#working-with-datetime-objects" title="Link to this heading">#</a></h2>
+<section id="converting-strings-to-datetime-format">
+<h3>Converting Strings to Datetime Format<a class="headerlink" href="#converting-strings-to-datetime-format" title="Link to this heading">#</a></h3>
+<p>Time series data often includes timestamps stored as strings, such as when loading data from CSV files where dates may be stored in text format. Pandas provides <code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code> to convert them into datetime objects, which enable date-based indexing and operations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="c1"># Create a simple dataset with date strings</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="s1">&#39;2023-01-02&#39;</span><span class="p">,</span> <span class="s1">&#39;2023-01-03&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">]}</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># Convert &#39;date&#39; column to datetime format</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="p">)</span>  <span class="c1"># Verify data types</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Explanation:</strong></p>
+<p>When <code class="docutils literal notranslate"><span class="pre">pd.to_datetime(df['date'])</span></code> is applied, the <code class="docutils literal notranslate"><span class="pre">date</span></code> column is overwritten, converting string representations of dates into proper datetime objects. This transformation enables time-based indexing and operations. As can be seen from the output of <code class="docutils literal notranslate"><span class="pre">df.dtypes</span></code>, the <code class="docutils literal notranslate"><span class="pre">date</span></code> column is now of type <code class="docutils literal notranslate"><span class="pre">datetime64[ns]</span></code> instead of the original string format, allowing efficient handling of time series data.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="setting-a-datetime-index">
+<h2>2. Setting a Datetime Index<a class="headerlink" href="#setting-a-datetime-index" title="Link to this heading">#</a></h2>
+<p>Using a datetime index is crucial for working with time series data efficiently. When we set a datetime column as the index, pandas enables fast and intuitive slicing, filtering, and analysis based on time intervals. This is particularly useful when dealing with large datasets where operations such as resampling, rolling calculations, and time-based groupings are required.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the datetime column as the index</span>
+<span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="resampling-time-series-data">
+<h2>3. Resampling Time Series Data<a class="headerlink" href="#resampling-time-series-data" title="Link to this heading">#</a></h2>
+<p>Resampling allows changing the frequency of time series data (e.g., from daily to monthly), making it easier to analyze trends and patterns at different granularities. For example, resampling daily stock prices to a monthly frequency provides a clearer picture of long-term trends by smoothing out daily fluctuations. Pandas provides the <code class="docutils literal notranslate"><span class="pre">.resample()</span></code> method for this purpose, enabling users to aggregate or interpolate data as needed for analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a time series dataset</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">]},</span>
+                   <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">))</span>
+
+<span class="c1"># Resample from daily to 2-day frequency (mean aggregation)</span>
+<span class="n">df_resampled</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;2D&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_resampled</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">pd.date_range(start='2023-01-01',</span> <span class="pre">periods=5,</span> <span class="pre">freq='D')</span></code> generates a sequence of five daily timestamps, which serve as the index for our dataset. The <code class="docutils literal notranslate"><span class="pre">df.resample('2D').mean()</span></code> operation then changes the frequency of the data from daily to every two days. The argument <code class="docutils literal notranslate"><span class="pre">'2D'</span></code> specifies that the data should be grouped into two-day intervals. Instead of keeping individual daily values, it aggregates the <code class="docutils literal notranslate"><span class="pre">value</span></code> column by computing its mean for each two-day period.</p>
+<p>This transformation is useful for smoothing short-term fluctuations and analyzing data at different granularities, which helps with trend detection and aggregation. The <code class="docutils literal notranslate"><span class="pre">.mean()</span></code> function is commonly used to average values within each resampled period, but other aggregation methods such as <code class="docutils literal notranslate"><span class="pre">.sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">.max()</span></code>, <code class="docutils literal notranslate"><span class="pre">.min()</span></code>, and <code class="docutils literal notranslate"><span class="pre">.median()</span></code> can be used depending on the analytical needs.</p>
+<p>Below is a table of commonly used resampling frequency strings and their meanings:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Frequency String</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>‘D’</p></td>
+<td><p>Daily frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘W’</p></td>
+<td><p>Weekly frequency (end of week)</p></td>
+</tr>
+<tr class="row-even"><td><p>‘M’</p></td>
+<td><p>Monthly frequency (end of month)</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘Q’</p></td>
+<td><p>Quarterly frequency (end of quarter)</p></td>
+</tr>
+<tr class="row-even"><td><p>‘Y’</p></td>
+<td><p>Yearly frequency (end of year)</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘H’</p></td>
+<td><p>Hourly frequency</p></td>
+</tr>
+<tr class="row-even"><td><p>‘T’</p></td>
+<td><p>Minute-level frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘S’</p></td>
+<td><p>Second-level frequency</p></td>
+</tr>
+<tr class="row-even"><td><p>‘2D’</p></td>
+<td><p>Every two days</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘5T’</p></td>
+<td><p>Every five minutes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In cases where multiple columns need to be aggregated using different functions, the <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> method provides flexibility. Instead of applying a single function like <code class="docutils literal notranslate"><span class="pre">.mean()</span></code>, we can specify different functions for different columns.</p>
+<p>For example, consider a dataset with multiple numerical columns:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a sample dataset with multiple columns</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;value1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">],</span>
+    <span class="s1">&#39;value2&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">))</span>
+
+<span class="c1"># Resample and apply different aggregation functions</span>
+<span class="n">df_resampled</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;2D&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s1">&#39;value1&#39;</span><span class="p">:</span> <span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;value2&#39;</span><span class="p">:</span> <span class="s1">&#39;sum&#39;</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_resampled</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="explanation">
+<h3>Explanation:<a class="headerlink" href="#explanation" title="Link to this heading">#</a></h3>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">.resample('2D')</span></code> groups the data into two-day intervals, effectively reducing the granularity of the dataset. Instead of applying a single aggregation function to all columns, the <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> method allows different operations to be applied to different columns. The dictionary passed to <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> specifies that the <code class="docutils literal notranslate"><span class="pre">mean()</span></code> function should be applied to <code class="docutils literal notranslate"><span class="pre">value1</span></code>, calculating the average value within each two-day interval, while <code class="docutils literal notranslate"><span class="pre">sum()</span></code> is applied to <code class="docutils literal notranslate"><span class="pre">value2</span></code>, summing up the values in the same interval. This method is particularly useful when working with datasets that contain multiple features with different analytical requirements. It provides flexibility in summarizing time series data efficiently, ensuring that each column is aggregated in a manner that aligns with the nature of the data and the desired analysis.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="creating-lag-features">
+<h2>4. Creating Lag Features<a class="headerlink" href="#creating-lag-features" title="Link to this heading">#</a></h2>
+<p>Lag features are essential for modeling time-dependent patterns, especially in predictive modeling where past values influence future values. In time series forecasting, models such as ARIMA (AutoRegressive Integrated Moving Average) rely heavily on lagged observations to capture underlying trends and patterns. ARIMA models assume that future values in a series can be explained as a function of past values (autoregression), the degree of differencing needed to make the series stationary (integration), and past forecast errors (moving average). Creating lag features in pandas allows for encoding such dependencies in a dataset, making it easier to train models that can identify trends, seasonality, and autocorrelation within the data. These features are particularly useful when working with financial, economic, and sensor data, where the past significantly influences the future.</p>
+<p>In pandas, two common methods to create lag-based features are <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code>. The <code class="docutils literal notranslate"><span class="pre">.shift(n)</span></code> function moves values down by <code class="docutils literal notranslate"><span class="pre">n</span></code> periods, introducing a lag, while <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code> computes the difference between a value and its previous value <code class="docutils literal notranslate"><span class="pre">n</span></code> periods before. The <code class="docutils literal notranslate"><span class="pre">.diff()</span></code> function is useful for transforming a non-stationary series into a stationary one by removing trends.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="c1"># Create a sample time series dataset</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">]},</span>
+                   <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">))</span>
+
+<span class="c1"># Create a one-day lag feature</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;lag_1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Compute first-order difference</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;diff_1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">.shift(1)</span></code> is applied, it moves each value in the <code class="docutils literal notranslate"><span class="pre">value</span></code> column down by one row, creating a new column <code class="docutils literal notranslate"><span class="pre">lag_1</span></code> that represents the previous day’s value. This transformation allows models to learn from past values and is useful in predictive modeling. The <code class="docutils literal notranslate"><span class="pre">.shift(n)</span></code> function accepts an argument <code class="docutils literal notranslate"><span class="pre">n</span></code>, where increasing <code class="docutils literal notranslate"><span class="pre">n</span></code> shifts the values further back in time. For example, <code class="docutils literal notranslate"><span class="pre">.shift(2)</span></code> would create a two-day lag feature, which can be useful for models that need to account for longer-term dependencies.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">.diff(1)</span></code> function, on the other hand, computes the difference between consecutive days. This transformation is particularly helpful in time series analysis, as it helps stabilize a series by removing trends and making it more suitable for models that assume stationarity. Similar to <code class="docutils literal notranslate"><span class="pre">.shift()</span></code>, the argument <code class="docutils literal notranslate"><span class="pre">n</span></code> in <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code> controls how far back the difference is calculated. A <code class="docutils literal notranslate"><span class="pre">.diff(2)</span></code> would compute the difference between a value and the value two days earlier, which can be useful for identifying multi-day changes in trends. By combining <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code> with different arguments, we can create a diverse set of features that enhance time series modeling and forecasting.</p>
+<p>By combining <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code>, we can create multiple lag features and differenced series to enhance time series analysis, ensuring that meaningful patterns and relationships in the data are effectively captured. Lagged values created with <code class="docutils literal notranslate"><span class="pre">.shift(n)</span></code> help identify temporal dependencies by providing past values as input features, which can be particularly useful in forecasting models such as ARIMA (AutoRegressive Integrated Moving Average) or machine learning models like Random Forest and  neural networks. By incorporating lagged values, these models can better predict future observations based on historical trends.</p>
+<p>Differencing with <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code>, on the other hand, is primarily used to transform non-stationary time series into stationary ones by removing trends. Many time series models, including ARIMA, assume that the underlying data is stationary. By applying <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code>, we can stabilize the mean of the series, making it more suitable for forecasting. Without these transformations, time series models may struggle to capture underlying patterns effectively, leading to poor predictive performance.</p>
+</section>
+<section id="calculating-rolling-statistics">
+<h2>5. Calculating Rolling Statistics<a class="headerlink" href="#calculating-rolling-statistics" title="Link to this heading">#</a></h2>
+<p>Rolling windows are a fundamental technique in time series analysis that allow the calculation of moving averages, variances, and other statistics over a specified window of past observations. This method is useful for smoothing short-term fluctuations and identifying trends in data. </p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute a 3-day moving average</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;rolling_mean_3&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When the <code class="docutils literal notranslate"><span class="pre">.rolling(window=3).mean()</span></code> function is applied, it computes a moving average over a window of three consecutive observations. The rolling window moves across the dataset, taking the average of the last three values at each step. This technique helps smooth short-term fluctuations, making trends and patterns in time series data more apparent.</p>
+<p>One important aspect to consider is that the resulting dataset retains the same number of rows as the original, but the first few values will be <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. This occurs because a full three-value window is not available for computation at the start of the dataset. Specifically, the first two rows will have <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values since the rolling window requires at least three data points to compute a valid mean. This behavior ensures consistency in data alignment while preserving the original indexing of the time series.</p>
+<p>In addition to computing the mean, rolling windows can be used with other functions to analyze different aspects of time series data. For example, rolling standard deviation helps assess the variability of a series over time, which is crucial for detecting periods of high volatility in financial markets. Rolling minimum and maximum values can be used to track local trends and identify outliers.</p>
+<p>Another important application is checking for stationarity, a key assumption in many time series models such as ARIMA. A stationary series has a constant mean and variance over time. By applying <code class="docutils literal notranslate"><span class="pre">.rolling().std()</span></code>, we can observe how variability changes across the series. If the rolling mean and standard deviation remain relatively stable, the series is likely stationary. If they change significantly, differencing or other transformations may be necessary to stabilize the series.</p>
+<p>For example, we can compute rolling mean and standard deviation to check stationarity:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute rolling mean and standard deviation</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;rolling_mean&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;rolling_std&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;rolling_mean&#39;</span><span class="p">,</span> <span class="s1">&#39;rolling_std&#39;</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>In this example, a rolling window of size 5 is applied to compute both the rolling mean and standard deviation. The results can be used to visually inspect whether the mean and variance remain constant over time, which is an essential step in determining whether a series requires transformation before applying time series forecasting models.</p>
+<p>Expanding windows are another useful tool in time series analysis, allowing for cumulative calculations over time rather than a fixed-size rolling window. Unlike rolling windows, which apply a fixed-length window that moves across the data, an expanding window starts from the beginning of the series and increases in size with each step. This method is particularly useful for computing cumulative statistics such as cumulative averages, cumulative sums, and cumulative standard deviations, which provide insights into how a time series evolves over time.</p>
+<p>For example, an expanding mean can be used to calculate the running average of a dataset, which helps track long-term trends while incorporating all past observations:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute an expanding mean</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;expanding_mean&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">expanding</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">.expanding().mean()</span></code> computes the cumulative mean from the start of the dataset to the current row. Unlike a rolling mean, which considers only a fixed number of past observations, the expanding mean includes all prior values, continuously updating as new data points are added. This approach is especially useful in financial applications where cumulative trends in stock prices, revenue, or sales figures are analyzed to detect long-term growth patterns. Expanding statistics can also be applied to cumulative sums, minimum, and maximum values, depending on the analytical needs of the dataset.</p>
+<hr class="docutils" />
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-datetime-objects">1. Working with DateTime Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-strings-to-datetime-format">Converting Strings to Datetime Format</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-a-datetime-index">2. Setting a Datetime Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-time-series-data">3. Resampling Time Series Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#explanation">Explanation:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-lag-features">4. Creating Lag Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-rolling-statistics">5. Calculating Rolling Statistics</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

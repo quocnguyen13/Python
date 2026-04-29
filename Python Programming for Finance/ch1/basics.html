@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Python Basics &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/basics';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Introduction to Strings" href="strings.html" />
+    <link rel="prev" title="Introduction to Programming" href="intro_programming.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Chapter 1: Foundations of Python Programming</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/pandas.html">Chapter 2: Handling Panel Data with pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/numpy_brief.html">Chapter 3: Numerical Python with NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/visualisation.html">Chapter 4: Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/pandas_ts.html">Chapter 5: Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/arima.html">Chapter 6: Timeseries Forecasting with ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/ml.html">Chapter 7: Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/text.html">Chapter 8: Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch1/basics.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch1/basics.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Python Basics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-and-data-types">Variables and Data Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-data-types">Basic Data Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-printing-variables">Creating and Printing Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-functions">Introduction to Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-operators-and-basic-financial-calculations">Arithmetic Operators and Basic Financial Calculations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-precedence-and-parentheses">Operator Precedence and Parentheses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-functions-and-modules">Working with Functions and Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finance-example-continuous-compounding">Finance Example: Continuous Compounding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depreciation-calculation-and-logarithmic-functions">Depreciation Calculation and Logarithmic Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-time-to-reach-a-target-value">Calculating the Time to Reach a Target Value</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-depreciation-and-logarithms">Relationship Between Depreciation and Logarithms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-conversion-and-casting">Type Conversion and Casting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-python-basics">Summary of Python Basics</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="python-basics">
+<h1>Python Basics<a class="headerlink" href="#python-basics" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>In this section, we explore the fundamental building blocks of Python. We begin by introducing variables and data types, which allow us to store and manage information, and gradually move to simple operations on these data types. We also cover control structures such as if-statements and for-loops, giving us full control over the exectution flow of the code.</p>
+</section>
+<section id="variables-and-data-types">
+<h2>Variables and Data Types<a class="headerlink" href="#variables-and-data-types" title="Link to this heading">#</a></h2>
+<p>In Python, <em>variables</em> are like labelled containers that store data we can use and manipulate. They enable us to work with data in meaningful ways, from simple calculations to complex models. Variables are essential in programming because they allow us to name and manage data for reuse.</p>
+<p>Rules for Naming Variables:</p>
+<ul class="simple">
+<li><p>Variable names should start with a letter or an underscore (<code class="docutils literal notranslate"><span class="pre">_</span></code>), but not a number.</p></li>
+<li><p>They can contain letters, numbers, and underscores.</p></li>
+<li><p>Variable names are case-sensitive (<code class="docutils literal notranslate"><span class="pre">interestRate</span></code> and <code class="docutils literal notranslate"><span class="pre">interestrate</span></code> are different).</p></li>
+<li><p>Avoid Python keywords (like <code class="docutils literal notranslate"><span class="pre">for</span></code>, <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>) as variable names.</p></li>
+</ul>
+<p>Examples of Good Variable Names:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">principal</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">interest_rate</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="n">time_period</span> <span class="o">=</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<section id="basic-data-types">
+<h3>Basic Data Types<a class="headerlink" href="#basic-data-types" title="Link to this heading">#</a></h3>
+<p>Python has several basic data types, each used for storing specific kinds of information:</p>
+<ul class="simple">
+<li><p><strong>Integer (<code class="docutils literal notranslate"><span class="pre">int</span></code>)</strong>: Whole numbers, e.g., <code class="docutils literal notranslate"><span class="pre">1000</span></code>, <code class="docutils literal notranslate"><span class="pre">-50</span></code>.</p></li>
+<li><p><strong>Float (<code class="docutils literal notranslate"><span class="pre">float</span></code>)</strong>: Numbers with decimal points, e.g., <code class="docutils literal notranslate"><span class="pre">0.05</span></code>, <code class="docutils literal notranslate"><span class="pre">3.14</span></code>.</p></li>
+<li><p><strong>String (<code class="docutils literal notranslate"><span class="pre">str</span></code>)</strong>: Text data, enclosed in single or double quotes, e.g., <code class="docutils literal notranslate"><span class="pre">&quot;Finance&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">'Hello'</span></code>.</p></li>
+<li><p><strong>Boolean (<code class="docutils literal notranslate"><span class="pre">bool</span></code>)</strong>: Represents <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code> values, used in logical operations (we’ll cover this in detail later).</p></li>
+<li><p><strong>None Type (<code class="docutils literal notranslate"><span class="pre">None</span></code>)</strong>: Represents the absence of a value or a “nothing” value. It is often used as a placeholder or to indicate that no result or data is available.</p></li>
+</ul>
+<p>We’ll explore each of these in more detail as we progress. For now, let’s see how to create and print variables of different types.</p>
+</section>
+<section id="creating-and-printing-variables">
+<h3>Creating and Printing Variables<a class="headerlink" href="#creating-and-printing-variables" title="Link to this heading">#</a></h3>
+<p>In Python, we can assign values to variables using the <code class="docutils literal notranslate"><span class="pre">=</span></code> sign and print their values using the <code class="docutils literal notranslate"><span class="pre">print()</span></code> function.</p>
+<p>Example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">principal</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">interest_rate</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="n">investment_duration</span> <span class="o">=</span> <span class="s2">&quot;5 years&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">principal</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">interest_rate</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">investment_duration</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1000
+0.05
+5 years
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="introduction-to-functions">
+<h3>Introduction to Functions<a class="headerlink" href="#introduction-to-functions" title="Link to this heading">#</a></h3>
+<p>A <em>function</em> is a block of code designed to perform a specific task. Functions can take <em>inputs</em> (called arguments or parameters), process them, and sometimes <em>generate an output</em>.</p>
+<p>For instance, <code class="docutils literal notranslate"><span class="pre">print()</span></code> is a function that takes input (data to display), processes it (formats it for output), and displays it on the screen. Similarly, Python offers a range of built-in functions to accomplish various tasks.</p>
+<p>Another useful function is <code class="docutils literal notranslate"><span class="pre">type()</span></code>, which returns the data type of a variable:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">principal</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">principal</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;int&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="arithmetic-operators-and-basic-financial-calculations">
+<h2>Arithmetic Operators and Basic Financial Calculations<a class="headerlink" href="#arithmetic-operators-and-basic-financial-calculations" title="Link to this heading">#</a></h2>
+<p>Python provides several arithmetic operators that allow us to perform basic mathematical calculations, crucial for finance:</p>
+<ul class="simple">
+<li><p><strong>Addition (<code class="docutils literal notranslate"><span class="pre">+</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b</span></code> is the sum of <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code>, combining their values into a single result.
+Example: <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">+</span> <span class="pre">3</span></code> evaluates to <code class="docutils literal notranslate"><span class="pre">8</span></code>.</p></li>
+<li><p><strong>Subtraction (<code class="docutils literal notranslate"><span class="pre">-</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-</span> <span class="pre">b</span></code> is the difference between <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code>, showing how much <code class="docutils literal notranslate"><span class="pre">a</span></code> exceeds (or falls short of) <code class="docutils literal notranslate"><span class="pre">b</span></code>.
+Example: <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">-</span> <span class="pre">4</span></code> evaluates to <code class="docutils literal notranslate"><span class="pre">6</span></code>.</p></li>
+<li><p><strong>Multiplication (<code class="docutils literal notranslate"><span class="pre">*</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">*</span> <span class="pre">b</span></code> is the product of <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code>, representing repeated addition of <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code> times.
+Example: <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">*</span> <span class="pre">3</span></code> evaluates to <code class="docutils literal notranslate"><span class="pre">21</span></code>.</p></li>
+<li><p><strong>Division (<code class="docutils literal notranslate"><span class="pre">/</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">/</span> <span class="pre">b</span></code> is the quotient of <code class="docutils literal notranslate"><span class="pre">a</span></code> divided by <code class="docutils literal notranslate"><span class="pre">b</span></code>, returning a float.
+Example: <code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">/</span> <span class="pre">2</span></code> evaluates to <code class="docutils literal notranslate"><span class="pre">5.0</span></code>.</p></li>
+<li><p><strong>Exponentiation (<code class="docutils literal notranslate"><span class="pre">**</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">**</span> <span class="pre">b</span></code> means <code class="docutils literal notranslate"><span class="pre">a</span></code> raised to the power of <code class="docutils literal notranslate"><span class="pre">b</span></code>, or <code class="docutils literal notranslate"><span class="pre">a</span></code> multiplied by itself <code class="docutils literal notranslate"><span class="pre">b</span></code> times.
+Example: <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">**</span> <span class="pre">2</span></code> evaluates to <code class="docutils literal notranslate"><span class="pre">25</span></code> (5 squared).</p></li>
+</ul>
+<section id="operator-precedence-and-parentheses">
+<h3>Operator Precedence and Parentheses<a class="headerlink" href="#operator-precedence-and-parentheses" title="Link to this heading">#</a></h3>
+<p>When writing expressions in Python, the order in which operations are performed is determined by <em>operator precedence</em>. Operator precedence ensures that Python evaluates expressions in a consistent and logical manner, similar to the rules followed in mathematics. For example, multiplication and division have higher precedence than addition and subtraction.</p>
+<p><strong>Operator Precedence Table (from highest to lowest):</strong></p>
+<ol class="arabic simple">
+<li><p>Parentheses: <code class="docutils literal notranslate"><span class="pre">()</span></code></p></li>
+<li><p>Exponentiation: <code class="docutils literal notranslate"><span class="pre">**</span></code></p></li>
+<li><p>Multiplication, Division, Floor Division, and Modulus: <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">//</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code></p></li>
+<li><p>Addition and Subtraction: <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code></p></li>
+</ol>
+<p>Python follows these rules unless parentheses are used to explicitly specify the order of operations. Parentheses can be used to group parts of an expression and ensure they are evaluated first, overriding the default precedence.</p>
+<p><strong>Example: Understanding Operator Precedence</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">2</span>  <span class="c1"># Multiplication is performed first</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>20
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Using parentheses to change precedence</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>30
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Example: Parentheses in Financial Calculations</strong></p>
+<p>In financial calculations, parentheses are particularly useful for ensuring the correct order of operations. For example, consider the formula for compound interest:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">P</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">r</span> <span class="o">=</span> <span class="mf">0.05</span>
+<span class="n">t</span> <span class="o">=</span> <span class="mi">5</span>
+
+<span class="c1"># Without parentheses (incorrect calculation)</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">P</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">r</span> <span class="o">**</span> <span class="n">t</span>  <span class="c1"># Exponentiation happens first, leading to an incorrect result</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>  <span class="c1"># Incorrect</span>
+
+<span class="c1"># Correct calculation using parentheses</span>
+<span class="n">A</span> <span class="o">=</span> <span class="n">P</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span> <span class="o">**</span> <span class="n">t</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>  <span class="c1"># Outputs: Correct future value</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1000.0000003125
+1276.2815625000003
+</pre></div>
+</div>
+</div>
+</div>
+<p>Using parentheses ensures that additions and subtractions are performed before multiplication or exponentiation, preventing logical errors in your code.</p>
+<p><strong>Example: Compound Interest Calculation</strong>
+The formula for <em>compound interest</em> is <span class="math notranslate nohighlight">\(A = P \times (1 + r)^t\)</span>, where <span class="math notranslate nohighlight">\(A\)</span> is the future value of the investment, <span class="math notranslate nohighlight">\(P\)</span> is the principal or initial investment, <span class="math notranslate nohighlight">\(r\)</span> is the interest rate, and <span class="math notranslate nohighlight">\(t\)</span> is the time period. In Python:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">P</span> <span class="o">=</span> <span class="mi">1000</span>        <span class="c1"># Principal</span>
+<span class="n">r</span> <span class="o">=</span> <span class="mf">0.05</span>        <span class="c1"># Rate of Interest</span>
+<span class="n">t</span> <span class="o">=</span> <span class="mi">5</span>           <span class="c1"># Time in years</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">P</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span> <span class="o">**</span> <span class="n">t</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1276.2815625000003
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="working-with-functions-and-modules">
+<h2>Working with Functions and Modules<a class="headerlink" href="#working-with-functions-and-modules" title="Link to this heading">#</a></h2>
+<p>Python includes a vast collection of additional functions stored in libraries known as <em>modules</em>. Modules allow us to expand Python’s capabilities beyond its core features, letting us perform advanced calculations, analyse data, and more. One such module is the <em>math</em> module, which contains several useful mathematical functions.</p>
+<p>To use a module in Python, we use the <code class="docutils literal notranslate"><span class="pre">import</span></code> keyword, which makes the module’s functions available in our code.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">math</span></code> module provides access to common mathematical functions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">math.sqrt(x)</span></code>: Returns the square root of <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">math.pow(x,</span> <span class="pre">y)</span></code>: Raises <code class="docutils literal notranslate"><span class="pre">x</span></code> to the power of <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">math.exp(x)</span></code>: Calculates the value of <span class="math notranslate nohighlight">\(e^x\)</span>, where <span class="math notranslate nohighlight">\(e\)</span> is Euler’s number (approximately 2.71828).</p></li>
+</ul>
+<p>To learn more about the <code class="docutils literal notranslate"><span class="pre">math</span></code> module and its capabilities, visit the <a class="reference external" href="https://docs.python.org/3/library/math.html">Python documentation for the <code class="docutils literal notranslate"><span class="pre">math</span></code> module</a>.</p>
+</section>
+<section id="finance-example-continuous-compounding">
+<h2>Finance Example: Continuous Compounding<a class="headerlink" href="#finance-example-continuous-compounding" title="Link to this heading">#</a></h2>
+<p>In finance, <em>continuous compounding</em> calculates the future value of an investment assuming that interest is compounded constantly. This is formulated as <span class="math notranslate nohighlight">\(A = P \times e^{(r \times t)}\)</span>, where  <span class="math notranslate nohighlight">\(e\)</span> is Euler’s number, approximately 2.71828. In Python:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
+
+<span class="n">P</span> <span class="o">=</span> <span class="mi">1000</span>          <span class="c1"># Principal</span>
+<span class="n">r</span> <span class="o">=</span> <span class="mf">0.05</span>          <span class="c1"># Interest Rate</span>
+<span class="n">t</span> <span class="o">=</span> <span class="mi">5</span>             <span class="c1"># Time in years</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">P</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">r</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>  <span class="c1"># Continuous compounding formula</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Future Value (Continuous Compounding): </span><span class="si">{</span><span class="n">A</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Future Value (Continuous Compounding): 1284.0254166877414
+</pre></div>
+</div>
+</div>
+</div>
+<p>This example introduces <code class="docutils literal notranslate"><span class="pre">math.exp()</span></code>, a function from the <code class="docutils literal notranslate"><span class="pre">math</span></code> module that makes it easy to work with continuously compounded interest.</p>
+<p><strong>Example: Depreciation Calculation Using <code class="docutils literal notranslate"><span class="pre">math.log()</span></code></strong></p>
+<p>In finance, depreciation models like the <em>double-declining balance</em> method calculate an asset’s value decline over time. This can be represented with logarithmic functions. For example:</p>
+<div class="math notranslate nohighlight">
+\[
+V = P \times (1 - r)^{t}
+\]</div>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">math.log()</span></code> function, we can transform this to calculate time until an asset’s value reaches a threshold.</p>
+<section id="depreciation-calculation-and-logarithmic-functions">
+<h3>Depreciation Calculation and Logarithmic Functions<a class="headerlink" href="#depreciation-calculation-and-logarithmic-functions" title="Link to this heading">#</a></h3>
+<p>Let’s start by examining a common depreciation formula, where an asset’s value decreases at a constant rate over time. In this example, we’ll use the <em>exponential decay formula</em>:</p>
+<div class="math notranslate nohighlight">
+\[
+V = P \times (1 - r)^{t}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(V\)</span> is the asset’s value at time <span class="math notranslate nohighlight">\(t\)</span>, <span class="math notranslate nohighlight">\(P\)</span> is the initial (purchase) value of the asset, <span class="math notranslate nohighlight">\(r\)</span> is the depreciation rate, and <span class="math notranslate nohighlight">\(t\)</span> is the time period.</p>
+</section>
+</section>
+<section id="calculating-the-time-to-reach-a-target-value">
+<h2>Calculating the Time to Reach a Target Value<a class="headerlink" href="#calculating-the-time-to-reach-a-target-value" title="Link to this heading">#</a></h2>
+<p>Suppose we want to find the time <span class="math notranslate nohighlight">\(t\)</span> it will take for an asset to depreciate to a certain target value <span class="math notranslate nohighlight">\(V\)</span> using a known rate of depreciation <span class="math notranslate nohighlight">\(r\)</span>. We can rearrange the formula and solve for <span class="math notranslate nohighlight">\(t\)</span> using logarithms:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{align}
+V = P \times (1 - r)^{t} &amp; \quad \text{Initial formula} \\
+\frac{V}{P} = (1 - r)^{t}&amp;  \quad \text{Divide by $P$} \\
+\ln\left(\frac{V}{P}\right) = t \cdot \ln(1 - r) &amp; \quad \text{Take natural logarithm} \\
+t = \frac{\ln\left(\frac{V}{P}\right)}{\ln(1 - r)} &amp; \quad \text{Solve for $t$}
+\end{align}
+\end{split}\]</div>
+<p><strong>Python Code Implementation</strong></p>
+<p>Here’s how to implement this in Python using the <code class="docutils literal notranslate"><span class="pre">math.log()</span></code> function, which computes the natural logarithm:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
+
+<span class="c1"># Initial values</span>
+<span class="n">P</span> <span class="o">=</span> <span class="mi">10000</span>          <span class="c1"># Initial asset value</span>
+<span class="n">r</span> <span class="o">=</span> <span class="mf">0.15</span>           <span class="c1"># Depreciation rate (e.g., 15%)</span>
+<span class="n">V</span> <span class="o">=</span> <span class="mi">2000</span>           <span class="c1"># Target asset value</span>
+
+<span class="c1"># Calculate the time to depreciate to target value V</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">V</span> <span class="o">/</span> <span class="n">P</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Time to reach value </span><span class="si">{</span><span class="n">V</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2"> years&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Time to reach value 2000: 9.903079705285256 years
+</pre></div>
+</div>
+</div>
+</div>
+<section id="relationship-between-depreciation-and-logarithms">
+<h3>Relationship Between Depreciation and Logarithms<a class="headerlink" href="#relationship-between-depreciation-and-logarithms" title="Link to this heading">#</a></h3>
+<p>As you may recall from algebra, logarithms help us reverse exponential equations. Since depreciation (like interest) compounds over time, it’s often expressed exponentially. Taking the logarithm allows us to solve for <span class="math notranslate nohighlight">\(t\)</span> when dealing with exponential decay, as logarithms “undo” exponential functions, isolating time as the variable of interest.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Python’s official documentation is an invaluable resource for learning and understanding the language and its libraries. It provides detailed explanations, examples, and references for nearly every feature and module in Python. By consulting the documentation, you can:</p>
+<p>In addition to the documentation, Python offers built-in ways to get help directly in your environment:</p>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">?</span></code> in interactive environments like Jupyter Notebook to quickly access the docstring of a function or object. For example, <code class="docutils literal notranslate"><span class="pre">math.sqrt?</span></code> will display its docstring.</p></li>
+<li><p>Use the help function <code class="docutils literal notranslate"><span class="pre">help()</span></code> to view a detailed description of various functions and objects. For example, <code class="docutils literal notranslate"><span class="pre">help(math.sqrt)</span></code>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="type-conversion-and-casting">
+<h2>Type Conversion and Casting<a class="headerlink" href="#type-conversion-and-casting" title="Link to this heading">#</a></h2>
+<p>When working with different data types in Python, there are times when we need to convert one data type to another. This process is called <em>type conversion</em> or <em>casting</em>. Python supports both explicit casting, where the programmer specifies the conversion, and <em>implicit casting</em>, where Python automatically converts data types when necessary.</p>
+<p><strong>Explicit Casting</strong>
+Explicit casting involves using functions like <code class="docutils literal notranslate"><span class="pre">int()</span></code>, <code class="docutils literal notranslate"><span class="pre">float()</span></code>, or <code class="docutils literal notranslate"><span class="pre">str()</span></code> to convert data types. For example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Explicit conversion</span>
+<span class="n">num_str</span> <span class="o">=</span> <span class="s2">&quot;100&quot;</span>
+<span class="n">num_int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_str</span><span class="p">)</span>  <span class="c1"># Converts string to integer</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">num_int</span> <span class="o">+</span> <span class="mi">50</span><span class="p">)</span>     <span class="c1"># Outputs: 150</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>150
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pi</span> <span class="o">=</span> <span class="mf">3.14159</span>
+<span class="n">pi_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span> <span class="c1"># Converts float to string</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pi_str</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3.14159
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Implicit Casting</strong>
+Implicit casting happens automatically when Python combines values of different types. For instance, when performing operations between integers and floats, Python automatically converts the integer to a float to avoid data loss.</p>
+<p>Example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Implicit conversion</span>
+<span class="n">num_int</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">num_float</span> <span class="o">=</span> <span class="mf">2.5</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">num_int</span> <span class="o">+</span> <span class="n">num_float</span>  <span class="c1"># Integer is implicitly converted to float</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7.5
+</pre></div>
+</div>
+</div>
+</div>
+<p>Python handles implicit conversions carefully to minimise unexpected results, but it’s essential to understand when and how this occurs to ensure the integrity of your calculations.</p>
+<div class="admonition-try-it-yourself admonition">
+<p class="admonition-title">Try It Yourself!</p>
+<p>Try running the examples above in your Python environment. Use the <code class="docutils literal notranslate"><span class="pre">type()</span></code> function to inspect the type of each variable after performing conversions. Experiment with explicit casting, such as converting strings to integers, and observe how Python automatically handles implicit casting during operations.</p>
+</div>
+</section>
+<section id="summary-of-python-basics">
+<h2>Summary of Python Basics<a class="headerlink" href="#summary-of-python-basics" title="Link to this heading">#</a></h2>
+<p>In this section, we introduced key Python concepts to build a foundation for programming. <em>Variables</em> were discussed as tools for storing and labelling data, with <em>data types</em> defining the nature of the stored values, such as numbers or strings. <em>Functions</em> follow the input-process-output model, taking inputs, performing a task, and producing outputs, as seen in examples like <code class="docutils literal notranslate"><span class="pre">print(x)</span></code> or <code class="docutils literal notranslate"><span class="pre">type(1)</span></code>. Lastly, we looked at <em>modules</em>, which are collections of pre-written code that extend Python’s functionality. For instance, the <code class="docutils literal notranslate"><span class="pre">math</span></code> module provides useful mathematical functions to handle more complex calculations.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro_programming.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduction to Programming</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="strings.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction to Strings</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-and-data-types">Variables and Data Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-data-types">Basic Data Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-printing-variables">Creating and Printing Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-functions">Introduction to Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-operators-and-basic-financial-calculations">Arithmetic Operators and Basic Financial Calculations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-precedence-and-parentheses">Operator Precedence and Parentheses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-functions-and-modules">Working with Functions and Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finance-example-continuous-compounding">Finance Example: Continuous Compounding</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depreciation-calculation-and-logarithmic-functions">Depreciation Calculation and Logarithmic Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-the-time-to-reach-a-target-value">Calculating the Time to Reach a Target Value</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relationship-between-depreciation-and-logarithms">Relationship Between Depreciation and Logarithms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#type-conversion-and-casting">Type Conversion and Casting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-of-python-basics">Summary of Python Basics</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1075 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Linear Regression &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/ols';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Introduction to Logistic Regression" href="logit.html" />
+    <link rel="prev" title="Introduction to Machine Learning" href="ml.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Introduction to Pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_brief.html">Introduction to NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualisation.html">Introduction to Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_ts.html">Essentials of Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arima.html">Introduction to ARIMA</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="ml.html">Introduction to Machine Learning</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch2/ols.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch2/ols.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Linear Regression</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-synthetic-data">Generating Synthetic Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualise-the-data">Visualise the Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-test-sets">Training and Test Sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#splitting-data-in-scikit-learn">Splitting Data in Scikit-Learn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-a-linear-regression-model">Fitting a Linear Regression Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-fitting-the-model">Creating and Fitting the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-the-model-parameters">Inspecting the Model Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#making-predictions">Making Predictions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-the-model">Evaluating the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualising-the-fit">Visualising the Fit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualise-the-fitted-line">Visualise the Fitted Line</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-coefficients">Model Coefficients</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-diagnostics">Model Diagnostics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#residual-analysis">Residual Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#residual-histogram">Residual Histogram</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-metrics-and-model-fit">Error Metrics and Model Fit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#q-q-plot-quantile-quantile-plot">Q-Q Plot (Quantile-Quantile Plot)</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="introduction-to-linear-regression">
+<h1>Introduction to Linear Regression<a class="headerlink" href="#introduction-to-linear-regression" title="Link to this heading">#</a></h1>
+<p>Scikit-Learn is one of the most widely used machine learning libraries in Python. It provides simple and efficient tools for machine learning and statistical modelling, including classification, regression, clustering, and dimensionality reduction. Scikit-Learn is built on top of key Python libraries like <em>NumPy</em>, <em>SciPy</em>, and <em>Matplotlib</em>, making it easy to integrate into the broader Python ecosystem.</p>
+<p>Scikit-Learn includes a wide range of pre-built machine learning models and utilities for tasks such as:</p>
+<ul class="simple">
+<li><p>Preprocessing data (e.g., scaling and encoding)</p></li>
+<li><p>Building models (e.g., linear regression, decision trees, support vector machines)</p></li>
+<li><p>Evaluating model performance</p></li>
+<li><p>Cross-validation and hyperparameter tuning</p></li>
+</ul>
+<p>It also follows a consistent interface, which makes it easy to switch between models and try different approaches. In this section, we will walk through a simple example using Scikit-Learn to create and train a linear regression model.</p>
+<p>To understand how linear regression works, let us start with a simple scenario. Assume we have a dataset consisting of pairs of input and output values. The relationship between the input and output is governed by a linear equation of the form:</p>
+<div class="math notranslate nohighlight">
+\[
+y = 3x + 5 + \epsilon
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(x\)</span> is the input, <span class="math notranslate nohighlight">\(y\)</span> is the output, and <span class="math notranslate nohighlight">\(\epsilon \sim \mathcal{N}(0, 1)\)</span> represents Gaussian noise with mean zero and standard deviation one.</p>
+<p>In reality, we would not know the exact equation or the values of the coefficients (3 and 5). The task of modelling is to discover or infer this underlying function from the given data.</p>
+<p>Since real-world data is rarely perfect, we add some random noise to simulate variability and uncertainty in the data. This makes the problem more realistic and closer to real-world scenarios where data is often noisy.</p>
+<p>Our goal is to use Scikit-Learn to create a linear regression model that can uncover this hidden relationship between the input and output values purely from the data.</p>
+<section id="generating-synthetic-data">
+<h2>Generating Synthetic Data<a class="headerlink" href="#generating-synthetic-data" title="Link to this heading">#</a></h2>
+<p>To create a dataset for our linear regression example, we need to generate synthetic data that follows the equation we defined earlier:</p>
+<div class="math notranslate nohighlight">
+\[
+y = 3x + 5 + \epsilon
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\epsilon \sim \mathcal{N}(0, 1)\)</span> represents Gaussian noise with mean zero and standard deviation one.</p>
+<p>We will use the <em>NumPy</em> library to generate the data. NumPy is a powerful library for numerical computing in Python. It allows us to create and manipulate arrays of data efficiently.</p>
+<p>First, we need to import NumPy:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In NumPy, we can generate random numbers using the <code class="docutils literal notranslate"><span class="pre">np.random.rand()</span></code> function, which creates random values between 0 and 1. Since we want values between 0 and 2, we can multiply the result by 2:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set a random seed for reproducibility</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># Generate 100 random values for x between 0 and 2</span>
+<span class="n">X</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">np.random.seed(42)</span></code> sets the random seed, which ensures that the same set of random numbers is generated every time the code is run. This helps to reproduce the same results.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">np.random.rand(100,</span> <span class="pre">1)</span></code> generates a 100 x 1 array of random values between 0 and 1.</p></li>
+<li><p>Multiplying by 2 scales the values to be between 0 and 2.</p></li>
+</ul>
+<p>Next, we compute the output values <span class="math notranslate nohighlight">\(y\)</span> based on the equation <span class="math notranslate nohighlight">\(y = 3x + 5 + \epsilon\)</span>. To add noise, we use <code class="docutils literal notranslate"><span class="pre">np.random.randn()</span></code> to generate random values from a normal distribution with mean zero and standard deviation one:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate y values based on the linear equation with noise</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">X</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">*</span> <span class="pre">X</span> <span class="pre">+</span> <span class="pre">5</span></code> computes the true linear relationship, and <code class="docutils literal notranslate"><span class="pre">np.random.randn(100,</span> <span class="pre">1)</span></code> generates a 100 x 1 array of random noise values from a normal distribution with mean zero and standard deviation one.</p>
+<p>We now have a dataset consisting of pairs of input values <span class="math notranslate nohighlight">\(x\)</span> and corresponding output values <span class="math notranslate nohighlight">\(y\)</span>. The noise term makes the data more realistic and introduces some variability, similar to what we would see in real-world data.</p>
+<p>To make the data easier to handle for visualisation purposes, we can store it in a pandas DataFrame:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="c1"># Create a DataFrame from the data</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;X&#39;</span><span class="p">:</span> <span class="n">X</span><span class="o">.</span><span class="n">flatten</span><span class="p">(),</span>
+    <span class="s1">&#39;y&#39;</span><span class="p">:</span> <span class="n">y</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+<span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>          X          y
+0  0.749080   7.334288
+1  1.901429  10.405278
+2  1.463988   9.483724
+3  1.197317   6.604382
+4  0.312037   5.716440
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">X.flatten()</span></code> converts the Numpy array from a 2D structure (100 rows, 1 column) to a 1D array (100 values). <code class="docutils literal notranslate"><span class="pre">pd.DataFrame()</span></code> creates a table where the column names are <code class="docutils literal notranslate"><span class="pre">'X'</span></code> and <code class="docutils literal notranslate"><span class="pre">'y'</span></code>. Note that the data is given to the DataFrame in form of a dictionary.</p>
+<p>This data will now serve as the training set for our linear regression model. The task of the model will be to uncover the underlying relationship between <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> from the data, despite the noise.</p>
+</section>
+<section id="visualise-the-data">
+<h2>Visualise the Data<a class="headerlink" href="#visualise-the-data" title="Link to this heading">#</a></h2>
+<p>Let us now plot the data to see the relationship:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Data&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Generated Data&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/6ad0dc1d289f2a3e51f53fa9a70dbba0f1890ccd9201bc9e018283ad149d7a6d.png" src="../_images/6ad0dc1d289f2a3e51f53fa9a70dbba0f1890ccd9201bc9e018283ad149d7a6d.png" />
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Why Scikit-Learn Uses NumPy Arrays</strong></p>
+<p>Before we train a linear regression model using Scikit-Learn, it’s important to understand why Scikit-Learn expects the input data to be in the form of <em>NumPy arrays</em> rather than <em>pandas DataFrames</em>.</p>
+<p>Scikit-Learn is built on top of NumPy and is designed to operate directly on NumPy arrays because of their efficiency and compatibility with lower-level numerical libraries like <em>BLAS</em> and <em>LAPACK</em>. NumPy arrays are highly optimised for numerical computations and provide fast, low-level operations on large datasets.</p>
+<p>While pandas DataFrames are more convenient for data manipulation and exploration, they are essentially wrappers around NumPy arrays. When you pass a pandas DataFrame to a Scikit-Learn model, it is automatically converted to a NumPy array under the hood.</p>
+<p>However, there are important reasons why Scikit-Learn works directly with NumPy arrays:</p>
+<ul class="simple">
+<li><p><strong>Performance</strong> – NumPy arrays are implemented in C, which makes them faster and more memory-efficient for large datasets.</p></li>
+<li><p><strong>Consistency</strong> – Numerical operations and matrix algebra are simpler and more consistent when working with NumPy arrays.</p></li>
+<li><p><strong>Compatibility</strong> – Many machine learning algorithms rely on linear algebra operations (e.g., matrix multiplication), which are naturally supported by NumPy.</p></li>
+</ul>
+<p>Therefore, when preparing data for machine learning with Scikit-Learn, it’s common to convert pandas DataFrames to NumPy arrays explicitly:</p>
+</div>
+</section>
+<section id="training-and-test-sets">
+<h2>Training and Test Sets<a class="headerlink" href="#training-and-test-sets" title="Link to this heading">#</a></h2>
+<p>When building a machine learning model, it is important to evaluate how well the model performs on new, unseen data. If we only evaluate the model on the same data it was trained on, we cannot be sure that it will generalise well to new data. This is why we divide the data into two sets:</p>
+<ul class="simple">
+<li><p><strong>Training set</strong>: This is the portion of the data used to train the model. In other words, it is used to adjust the model parameters so that the model learns the underlying relationship between inputs and outputs.</p></li>
+<li><p><strong>Test set</strong>: This is the portion of the data set aside to evaluate the model’s performance on new, unseen data. This helps estimate how well the model will perform when faced with real-world data.</p></li>
+</ul>
+<p>The key reason for splitting the data is to detect and prevent <em>overfitting</em>. Overfitting occurs when the model performs well on the training data but poorly on new data because it has learned patterns that are too specific to the training set rather than generalisable trends.</p>
+<p>If we train and test the model on the same data, the model might simply “memorise” the training data rather than learn general patterns. This would result in high accuracy on the training set but poor performance on new data, which indicates that the model is not generalising well.</p>
+<p>By holding back some data for testing, we can check whether the model is genuinely learning useful patterns or just memorising the training data. If the model performs well on the training set but poorly on the test set, it is likely overfitting.</p>
+</section>
+<section id="splitting-data-in-scikit-learn">
+<h2>Splitting Data in Scikit-Learn<a class="headerlink" href="#splitting-data-in-scikit-learn" title="Link to this heading">#</a></h2>
+<p>Scikit-Learn makes it easy to split data into training and test sets using the <code class="docutils literal notranslate"><span class="pre">train_test_split</span></code> function. The most common split is 80% for training and 20% for testing, but other ratios (such as 70%/30%) can also be used depending on the size of the dataset.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.model_selection</span> <span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="c1"># Split into training and test sets (80% train, 20% test)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Explanaition</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">train_test_split</span></code> is a function that splits the data into training and test sets.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X_train</span></code>, <code class="docutils literal notranslate"><span class="pre">y_train</span></code> contain the input and output pairs used for training the model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">X_test</span></code>, <code class="docutils literal notranslate"><span class="pre">y_test</span></code> contain the input and output pairs used for evaluating the model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_size=0.2</span></code> specifies that 20% of the data should be held out for testing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">random_state=42</span></code> sets the random seed so that the same split is generated every time the code is run (useful for reproducibility).</p></li>
+</ul>
+<p>After splitting, the training set is used to adjust the model’s parameters, and the test set is used only for final evaluation. This ensures that the model is judged on data it has never seen before, providing a realistic measure of its performance.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Why Set <code class="docutils literal notranslate"><span class="pre">random_state</span></code>?</strong>
+Machine learning models involve some randomness in how they sample or process data. Setting <code class="docutils literal notranslate"><span class="pre">random_state</span></code> ensures that the same random process is used each time, which allows you (and others) to reproduce the same results when running the code.</p>
+</div>
+</section>
+<section id="fitting-a-linear-regression-model">
+<h2>Fitting a Linear Regression Model<a class="headerlink" href="#fitting-a-linear-regression-model" title="Link to this heading">#</a></h2>
+<p>Once we have prepared the data and split it into training and test sets, we can create and train a linear regression model using Scikit-Learn’s <code class="docutils literal notranslate"><span class="pre">LinearRegression</span></code> class.</p>
+<p>A linear regression model aims to find the best-fit line that describes the relationship between the input variable <span class="math notranslate nohighlight">\(x\)</span> and the output variable <span class="math notranslate nohighlight">\(y\)</span>. The model assumes that this relationship can be described using a linear equation of the form:</p>
+<div class="math notranslate nohighlight">
+\[
+y = \theta_0 x + \theta_1
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(x\)</span> is the input, <span class="math notranslate nohighlight">\(y\)</span> is the predicted output, <span class="math notranslate nohighlight">\(\theta_0\)</span> is the slope (which determines how steep the line is), and <span class="math notranslate nohighlight">\(\theta_1\)</span> is the intercept (the value of <span class="math notranslate nohighlight">\(y\)</span> when <span class="math notranslate nohighlight">\(x = 0\)</span>).</p>
+<p>In machine learning terms, <span class="math notranslate nohighlight">\(\theta_0\)</span> and <span class="math notranslate nohighlight">\(\theta_1\)</span> are the <em>model parameters</em> that need to be learned from the training data. The goal of training is to adjust these parameters so that the model predicts values of <span class="math notranslate nohighlight">\(y\)</span> that are as close as possible to the true values in the training set.</p>
+</section>
+<section id="creating-and-fitting-the-model">
+<h2>Creating and Fitting the Model<a class="headerlink" href="#creating-and-fitting-the-model" title="Link to this heading">#</a></h2>
+<p>We can create and fit a linear regression model using the following code:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.linear_model</span> <span class="kn">import</span> <span class="n">LinearRegression</span>
+
+<span class="c1"># Create a linear regression model</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span>
+
+<span class="c1"># Fit the model to the training data</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">LinearRegression()</span></code> function creates a linear regression model, and the <code class="docutils literal notranslate"><span class="pre">fit(X_train,</span> <span class="pre">y_train)</span></code> function trains the model by finding the best values of the slope and intercept based on the training data.</p>
+<p>Training the model involves solving an <em>optimisation problem</em>. The goal is to minimise the difference between the predicted values (<span class="math notranslate nohighlight">\(\hat{y}\)</span>) and the true values (<span class="math notranslate nohighlight">\(y\)</span>) from the training set.</p>
+<p>The difference between the predicted and true values is measured using the <em>Mean Squared Error (MSE)</em>, which is defined follows, and the goal of the training process involves adjusting <span class="math notranslate nohighlight">\(\theta_0\)</span> and <span class="math notranslate nohighlight">\(\theta_1\)</span> to minimise the MSE.</p>
+<div class="math notranslate nohighlight">
+\[
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is the number of training examples, <span class="math notranslate nohighlight">\(y_i\)</span> is the true value of the output for the <span class="math notranslate nohighlight">\(i\)</span>th data point, and <span class="math notranslate nohighlight">\(\hat{y}_i\)</span> is the predicted value for the <span class="math notranslate nohighlight">\(i\)</span>th data point.</p>
+</section>
+<section id="inspecting-the-model-parameters">
+<h2>Inspecting the Model Parameters<a class="headerlink" href="#inspecting-the-model-parameters" title="Link to this heading">#</a></h2>
+<p>After fitting the model, we can inspect the learned slope and intercept using the <code class="docutils literal notranslate"><span class="pre">coef_</span></code> and <code class="docutils literal notranslate"><span class="pre">intercept_</span></code> attributes:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the learned slope and intercept</span>
+<span class="n">slope</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">intercept</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">intercept_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model slope (theta_0): </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model intercept (theta_1): </span><span class="si">{</span><span class="n">intercept</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model slope (theta_0): 2.80
+Model intercept (theta_1): 5.14
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">coef_</span></code> attribute returns the slope <span class="math notranslate nohighlight">\(\theta_0\)</span>, while the <code class="docutils literal notranslate"><span class="pre">intercept_</span></code> attribute returns the intercept <span class="math notranslate nohighlight">\(\theta_1\)</span>.</p>
+<p>These values are close to the original values of 3 and 5 used to generate the synthetic data, which indicates that the model has learned the underlying pattern correctly.</p>
+</section>
+<section id="making-predictions">
+<h2>Making Predictions<a class="headerlink" href="#making-predictions" title="Link to this heading">#</a></h2>
+<p>Once the model has been trained, we can use it to make predictions on new data. In this case, we will test how well the model generalises to unseen data by making predictions on the test set.</p>
+<p>Scikit-Learn provides the <code class="docutils literal notranslate"><span class="pre">predict()</span></code> function to generate predictions using the trained model:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make predictions on the test set</span>
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">predict()</span></code> function takes the input values from the test set (<code class="docutils literal notranslate"><span class="pre">X_test</span></code>) and returns the predicted values (<code class="docutils literal notranslate"><span class="pre">y_pred</span></code>) based on the learned parameters. The model uses the equation:</p>
+<div class="math notranslate nohighlight">
+\[
+\hat{y} = \theta_0 x + \theta_1
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta_0\)</span> and <span class="math notranslate nohighlight">\(\theta_1\)</span> are the slope and intercept that were learned during training.</p>
+</section>
+<section id="evaluating-the-model">
+<h2>Evaluating the Model<a class="headerlink" href="#evaluating-the-model" title="Link to this heading">#</a></h2>
+<p>To evaluate how well the model fits the data, we can calculate the <em>Mean Squared Error (MSE)</em> on the test set. The MSE measures the average squared difference between the actual and predicted values:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is the number of test examples, <span class="math notranslate nohighlight">\(y_i\)</span> is the true output, and <span class="math notranslate nohighlight">\(\hat{y}_i\)</span> is the predicted output.</p>
+<p>Scikit-Learn provides a function to compute the MSE directly:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">mean_squared_error</span>
+
+<span class="c1"># Calculate the mean squared error</span>
+<span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean Squared Error: </span><span class="si">{</span><span class="n">mse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Squared Error: 0.65
+</pre></div>
+</div>
+</div>
+</div>
+<p>A lower MSE indicates that the predicted values are close to the true values, suggesting that the model has successfully learned the underlying relationship in the data.</p>
+<p>In addition to MSE, other common evaluation metrics for regression tasks include:</p>
+<ul class="simple">
+<li><p><strong>Mean Absolute Error (MAE):</strong> Measures the average absolute difference between predicted and true values.</p></li>
+<li><p><strong>R-squared (<span class="math notranslate nohighlight">\(R^2\)</span>):</strong> Measures the proportion of the variance in the output that is explained by the input. A value close to 1 indicates a strong fit.</p></li>
+</ul>
+<p>We can compute these metrics using Scikit-Learn:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">r2_score</span>
+
+<span class="c1"># Calculate MAE and R-squared</span>
+<span class="n">mae</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean Absolute Error: </span><span class="si">{</span><span class="n">mae</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;R-squared: </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Absolute Error: 0.59
+R-squared: 0.81
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="visualising-the-fit">
+<h2>Visualising the Fit<a class="headerlink" href="#visualising-the-fit" title="Link to this heading">#</a></h2>
+<p>A useful way to understand how well the model fits the data is to plot the original data points and the fitted line:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+
+<span class="c1"># Plot the original data points</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Test Data&#39;</span><span class="p">)</span>
+
+<span class="c1"># Plot the fitted line</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Fitted Line&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Linear Regression Fit&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/b53c2176596cca473e017ff05500fd8a30fb4e45e3bb82a69803cd3be24311f2.png" src="../_images/b53c2176596cca473e017ff05500fd8a30fb4e45e3bb82a69803cd3be24311f2.png" />
+</div>
+</div>
+<p>The scatter plot shows the test data points, while the red line shows the model’s predictions. If the red line follows the pattern of the data points closely, the model has likely captured the underlying relationship correctly.</p>
+<p>A perfect fit would have all points lying exactly on the line, but in practice, some variation is expected due to the noise introduced in the data.</p>
+</section>
+<section id="visualise-the-fitted-line">
+<h2>Visualise the Fitted Line<a class="headerlink" href="#visualise-the-fitted-line" title="Link to this heading">#</a></h2>
+<p>We can visualise the fitted line along with the original data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Data&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">X_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Fitted Line&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;X&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Linear Regression Fit&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/cb2a4d729e75b772adbfa7932f7a699da2207cb09eb6db67dd7b03d4c228f957.png" src="../_images/cb2a4d729e75b772adbfa7932f7a699da2207cb09eb6db67dd7b03d4c228f957.png" />
+</div>
+</div>
+</section>
+<section id="model-coefficients">
+<h2>Model Coefficients<a class="headerlink" href="#model-coefficients" title="Link to this heading">#</a></h2>
+<p>Finally, we can print the learned parameters (slope and intercept):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Model slope (theta_0): </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Model intercept (theta_1): </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">intercept_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Model slope (theta_0): 2.80
+Model intercept (theta_1): 5.14
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="model-diagnostics">
+<h2>Model Diagnostics<a class="headerlink" href="#model-diagnostics" title="Link to this heading">#</a></h2>
+<p>After fitting a linear regression model, it is essential to evaluate how well the model captures the relationship between the input and output data. Diagnostics help to identify whether the model’s underlying assumptions hold and whether the model is generalising well to unseen data. Effective model diagnostics can reveal issues such as poor fit, heteroscedasticity (uneven variance), non-linearity, and outliers, allowing you to refine the model or explore alternative approaches.</p>
+<p>Linear regression models rely on a few key assumptions: the relationship between the input and output is approximately linear; the residuals (differences between the true and predicted values) are normally distributed with a mean of zero; the variance of the residuals is constant (homoscedasticity); and the residuals are independent (i.e., no autocorrelation). While Scikit-Learn does not provide a built-in function to generate a full set of regression diagnostics, it gives access to the key components (such as residuals, coefficients, and predictions) needed to assess model quality. This section introduces common diagnostic tools and demonstrates how to implement them using Scikit-Learn and related libraries.</p>
+<section id="residual-analysis">
+<h3>Residual Analysis<a class="headerlink" href="#residual-analysis" title="Link to this heading">#</a></h3>
+<p>Residuals are the differences between the actual values and the predicted values:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{Residual} = y_{\text{true}} - y_{\text{predicted}}
+\]</div>
+<p>An essential diagnostic step is to check whether the residuals are randomly distributed around zero without any clear pattern. A structured pattern in the residuals could indicate that the model is failing to capture some underlying trend or non-linearity in the data.</p>
+<p>We can compute the residuals and plot them against the predicted values:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+
+<span class="c1"># Compute residuals</span>
+<span class="n">residuals</span> <span class="o">=</span> <span class="n">y_test</span> <span class="o">-</span> <span class="n">y_pred</span>
+
+<span class="c1"># Plot residuals</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">residuals</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>  <span class="c1"># Reference line at 0</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Predicted Values&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Residuals&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Residual Plot&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/b3e18f192a34a3e6cdb63a4f304621a490c90fb29437809e860990f02a5f27d8.png" src="../_images/b3e18f192a34a3e6cdb63a4f304621a490c90fb29437809e860990f02a5f27d8.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">scatter()</span></code> function creates a scatter plot where the x-axis represents the predicted values and the y-axis represents the residuals. The <code class="docutils literal notranslate"><span class="pre">axhline()</span></code> function draws a horizontal reference line at zero to help visually assess whether the residuals are centred around zero. If the residuals are randomly scattered around zero, the linear model is likely appropriate for the data. If the residuals show a clear pattern (e.g., curvature), this may suggest that the relationship between the inputs and outputs is not truly linear. If the spread of the residuals increases or decreases with the predicted values, this indicates heteroscedasticity (non-constant variance).</p>
+</section>
+<section id="residual-histogram">
+<h3>Residual Histogram<a class="headerlink" href="#residual-histogram" title="Link to this heading">#</a></h3>
+<p>The residuals should be approximately normally distributed. Plotting a histogram helps verify this assumption:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Residuals&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Frequency&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Histogram of Residuals&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/f55e6826223c2dacd01cc71c8594c23022a2215d59dcdde7030ebbf678f4f77d.png" src="../_images/f55e6826223c2dacd01cc71c8594c23022a2215d59dcdde7030ebbf678f4f77d.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">hist()</span></code> function creates a histogram, which groups the residuals into bins and shows the frequency of values within each bin. The <code class="docutils literal notranslate"><span class="pre">bins=20</span></code> argument sets the number of bins to 20, and <code class="docutils literal notranslate"><span class="pre">edgecolor='black'</span></code> adds black edges to the bars for better visual clarity. A roughly symmetric, bell-shaped histogram suggests that the residuals are normally distributed, which supports the assumption of normality. Significant skewness or multiple peaks may suggest that the model is missing some underlying structure in the data.</p>
+</section>
+<section id="error-metrics-and-model-fit">
+<h3>Error Metrics and Model Fit<a class="headerlink" href="#error-metrics-and-model-fit" title="Link to this heading">#</a></h3>
+<p>Scikit-Learn provides built-in functions to compute common regression performance metrics. The <em>mean squared error (MSE)</em> measures the average squared difference between the predicted and true values:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{MSE} = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2
+\]</div>
+<p>where ( y_i ) is the true value for the ( i )th observation, ( \hat{y}_i ) is the predicted value, and ( n ) is the number of observations. A smaller MSE indicates that the model is fitting the data more accurately, but because it squares the errors, large deviations have a disproportionate impact on the result.</p>
+<p>The <em>mean absolute error (MAE)</em> measures the average absolute difference between the predicted and true values:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{MAE} = \frac{1}{n} \sum_{i=1}^n |y_i - \hat{y}_i|
+\]</div>
+<p>MAE is more robust to large errors since it treats all deviations equally rather than giving higher weight to larger deviations.</p>
+<p>The <em>R-squared</em> value measures the proportion of variance in the dependent variable that is explained by the model. It is computed as:</p>
+<div class="math notranslate nohighlight">
+\[
+R^2 = 1 - \frac{\sum (y_{\text{true}} - y_{\text{predicted}})^2}{\sum (y_{\text{true}} - \bar{y})^2}
+\]</div>
+<p>An R-squared value close to 1 indicates that the model explains most of the variation in the data, while a value close to 0 indicates poor fit.</p>
+<p>We can compute these metrics using Scikit-Learn:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">mean_squared_error</span><span class="p">,</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">r2_score</span>
+
+<span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">mae</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Mean Squared Error (MSE): </span><span class="si">{</span><span class="n">mse</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Mean Absolute Error (MAE): </span><span class="si">{</span><span class="n">mae</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;R-squared: </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Squared Error (MSE): 0.65
+Mean Absolute Error (MAE): 0.59
+R-squared: 0.81
+</pre></div>
+</div>
+</div>
+</div>
+<p>A low MSE and MAE combined with a high R-squared value indicate that the model is performing well. A very high R-squared value combined with poor performance on new data may suggest overfitting.</p>
+</section>
+<section id="q-q-plot-quantile-quantile-plot">
+<h3>Q-Q Plot (Quantile-Quantile Plot)<a class="headerlink" href="#q-q-plot-quantile-quantile-plot" title="Link to this heading">#</a></h3>
+<p>A Q-Q plot compares the distribution of residuals to a normal distribution. If the residuals are normally distributed, they should fall approximately along the diagonal line:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">scipy.stats</span> <span class="k">as</span> <span class="nn">stats</span>
+
+<span class="c1"># Flatten residuals to 1D</span>
+<span class="n">residuals</span> <span class="o">=</span> <span class="n">residuals</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
+<span class="c1"># Create a Q-Q plot</span>
+<span class="n">stats</span><span class="o">.</span><span class="n">probplot</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="s2">&quot;norm&quot;</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="n">plt</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Q-Q Plot&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/225db092237310e373b39770a8da4bdbad8f19f01a41a87c90717638fd9bd083.png" src="../_images/225db092237310e373b39770a8da4bdbad8f19f01a41a87c90717638fd9bd083.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">probplot()</span></code> function creates a Q-Q plot where the x-axis represents the theoretical quantiles of a normal distribution and the y-axis represents the sample quantiles of the residuals. If the points follow a straight line, the residuals are normally distributed, supporting the linear regression assumptions. If the points deviate significantly from the line, the residuals are not normally distributed, which may suggest that the model is missing some underlying pattern or that the data includes significant outliers.</p>
+<p>The combination of residual analysis, error metrics, and influence measures provides a comprehensive view of how well the linear regression model fits the data. Residual plots and Q-Q plots assess the validity of the model’s assumptions, while metrics such as MSE, MAE, and R-squared quantify overall model accuracy.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ml.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduction to Machine Learning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="logit.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction to Logistic Regression</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-synthetic-data">Generating Synthetic Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualise-the-data">Visualise the Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-and-test-sets">Training and Test Sets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#splitting-data-in-scikit-learn">Splitting Data in Scikit-Learn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-a-linear-regression-model">Fitting a Linear Regression Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-fitting-the-model">Creating and Fitting the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-the-model-parameters">Inspecting the Model Parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#making-predictions">Making Predictions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-the-model">Evaluating the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualising-the-fit">Visualising the Fit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualise-the-fitted-line">Visualise the Fitted Line</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-coefficients">Model Coefficients</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-diagnostics">Model Diagnostics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#residual-analysis">Residual Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#residual-histogram">Residual Histogram</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-metrics-and-model-fit">Error Metrics and Model Fit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#q-q-plot-quantile-quantile-plot">Q-Q Plot (Quantile-Quantile Plot)</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

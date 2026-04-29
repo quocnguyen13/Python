@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 7: Introduction to Machine Learning &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch2/ml';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Introduction to Linear Regression" href="ols.html" />
+    <link rel="prev" title="Chapter 6: Timeseries Forecasting with ARIMA" href="arima.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas.html">Chapter 2: Handling Panel Data with pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy_brief.html">Chapter 3: Numerical Python with NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualisation.html">Chapter 4: Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pandas_ts.html">Chapter 5: Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arima.html">Chapter 6: Timeseries Forecasting with ARIMA</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Chapter 7: Introduction to Machine Learning</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="text.html">Chapter 8: Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch2/ml.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch2/ml.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 7: Introduction to Machine Learning</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logic-and-symbolic-reasoning-in-classic-ai">Logic and Symbolic Reasoning in Classic AI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-within-ai">Machine Learning within AI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deep-learning-within-machine-learning">Deep Learning within Machine Learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-model">What is a model?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-parameters-and-optimisation">Model Parameters and Optimisation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-simple-example">A Simple Example</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-7-introduction-to-machine-learning">
+<h1>Chapter 7: Introduction to Machine Learning<a class="headerlink" href="#chapter-7-introduction-to-machine-learning" title="Link to this heading">#</a></h1>
+<p>Artificial Intelligence (AI) refers to the development of computer systems that can perform tasks that typically require human intelligence. These tasks include problem-solving, decision-making, understanding language, recognising patterns, and adapting to new information. AI is a broad field that encompasses a wide range of techniques and approaches, including Machine Learning (ML) and Deep Learning (DL), but also methods that do not involve learning from data.</p>
+<figure class="align-default" id="ai">
+<a class="reference internal image-reference" href="../_images/AI.png"><img alt="../_images/AI.png" src="../_images/AI.png" style="height: 350px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Relationship between AI, Machine Learning, and Deep Learning.</span><a class="headerlink" href="#ai" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>AI can be broadly divided into different approaches, as illustrated in <code class="xref std std-numref docutils literal notranslate"><span class="pre">ai</span></code>. AI encompasses both systems that rely on human-defined logic and systems that learn from data. Machine Learning is a subset of AI that focuses on learning from data, while Deep Learning is a further specialised subset that uses neural networks to model complex patterns.</p>
+<p>At its core, AI aims to create machines that can simulate human intelligence. This does not mean simply mimicking human behaviour, but rather enabling machines to analyse information, make decisions, and improve over time based on feedback. AI systems can be rule-based, where human-designed logic dictates the system’s behaviour, or learning-based, where the system improves its performance by recognising patterns in data.</p>
+<section id="logic-and-symbolic-reasoning-in-classic-ai">
+<h2>Logic and Symbolic Reasoning in Classic AI<a class="headerlink" href="#logic-and-symbolic-reasoning-in-classic-ai" title="Link to this heading">#</a></h2>
+<p>Early AI, often referred to as <em>Good Old-Fashioned AI (GOFAI)</em>, was heavily based on symbolic reasoning and logic. GOFAI systems relied on explicitly defined rules and logical structures to solve problems. Two major subareas of classic AI were <em>logic and planning</em> and <em>search and optimisation</em>:</p>
+<ul class="simple">
+<li><p><strong>Logic and planning</strong>: These approaches focused on using formal logic to create structured solutions. For example, early automated planning systems attempted to generate sequences of actions (plans) to achieve a specific goal, such as scheduling tasks or controlling robotic movements.</p></li>
+<li><p><strong>Search and optimisation</strong>: Systems like IBM’s Deep Blue, which defeated the world chess champion in 1997, relied on searching through large decision trees of possible moves to select the most promising strategy. For example, navigation apps use search methods to find the fastest route between two locations, while optimisation techniques are used to improve delivery routes or maximise efficiency in scheduling tasks.</p></li>
+</ul>
+<p>Despite the success of GOFAI in areas such as playing chess, planning, and solving well-defined problems, it struggled with tasks that are naturally easy for humans but extremely difficult to encode into rules. This challenge is sometimes called the “hard problem of AI.” Tasks like recognising objects in images, understanding natural language, and responding to unpredictable real-world situations proved difficult to solve using rule-based approaches. This limitation eventually led to a shift toward learning-based approaches, where machines improve performance by analysing data rather than relying solely on predefined rules.</p>
+</section>
+<section id="machine-learning-within-ai">
+<h2>Machine Learning within AI<a class="headerlink" href="#machine-learning-within-ai" title="Link to this heading">#</a></h2>
+<p>Machine Learning (ML) is a subset of AI that focuses on enabling machines to learn from data without being explicitly programmed. Traditional AI systems often rely on human-designed rules to handle specific tasks. In contrast, ML systems are trained on data and learn patterns from it, allowing them to generalise to new data.</p>
+<p>For example, a rule-based AI might be designed to classify emails as spam or not based on a fixed list of terms. A machine learning model, on the other hand, would analyse a dataset of emails, identify patterns that distinguish spam from legitimate emails, and create its own decision rules based on that data.</p>
+<figure class="align-default" id="ml">
+<a class="reference internal image-reference" href="../_images/ML.png"><img alt="../_images/ML.png" src="../_images/ML.png" style="height: 250px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Types of machine learning.</span><a class="headerlink" href="#ml" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>ML can be further categorised into three main types, as illustrated in <code class="xref std std-numref docutils literal notranslate"><span class="pre">ml</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Supervised learning</strong>: The model learns from labelled data. For example, a spam filter is trained on a dataset of emails that have been marked as spam or not spam. The model identifies patterns that differentiate spam from legitimate emails and applies this knowledge to classify new emails. Another example is face detection in cameras, where the model is trained on labelled images of faces and non-faces, allowing the camera to automatically identify and focus on faces in a picture.  Supervised learning can be divided into two major types:</p>
+<ul>
+<li><p><strong>Regression</strong>: Regression involves predicting a continuous value, such as house prices based on features like size and location. Another example is predicting stock prices or estimating future interest rates based on historical data.</p></li>
+<li><p><strong>Classification</strong>: Classification involves assigning labels to data. For example, identifying whether an email is spam or not is a classification task. Another example is predicting whether a loan applicant is likely to default or whether a transaction is fraudulent.</p></li>
+</ul>
+</li>
+<li><p><strong>Unsupervised learning</strong>: The model tries to find patterns in unlabelled data. For example, a retail company might use unsupervised learning to group customers into different segments based on their purchasing behaviour, even though the data doesn’t include predefined categories such as whether customers tend to buy similar products or make purchases at similar times. Common types of unsupervised learning include <em>clustering</em> (grouping data into clusters based on similarity) and <em>dimensionality reduction</em> (simplifying data by reducing the number of features while preserving key patterns).</p></li>
+<li><p><strong>Reinforcement learning</strong>: The model learns by interacting with an environment and receiving rewards or penalties based on its actions. A good example is a game-playing AI, such as AlphaGo, which learns to improve its strategy by playing against itself and adjusting its approach based on wins and losses. Another example is autonomous driving, where the system learns to navigate roads by receiving feedback based on successful or unsuccessful driving actions, such as safely completing a turn or avoiding a collision. However, autonomous driving is not purely based on reinforcement learning. Other AI techniques such as supervised learning (for recognising road signs and identifying obstacles), search (for planning routes), and logic-based reasoning (for interpreting traffic rules) also play a major role.</p></li>
+</ul>
+</section>
+<section id="deep-learning-within-machine-learning">
+<h2>Deep Learning within Machine Learning<a class="headerlink" href="#deep-learning-within-machine-learning" title="Link to this heading">#</a></h2>
+<p>Deep Learning (DL) is a specialised subfield of Machine Learning that involves the use of artificial neural networks. Neural networks are inspired by the structure of the human brain, consisting of layers of interconnected nodes (or “neurons”) that process information in a hierarchical manner.</p>
+<p>The term “deep” refers to the presence of multiple layers in these networks, which allows the model to learn complex patterns from large amounts of data. Deep Learning has been responsible for many recent breakthroughs in AI, including:</p>
+<ul class="simple">
+<li><p>Speech recognition (e.g., voice assistants)</p></li>
+<li><p>Image recognition (e.g., identifying objects in photos)</p></li>
+<li><p>Language translation (e.g., Google Translate)</p></li>
+<li><p>Generative AI (e.g., large language models like ChatGPT)</p></li>
+<li><p>Image generation (e.g., creating realistic images from text descriptions)</p></li>
+<li><p>Voice synthesis (e.g., generating natural-sounding speech from text)</p></li>
+</ul>
+</section>
+<section id="what-is-a-model">
+<h2>What is a model?<a class="headerlink" href="#what-is-a-model" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="model">
+<a class="reference internal image-reference" href="../_images/model.png"><img alt="../_images/model.png" src="../_images/model.png" style="height: 150px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Mathematical representation of a model as a function mapping input to output.</span><a class="headerlink" href="#model" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>In machine learning, a model is a mathematical function that captures patterns or relationships within data to make predictions or decisions. It takes input data and transforms it into an output based on the structure it has learned from training data (<code class="xref std std-numref docutils literal notranslate"><span class="pre">model</span></code>). This mapping can be represented mathematically as:</p>
+<div class="math notranslate nohighlight">
+\[
+y = f(\mathbf{x}; 	\theta)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> represents the input data (which may consist of multiple features), <span class="math notranslate nohighlight">\(\theta\)</span> represents the model parameters (which define how the model processes the input), and <span class="math notranslate nohighlight">\(y\)</span> represents the predicted output.</p>
+<p>As modellers, we have control over the type of function used to map the input to the output. For example:</p>
+<ul class="simple">
+<li><p>A <em>linear model</em> might use a straight-line relationship between input and output.</p></li>
+<li><p>A <em>polynomial model</em> might capture more complex patterns using higher-degree terms.</p></li>
+<li><p>A <em>neural network</em> could model highly complex and nonlinear relationships using multiple layers of interconnected neurons.</p></li>
+</ul>
+</section>
+<section id="model-parameters-and-optimisation">
+<h2>Model Parameters and Optimisation<a class="headerlink" href="#model-parameters-and-optimisation" title="Link to this heading">#</a></h2>
+<p>The parameters <span class="math notranslate nohighlight">\(\theta\)</span> define the specific behaviour of the model. In a linear model, for example, the parameters might represent the slope and intercept of a line. In a neural network, the parameters represent the connection weights between neurons.</p>
+<section id="a-simple-example">
+<h3>A Simple Example<a class="headerlink" href="#a-simple-example" title="Link to this heading">#</a></h3>
+<p>To understand supervised learning more concretely, consider the example in <code class="xref std std-numref docutils literal notranslate"><span class="pre">model1</span></code>. In this case, we have a known set of input-output pairs. The goal of the model is to learn the underlying relationship between inputs and outputs.</p>
+<figure class="align-default" id="model1">
+<a class="reference internal image-reference" href="../_images/simple_model1.png"><img alt="../_images/simple_model1.png" src="../_images/simple_model1.png" style="height: 80px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Example of a simple linear model with unknown parameters.</span><a class="headerlink" href="#model1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The function that defines the model is: <span class="math notranslate nohighlight">\(y = 	\theta_0 x + 	\theta_1\)</span>, where <span class="math notranslate nohighlight">\(x\)</span> is the input, <span class="math notranslate nohighlight">\(y\)</span> is the output, and <span class="math notranslate nohighlight">\(\theta_0\)</span> and <span class="math notranslate nohighlight">\(\theta_1\)</span> are the model parameters (represented by the blue and green boxes).</p>
+<p>At the start, the parameters <span class="math notranslate nohighlight">\(\theta_0\)</span> and <span class="math notranslate nohighlight">\(\theta_1\)</span> are unknown and need to be inferred from the data. This is where training and optimisation come into play.</p>
+<p>The goal of supervised learning is to adjust these parameters so that the model accurately maps the input to the output. In the case of <code class="xref std std-numref docutils literal notranslate"><span class="pre">model1</span></code>, the optimal parameters are <span class="math notranslate nohighlight">\(\theta_0 = 2\)</span> and <span class="math notranslate nohighlight">\(\theta_1 = 1\)</span> (see <code class="xref std std-numref docutils literal notranslate"><span class="pre">model2</span></code>). Therefore, the linear model would be <span class="math notranslate nohighlight">\(y = 2x + 1\)</span>.</p>
+<figure class="align-default" id="model2">
+<a class="reference internal image-reference" href="../_images/simple_model2.png"><img alt="../_images/simple_model2.png" src="../_images/simple_model2.png" style="height: 80px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">Example of a fitted linear model with optimised parameters.</span><a class="headerlink" href="#model2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The process of finding the correct values for <span class="math notranslate nohighlight">\(	\theta_0\)</span> and <span class="math notranslate nohighlight">\(	\theta_1\)</span> is called <em>training</em> or <em>optimisation</em>. This is typically done using an algorithm like gradient descent, which adjusts the parameters to minimise the difference between the predicted outputs and the actual outputs in the training data.</p>
+<p>The parameters can be seen as “knobs” that are adjusted during training to improve the model’s accuracy. In complex models like deep neural networks, there may be thousands or even millions of parameters to adjust.</p>
+</section>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="arima.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 6: Timeseries Forecasting with ARIMA</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ols.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction to Linear Regression</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logic-and-symbolic-reasoning-in-classic-ai">Logic and Symbolic Reasoning in Classic AI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-within-ai">Machine Learning within AI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deep-learning-within-machine-learning">Deep Learning within Machine Learning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-model">What is a model?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-parameters-and-optimisation">Model Parameters and Optimisation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-simple-example">A Simple Example</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

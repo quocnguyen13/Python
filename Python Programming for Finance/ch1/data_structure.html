@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to Collections &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/data_structure';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Control Structures" href="control_structures.html" />
+    <link rel="prev" title="Introduction to Strings" href="strings.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Chapter 1: Foundations of Python Programming</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/pandas.html">Introduction to Pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/numpy_brief.html">Introduction to NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/visualisation.html">Introduction to Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/pandas_ts.html">Essentials of Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/arima.html">Introduction to ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/ml.html">Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/text.html">Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch1/data_structure.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch1/data_structure.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Introduction to Collections</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">Lists</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nested-lists">Nested Lists</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-list-operations-and-functions">Common List Operations and Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-with-mixed-types">Limitations with Mixed Types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tuples">Tuples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tuple-unpacking">Tuple Unpacking</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-lists-and-tuples">Slicing Lists and Tuples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionaries">Dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-collections">Combining Collections</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lists-of-dictionaries">Lists of Dictionaries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionaries-with-lists-as-values">Dictionaries with Lists as Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-managing-a-portfolio-of-stocks">Example: Managing a Portfolio of Stocks</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="introduction-to-collections">
+<h1>Introduction to Collections<a class="headerlink" href="#introduction-to-collections" title="Link to this heading">#</a></h1>
+<p>In Python, data can be grouped and stored together in collections, making it easier to manage and operate on multiple values at once. Three commonly used collections are lists, tuples, and dictionaries. They allow us to store sequences or mappings of items, which can be numbers, strings, or other data types. This section will introduce these collection types, how to create them, and some basic ways to work with them.</p>
+<section id="lists">
+<h2>Lists<a class="headerlink" href="#lists" title="Link to this heading">#</a></h2>
+<p>A <em>list</em> in Python is a collection that can hold multiple values in a specific order. Lists are <em>mutable</em>, which means you can change them after they’re created — you can add, remove, or modify items.</p>
+<p>To create a list, you use square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> and separate items with commas. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a list of numbers</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">23</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">56</span><span class="p">]</span>
+
+<span class="c1"># Creating a list of strings</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="s2">&quot;Cathy&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>You can include different data types in the same list, although it’s often clearer to keep all elements of the same type.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mixed data types in a list</span>
+<span class="n">info</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mf">175.5</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>To <em>access an item</em> in a list, you use its position (called an <em>index</em>) in square brackets. Python starts counting from 0, so the first item has an index of 0.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Accessing items in a list</span>
+<span class="n">first_price</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># 23</span>
+<span class="n">second_name</span> <span class="o">=</span> <span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>    <span class="c1"># &quot;Bob&quot;</span>
+</pre></div>
+</div>
+<p>Lists are <em>ordered</em>, which means items stay in the same position unless you change them. This allows you to access items by their index whenever you need.</p>
+<section id="nested-lists">
+<h3>Nested Lists<a class="headerlink" href="#nested-lists" title="Link to this heading">#</a></h3>
+<p>Lists can contain other lists as items. This is known as <em>nesting</em>, and it’s useful for creating structured data, like a list of daily stock prices for multiple stocks.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Nested list example</span>
+<span class="n">daily_prices</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">151</span><span class="p">,</span> <span class="mi">149</span><span class="p">]],</span>
+    <span class="p">[</span><span class="s2">&quot;GOOGL&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mi">2800</span><span class="p">,</span> <span class="mi">2820</span><span class="p">,</span> <span class="mi">2785</span><span class="p">]],</span>
+    <span class="p">[</span><span class="s2">&quot;MSFT&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">305</span><span class="p">,</span> <span class="mi">299</span><span class="p">]]</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>To access a specific price within this structure, we use multiple indices:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Accessing nested data</span>
+<span class="n">apple_day2_price</span> <span class="o">=</span> <span class="n">daily_prices</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># 151</span>
+</pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">daily_prices[0]</span></code> accesses the first stock (<code class="docutils literal notranslate"><span class="pre">&quot;AAPL&quot;</span></code>), <code class="docutils literal notranslate"><span class="pre">[1]</span></code> accesses its prices list, and <code class="docutils literal notranslate"><span class="pre">[1]</span></code> retrieves the second day’s price (<code class="docutils literal notranslate"><span class="pre">151</span></code>).</p>
+</section>
+<section id="common-list-operations-and-functions">
+<h3>Common List Operations and Functions<a class="headerlink" href="#common-list-operations-and-functions" title="Link to this heading">#</a></h3>
+<ul>
+<li><p><strong>Modifying items</strong>: Assign a new value to a specific index to change the value.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">23</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">56</span><span class="p">]</span>
+<span class="n">prices</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>  <span class="c1"># [23, 40, 78, 34, 56, 99]</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Adding items</strong>: <code class="docutils literal notranslate"><span class="pre">append()</span></code> adds an item to the end of the list, and <code class="docutils literal notranslate"><span class="pre">extend()</span></code> adds multiple items.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">151</span><span class="p">,</span> <span class="mi">152</span><span class="p">]</span>
+<span class="n">prices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">153</span><span class="p">)</span>         <span class="c1"># [150, 151, 152, 153]</span>
+<span class="n">prices</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">154</span><span class="p">,</span> <span class="mi">155</span><span class="p">])</span>  <span class="c1"># [150, 151, 152, 153, 154, 155]</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Removing items</strong>: <code class="docutils literal notranslate"><span class="pre">remove()</span></code> removes a specific item, and <code class="docutils literal notranslate"><span class="pre">pop()</span></code> removes an item at a given index.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prices</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">150</span><span class="p">)</span>         <span class="c1"># [151, 152, 153, 154, 155]</span>
+<span class="n">last_price</span> <span class="o">=</span> <span class="n">prices</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>  <span class="c1"># [151, 152, 153, 154], last_price = 155</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Finding the length</strong>: <code class="docutils literal notranslate"><span class="pre">len()</span></code> counts the number of items in a list.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">num_days</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>     <span class="c1"># 4</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Summing and finding min/max</strong>: <code class="docutils literal notranslate"><span class="pre">sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">min()</span></code>, and <code class="docutils literal notranslate"><span class="pre">max()</span></code> can be used for lists containing numbers.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>        <span class="c1"># 610</span>
+<span class="n">min_price</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>    <span class="c1"># 151</span>
+<span class="n">max_price</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>    <span class="c1"># 154</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="limitations-with-mixed-types">
+<h2>Limitations with Mixed Types<a class="headerlink" href="#limitations-with-mixed-types" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">min()</span></code>, and <code class="docutils literal notranslate"><span class="pre">max()</span></code> only work on lists of numbers. For mixed data types, such as lists containing both strings and numbers, these functions will cause errors.</p>
+</section>
+<section id="tuples">
+<h2>Tuples<a class="headerlink" href="#tuples" title="Link to this heading">#</a></h2>
+<p>A <em>tuple</em> is similar to a list but with one major difference: tuples are <em>immutable</em>. Once created, the values in a tuple cannot be changed. This makes tuples useful for storing data that shouldn’t be modified, such as coordinates, dates, or fixed values.</p>
+<p>To create a tuple, use parentheses <code class="docutils literal notranslate"><span class="pre">()</span></code> instead of square brackets:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a tuple of numbers</span>
+<span class="n">coordinates</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+
+<span class="c1"># Creating a tuple of strings</span>
+<span class="n">weekdays</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Monday&quot;</span><span class="p">,</span> <span class="s2">&quot;Tuesday&quot;</span><span class="p">,</span> <span class="s2">&quot;Wednesday&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Just like with lists, you can access items in a tuple using their index:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Accessing items in a tuple</span>
+<span class="n">x_coordinate</span> <span class="o">=</span> <span class="n">coordinates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># 4</span>
+<span class="n">first_day</span> <span class="o">=</span> <span class="n">weekdays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>        <span class="c1"># &quot;Monday&quot;</span>
+</pre></div>
+</div>
+<p>Since tuples are immutable, you <em>cannot add, remove, or change</em> elements in a tuple once it’s created. Trying to do so will cause an error.</p>
+<section id="tuple-unpacking">
+<h3>Tuple Unpacking<a class="headerlink" href="#tuple-unpacking" title="Link to this heading">#</a></h3>
+<p>Tuple unpacking allows you to extract values from a tuple into individual variables. This can be useful when working with fixed-size data, such as coordinates or RGB colour values. Tuple unpacking provides a way to work with multiple variables in a single step, making the code cleaner and easier to read.</p>
+<p>For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tuple unpacking example</span>
+<span class="n">stock_data</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+<span class="n">symbol</span><span class="p">,</span> <span class="n">price</span><span class="p">,</span> <span class="n">is_held</span> <span class="o">=</span> <span class="n">stock_data</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>  <span class="c1"># &quot;AAPL&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">price</span><span class="p">)</span>   <span class="c1"># 150</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">is_held</span><span class="p">)</span> <span class="c1"># True</span>
+</pre></div>
+</div>
+<p>Tuple unpacking is particularly helpful in cases where you know the structure of the tuple in advance, such as when receiving coordinates or fixed-format data from a function. We’ll encounter more practical examples of tuple unpacking in subsequent sections as we work with more complex collections and scenarios.</p>
+</section>
+</section>
+<section id="slicing-lists-and-tuples">
+<h2>Slicing Lists and Tuples<a class="headerlink" href="#slicing-lists-and-tuples" title="Link to this heading">#</a></h2>
+<p>Slicing allows us to extract a portion of a list or tuple by specifying a range of indices. This is particularly useful when only a part of the data is needed. The rules for slicing lists and tuples follow the same logic we covered in the section on strings.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p>A slice is defined as <code class="docutils literal notranslate"><span class="pre">collection[start:end]</span></code>, where <code class="docutils literal notranslate"><span class="pre">start</span></code> is the index where the slice begins (inclusive) and <code class="docutils literal notranslate"><span class="pre">end</span></code> is the index where it stops (exclusive).</p></li>
+<li><p>You can also use <code class="docutils literal notranslate"><span class="pre">collection[start:end:step]</span></code> to specify a step value.</p></li>
+</ul>
+<p>Here are some examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Slicing a list</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">300</span><span class="p">]</span>
+<span class="n">subset</span> <span class="o">=</span> <span class="n">prices</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>  <span class="c1"># [150, 200, 250]</span>
+
+<span class="c1"># Slicing a tuple</span>
+<span class="n">tuple_data</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;Tech&quot;</span><span class="p">)</span>
+<span class="n">info_slice</span> <span class="o">=</span> <span class="n">tuple_data</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>  <span class="c1"># (150, True)</span>
+</pre></div>
+</div>
+<p>Slicing is a powerful way to work with parts of data collections, and you’ll encounter it frequently as we work with more complex examples in subsequent sections.</p>
+</section>
+<section id="dictionaries">
+<h2>Dictionaries<a class="headerlink" href="#dictionaries" title="Link to this heading">#</a></h2>
+<p>A <em>dictionary</em> is a collection of key-value pairs, where each key is unique. Dictionaries are <em>mutable</em>, allowing us to update values or add new key-value pairs. They’re ideal for storing data with labels, such as stock symbols and prices.</p>
+<p><strong>Creating a Dictionary</strong>
+Dictionaries are created with curly braces <code class="docutils literal notranslate"><span class="pre">{}</span></code>, with each item being a <code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">value</span></code> pair.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dictionary storing stock prices</span>
+<span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;AAPL&quot;</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span>
+    <span class="s2">&quot;GOOGL&quot;</span><span class="p">:</span> <span class="mi">2800</span><span class="p">,</span>
+    <span class="s2">&quot;MSFT&quot;</span><span class="p">:</span> <span class="mi">300</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Accessing and Modifying Dictionary Data</strong></p>
+<ul>
+<li><p><strong>Accessing values</strong>: Use the key in square brackets or the <code class="docutils literal notranslate"><span class="pre">get()</span></code> method.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">apple_price</span> <span class="o">=</span> <span class="n">stock_prices</span><span class="p">[</span><span class="s2">&quot;AAPL&quot;</span><span class="p">]</span>   <span class="c1"># 150</span>
+<span class="n">google_price</span> <span class="o">=</span> <span class="n">stock_prices</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;GOOGL&quot;</span><span class="p">)</span>  <span class="c1"># 2800</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>Note:</strong> When accessing a non-existent key, using square brackets generates an error because the key does not exist in the dictionary. On the other hand, the <code class="docutils literal notranslate"><span class="pre">.get()</span></code> method returns <code class="docutils literal notranslate"><span class="pre">None</span></code>, which can be useful in scenarios where missing values are expected or handled. For example, <code class="docutils literal notranslate"><span class="pre">None</span></code> can act as a placeholder for a missing value, and we’ll explore its utility further in subsequent sections when we discuss decision-making and handling conditions.</p>
+<p>To see this in action, create a dictionary and try accessing a non-existent key using both square brackets and the <code class="docutils literal notranslate"><span class="pre">.get()</span></code> method. Observe the error raised by square brackets and the <code class="docutils literal notranslate"><span class="pre">None</span></code> returned by <code class="docutils literal notranslate"><span class="pre">.get()</span></code>. This simple experiment will help illustrate the difference.</p>
+<p>We will cover error handling in subsequent chapter.</p>
+</div></blockquote>
+</li>
+<li><p><strong>Adding or updating items</strong>: Assign a value to a key to add or update it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span><span class="p">[</span><span class="s2">&quot;AAPL&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">155</span>
+<span class="n">stock_prices</span><span class="p">[</span><span class="s2">&quot;TSLA&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">700</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Removing items</strong>: Use <code class="docutils literal notranslate"><span class="pre">pop()</span></code> to remove a specific item.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;MSFT&quot;</span><span class="p">)</span>  <span class="c1"># Removes &quot;MSFT&quot;: 300</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p><strong>Dictionary Functions</strong></p>
+<ul>
+<li><p><strong>Finding the number of items</strong>: Use <code class="docutils literal notranslate"><span class="pre">len()</span></code> to get the number of key-value pairs.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">num_stocks</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">)</span>  <span class="c1"># 3</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Getting all keys or values</strong>: <code class="docutils literal notranslate"><span class="pre">keys()</span></code> returns all keys, and <code class="docutils literal notranslate"><span class="pre">values()</span></code> returns all values.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">all_symbols</span> <span class="o">=</span> <span class="n">stock_prices</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>    <span class="c1"># dict_keys([&#39;AAPL&#39;, &#39;GOOGL&#39;, &#39;TSLA&#39;])</span>
+<span class="n">all_prices</span> <span class="o">=</span> <span class="n">stock_prices</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>   <span class="c1"># dict_values([155, 2800, 700])</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="combining-collections">
+<h2>Combining Collections<a class="headerlink" href="#combining-collections" title="Link to this heading">#</a></h2>
+<p>Python allows collections to contain each other. For example, a list can contain dictionaries, a dictionary can store lists as values, and so on.</p>
+<section id="lists-of-dictionaries">
+<h3>Lists of Dictionaries<a class="headerlink" href="#lists-of-dictionaries" title="Link to this heading">#</a></h3>
+<p>A list of dictionaries can represent multiple items with structured details for each.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># List of dictionaries</span>
+<span class="n">portfolio</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mi">150</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;GOOGL&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mi">2800</span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>To access data, specify the list index first, then the dictionary key.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">apple_shares</span> <span class="o">=</span> <span class="n">portfolio</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;shares&quot;</span><span class="p">]</span>  <span class="c1"># 50</span>
+</pre></div>
+</div>
+</section>
+<section id="dictionaries-with-lists-as-values">
+<h3>Dictionaries with Lists as Values<a class="headerlink" href="#dictionaries-with-lists-as-values" title="Link to this heading">#</a></h3>
+<p>A dictionary with lists as values can store multiple pieces of data for each key.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dictionary with lists as values</span>
+<span class="n">stock_history</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;AAPL&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">152</span><span class="p">,</span> <span class="mi">155</span><span class="p">],</span>
+    <span class="s2">&quot;GOOGL&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2800</span><span class="p">,</span> <span class="mi">2820</span><span class="p">,</span> <span class="mi">2790</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This allows access to all historical prices for a specific stock:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">google_history</span> <span class="o">=</span> <span class="n">stock_history</span><span class="p">[</span><span class="s2">&quot;GOOGL&quot;</span><span class="p">]</span>  <span class="c1"># [2800, 2820, 2790]</span>
+</pre></div>
+</div>
+</section>
+<section id="example-managing-a-portfolio-of-stocks">
+<h3>Example: Managing a Portfolio of Stocks<a class="headerlink" href="#example-managing-a-portfolio-of-stocks" title="Link to this heading">#</a></h3>
+<p>Let’s bring everything together with a practical example that stores and analyses a stock portfolio.</p>
+<ol class="arabic simple">
+<li><p><strong>Create a portfolio</strong> with dictionaries, where each dictionary contains stock details such as the symbol, shares owned, and price history (using a nested list).</p></li>
+<li><p><strong>Calculate the total investment</strong> for each stock and the portfolio’s overall worth.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Portfolio as a list of dictionaries</span>
+<span class="n">portfolio</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;price_history&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">152</span><span class="p">,</span> <span class="mi">155</span><span class="p">]},</span>
+    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;GOOGL&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;price_history&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2800</span><span class="p">,</span> <span class="mi">2820</span><span class="p">,</span> <span class="mi">2790</span><span class="p">]},</span>
+    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;TSLA&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;price_history&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">700</span><span class="p">,</span> <span class="mi">720</span><span class="p">,</span> <span class="mi">710</span><span class="p">]}</span>
+<span class="p">]</span>
+
+<span class="c1"># Calculate total investment in each stock and total portfolio worth</span>
+<span class="n">total_worth</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">for</span> <span class="n">stock</span> <span class="ow">in</span> <span class="n">portfolio</span><span class="p">:</span>
+    <span class="n">latest_price</span> <span class="o">=</span> <span class="n">stock</span><span class="p">[</span><span class="s2">&quot;price_history&quot;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">investment</span> <span class="o">=</span> <span class="n">stock</span><span class="p">[</span><span class="s2">&quot;shares&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">latest_price</span>
+    <span class="n">total_worth</span> <span class="o">+=</span> <span class="n">investment</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Investment in </span><span class="si">{</span><span class="n">stock</span><span class="p">[</span><span class="s1">&#39;symbol&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: $</span><span class="si">{</span><span class="n">investment</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total portfolio worth: $</span><span class="si">{</span><span class="n">total_worth</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p>The portfolio is a list of dictionaries, with each dictionary representing a stock.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">latest_price</span></code> retrieves the most recent price from the <code class="docutils literal notranslate"><span class="pre">price_history</span></code> list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">investment</span></code> calculates the stock’s worth by multiplying shares by the latest price.</p></li>
+<li><p>Finally, we sum each stock’s investment to get the portfolio’s total worth.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="strings.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduction to Strings</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="control_structures.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Control Structures</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">Lists</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nested-lists">Nested Lists</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-list-operations-and-functions">Common List Operations and Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations-with-mixed-types">Limitations with Mixed Types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tuples">Tuples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tuple-unpacking">Tuple Unpacking</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-lists-and-tuples">Slicing Lists and Tuples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionaries">Dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-collections">Combining Collections</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lists-of-dictionaries">Lists of Dictionaries</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dictionaries-with-lists-as-values">Dictionaries with Lists as Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-managing-a-portfolio-of-stocks">Example: Managing a Portfolio of Stocks</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

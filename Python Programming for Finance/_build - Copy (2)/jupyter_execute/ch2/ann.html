@@ -1,0 +1,940 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Artificial Neural Networks (ANN) &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_build - Copy (2)/jupyter_execute/ch2/ann';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas.html">Chapter 2: Handling Panel Data with pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/numpy_brief.html">Chapter 3: Numerical Python with NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/visualisation.html">Chapter 4: Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas_ts.html">Chapter 5: Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/arima.html">Chapter 6: Timeseries Forecasting with ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch2/ml.html">Chapter 7: Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/text.html">Chapter 8: Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F_build - Copy (2)/jupyter_execute/ch2/ann.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_build - Copy (2)/jupyter_execute/ch2/ann.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Artificial Neural Networks (ANN)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Artificial Neural Networks (ANN)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representation-in-neural-networks">Representation in Neural Networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-activation-functions">Common Activation Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sigmoid-activation">Sigmoid Activation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tanh-activation">Tanh Activation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relu-activation">ReLU Activation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#predicting-stock-prices-using-artificial-neural-networks">Predicting Stock Prices Using Artificial Neural Networks</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-and-preprocessing-stock-data">Loading and Preprocessing Stock Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-training-data-for-the-mlp">Creating Training Data for the MLP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-an-mlp-model">Training an MLP Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-model-performance">Evaluating Model Performance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forecasting-future-stock-prices">Forecasting Future Stock Prices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">Results</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="artificial-neural-networks-ann">
+<h1>Artificial Neural Networks (ANN)<a class="headerlink" href="#artificial-neural-networks-ann" title="Link to this heading">#</a></h1>
+<p>Linear and logistic regression are powerful tools for modelling relationships between inputs and outputs. Linear regression captures linear dependencies, while logistic regression extends this to binary classification using the sigmoid function to squash the output into a probability. While linear regression can handle some degree of non-linearity by including higher-order terms or interaction terms, the complexity of real-world data often exceeds the capacity of such models. Capturing intricate, high-dimensional patterns and hierarchical structures typically requires a more expressive framework.</p>
+<p>Artificial Neural Networks (ANNs) are inspired by the structure and function of biological neural networks in the human brain. A biological neuron receives signals from other neurons, processes them, and transmits the result to other connected neurons. Similarly, an artificial neuron takes a set of weighted inputs, applies a transformation through an activation function, and passes the result to the next layer of neurons. By stacking many such neurons in a layered architecture, ANNs can learn to approximate complex functions and capture non-linear relationships.</p>
+<p>A key strength of ANNs is that they are <em>universal function approximators</em>. This means that, given enough neurons and layers, an ANN can approximate any continuous function to arbitrary accuracy. This allows them to model highly complex decision boundaries and represent patterns that would be difficult or impossible to capture with linear or logistic regression alone.</p>
+<p>ANNs form the backbone of modern deep learning and underpin many recent breakthroughs in artificial intelligence (AI), including large language models (like GPT), image recognition systems, and game-playing agents (like AlphaGo). Unlike classic regression models, ANNs are not restricted to specific functional forms and can represent highly complex decision surfaces, which makes them suitable for tasks such as natural language understanding, computer vision, and reinforcement learning.</p>
+<p>The most basic form of an ANN is the <em>Multi-Layer Perceptron</em> (MLP), which consists of an input layer, one or more hidden layers, and an output layer. The following section introduces the MLP, explains how it builds upon logistic regression, and explores how its layered structure allows it to model complex patterns in data.</p>
+<section id="representation-in-neural-networks">
+<h2>Representation in Neural Networks<a class="headerlink" href="#representation-in-neural-networks" title="Link to this heading">#</a></h2>
+<p>The ability of neural networks to model complex patterns comes from their layered structure and the way they process information. <code class="xref std std-numref docutils literal notranslate"><span class="pre">ann</span></code> shows a simple neural network that takes three inputs and produces an output. Each circle in the network represents a <em>neuron</em>, which performs a small computation and generates an output. The neurons are organised into a series of interconnected layers: an input layer, one or more hidden layers, and an output layer.</p>
+<p>The network receives an input array at the input layer. Each input is multiplied by a corresponding weight associated with the link connecting it to a neuron in the first hidden layer. The weighted inputs are aggregated (summed), and a non-linear activation function is applied to generate an output or <em>activation</em>. These activations are then propagated through the network in the same manner until the final output is produced.</p>
+<p>The output of a neural network can represent different types of predictions depending on the task. For regression problems, the output is typically a continuous value, such as a predicted house price or stock price. For classification problems, the output is usually a probability distribution over possible classes, where the predicted class corresponds to the one with the highest probability. The flexibility to handle both regression and classification tasks is one of the reasons why neural networks are widely used in various applications.</p>
+<figure class="align-default" id="ann">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/ann.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/ann.png" src="_build - Copy (2)/jupyter_execute/ch2/images/ann.png" style="width: 400px;" /></a>
+<figcaption>
+<p><span class="caption-text">A simple multi-layer perceptron (MLP) with three input features, two hidden layers, and an output layer. Each circle represents a neuron, and the blue lines represent the weights connecting neurons across layers. The input is processed through the layers via weighted sums and non-linear activation functions to generate the final output.</span><a class="headerlink" href="#ann" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A single neuron in a neural network functions similarly to a logistic regression unit. In fact, the simplest form of a neural network is called a <em>perceptron</em>, which corresponds to a single-unit model. Just like logistic regression, a perceptron takes a weighted sum of its inputs, adds a bias term, and passes the result through an activation function to produce an output.</p>
+<p>In general, the output of a single neuron is computed as:</p>
+<div class="math notranslate nohighlight">
+\[
+\hat{y} = \sigma(\mathbf{\theta}^T \mathbf{x} + \theta_0)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{x} = (x_1, x_2, \ldots, x_n) \in \mathbb{R}^n\)</span> is the input vector, <span class="math notranslate nohighlight">\(\mathbf{\theta} = (\theta_1, \theta_2, \ldots, \theta_n)^T \in \mathbb{R}^n\)</span> is the weight vector, <span class="math notranslate nohighlight">\(\theta_0\)</span> is the bias term, and <span class="math notranslate nohighlight">\(\sigma(\cdot)\)</span> is the activation function (such as the sigmoid).</p>
+<p>The following figure shows a specific case of a logistic regression model with three inputs. Here, the input vector is <span class="math notranslate nohighlight">\(\mathbf{x} = (x_1, x_2, x_3) \in \mathbb{R}^3\)</span>, and the output is computed as:</p>
+<div class="math notranslate nohighlight">
+\[
+\hat{y} = \sigma(\theta_1 x_1 + \theta_2 x_2 + \theta_3 x_3 + \theta_0)
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{\theta} = (\theta_1, \theta_2, \theta_3)^T \in \mathbb{R}^3\)</span> is the weight vector and <span class="math notranslate nohighlight">\(\theta_0\)</span> is the bias term.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The input to the sigmoid function is the equation of a line that we previously encountered in the context of logistic regression. In that case, we used the notation <span class="math notranslate nohighlight">\(\sum_{i=0}^n \theta_i x_i\)</span> and assumed that <span class="math notranslate nohighlight">\(x_0 = 1\)</span> to account for the bias term. This is equivalent to writing it as the dot product <span class="math notranslate nohighlight">\(\mathbf{\theta}^T \mathbf{x}\)</span>, where <span class="math notranslate nohighlight">\(\mathbf{x} = (x_0, x_1, \ldots, x_n)\)</span> and <span class="math notranslate nohighlight">\(\mathbf{\theta} = (\theta_0, \theta_1, \ldots, \theta_n)\)</span>. In the current notation, we separate out the bias term <span class="math notranslate nohighlight">\(\theta_0\)</span> and use the dot product only for the terms involving <span class="math notranslate nohighlight">\(\theta_1\)</span> to <span class="math notranslate nohighlight">\(\theta_n\)</span>. Nevertheless, all these notations are mathematically equivalent and represent the equation of a line.</p>
+</div>
+<!-- 
+The following figure shows a simple schematic of a logistic regression with three inputs $\mathbf{x} = (x_1, x_2, x_3) \in \mathbb{R}^3$. Recall that $\hat{y} = \sigma(\mathbf{\theta}^T \mathbf{x} + \theta_0)$, where $\sigma(\cdot)$ is the sigmoid function, $\mathbf{\theta} = (\theta_1, \theta_2, \theta_3)^T \in \mathbb{R}^3$ is the weight vector, and $b$ is the bias term. -->
+<figure class="align-default" id="logit">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/logit.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/logit.png" src="_build - Copy (2)/jupyter_execute/ch2/images/logit.png" style="width: 200px;" /></a>
+<figcaption>
+<p><span class="caption-text">A single neuron (or perceptron) with three inputs <span class="math notranslate nohighlight">\(x_1, x_2, x_3\)</span>. The inputs are weighted by <span class="math notranslate nohighlight">\(\theta_1, \theta_2, \theta_3\)</span> and summed together with a bias term <span class="math notranslate nohighlight">\(\theta_0\)</span>. The result is passed through an activation function <span class="math notranslate nohighlight">\(\sigma(\cdot)\)</span>, such as the sigmoid, to generate the output. This structure is mathematically equivalent to a logistic regression unit, where the output represents the predicted probability of a binary outcome. In artificial neural networks (ANNs), the sigmoid function can be replaced by other non-linear activation functions, such as ReLU or tanh, making logistic regression a special case of a perceptron with a sigmoid activation.</span><a class="headerlink" href="#logit" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>By stacking a series of perceptrons, we can create a more powerful neural network called a <em>Multi-Layer Perceptron</em> (MLP). While a single perceptron can only model simple patterns, combining multiple layers of perceptrons allows the network to capture complex, non-linear relationships in the data. The following figure shows an example of a simple MLP with three layers. Each circle is an activation unit called a <em>neuron</em>. Each neuron behaves in a similar way to a logistic unit, where the weighted sum of its inputs is passed to a non-linear activation function (such as the sigmoid) to generate an output. Therefore, the input vector <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> is <em>feed-forwarded</em> through the network, layer by layer, to generate the final output prediction <span class="math notranslate nohighlight">\(\hat{y}\)</span>.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/ann_a.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/ann_a.png" src="_build - Copy (2)/jupyter_execute/ch2/images/ann_a.png" style="width: 400px;" /></a>
+<figcaption>
+<p><span class="caption-text">A multi-layer perceptron (MLP) with three input features, two hidden layers, and an output layer. Each circle represents a neuron, and the connections represent the weighted links between neurons. The activations at each layer are denoted as <span class="math notranslate nohighlight">\(a_j^{[l]}\)</span>, where <span class="math notranslate nohighlight">\(j\)</span> is the neuron index and <span class="math notranslate nohighlight">\(l \)</span> is the layer index. The input is processed through the network layer by layer, with the output of each neuron passed through a non-linear activation function before being fed to the next layer.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The following figure highlights the associated weights and the bias term for the first neuron in the first hidden layer, denoted as <span class="math notranslate nohighlight">\(a_1^{[1]}\)</span>. Similar to logistic regression, the neuron takes a weighted sum of its inputs, adds a bias term, and applies a non-linear activation function. Let <span class="math notranslate nohighlight">\(\mathbf{x} = (x_1, x_2, x_3)\)</span> be the input vector and <span class="math notranslate nohighlight">\(\mathbf{w}_1^{[1]} = (\theta_{1,1}^{[1]}, \theta_{1,2}^{[1]}, \theta_{1,3}^{[1]})^T\)</span> be the weight vector for the first neuron in the first hidden layer, with <span class="math notranslate nohighlight">\(\theta_0^{[1]}\)</span> as the bias term. The activation of this neuron is computed as:</p>
+<div class="math notranslate nohighlight">
+\[
+a_{1}^{[1]} = g({\mathbf{w}_1^{[1]}}^T \mathbf{x} + \theta_0^{[1]})
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(g(\cdot)\)</span> is a non-linear activation function such as the sigmoid <span class="math notranslate nohighlight">\(\sigma(\cdot)\)</span>.</p>
+<!-- The following figure highlights the associated weights and the bias term for the first neuron in the first hidden layer denoted as $a_1^{[1]}$. Let $\mathbf{x} = (x_1, x_2, x_3)$, and $\mathbf{w}_1^{[1]} = (\theta_{1,1}^{[1]}, \theta_{1,2}^{[1]}, \theta_{1,3}^{[1]})^T$ be the weight vector of the first neuron in the first layer, and $\theta_0^{[1]}$ its associated bias term. Therefore, the activation of the first neuron in the first layer $a_{1}^{[1]}$ can be calculated as follows.
+
+$$
+a_{1}^{[1]} = g({\mathbf{w}_1^{[1]}}^T \mathbf{x} + b_1^{[1]})
+$$
+
+where $g(\cdot)$ is a non-linear activation function such as the sigmoid $\sigma(\cdot)$. -->
+<figure class="align-default" id="ann-l">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/ann_l.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/ann_l.png" src="_build - Copy (2)/jupyter_execute/ch2/images/ann_l.png" style="width: 400px;" /></a>
+<figcaption>
+<p><span class="caption-text">A multi-layer perceptron (MLP) highlighting the weights and bias terms for the first neuron in the first hidden layer. Each unit (or neuron) is akin to a logistic regression unit, where the activation is computed as a weighted sum of the inputs plus the bias, passed through a non-linear activation function.</span><a class="headerlink" href="#ann-l" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="common-activation-functions">
+<h2>Common Activation Functions<a class="headerlink" href="#common-activation-functions" title="Link to this heading">#</a></h2>
+<p>Neural networks can use different activation functions, which determine how the output of a neuron is computed from the weighted sum of its inputs. The choice of activation function affects the network’s ability to model complex patterns and influences the training process. Below are three common activation functions:</p>
+<section id="sigmoid-activation">
+<h3>Sigmoid Activation<a class="headerlink" href="#sigmoid-activation" title="Link to this heading">#</a></h3>
+<p>The sigmoid function is defined as:</p>
+<div class="math notranslate nohighlight">
+\[
+\sigma(z) = \frac{1}{1 + e^{-z}}
+\]</div>
+<p>It squashes the input into the range <span class="math notranslate nohighlight">\((0, 1)\)</span>, making it useful for binary classification problems where the output can be interpreted as a probability. However, the sigmoid suffers from the <em>vanishing gradient problem</em> when used in deep networks, as gradients become very small for large positive or negative inputs, slowing down training.</p>
+<figure class="align-default" id="sigmoid">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/sigmoid.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/sigmoid.png" src="_build - Copy (2)/jupyter_execute/ch2/images/sigmoid.png" style="width: 350px;" /></a>
+<figcaption>
+<p><span class="caption-text">Sigmoid activation function: maps input values to the range (0, 1).</span><a class="headerlink" href="#sigmoid" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="tanh-activation">
+<h3>Tanh Activation<a class="headerlink" href="#tanh-activation" title="Link to this heading">#</a></h3>
+<p>The tanh (hyperbolic tangent) function is defined as:</p>
+<div class="math notranslate nohighlight">
+\[
+\tanh(z) = \frac{e^{z} - e^{-z}}{e^{z} + e^{-z}}
+\]</div>
+<p>It squashes the input into the range <span class="math notranslate nohighlight">\((-1, 1)\)</span>. Compared to the sigmoid, it is symmetric around zero, which allows gradients to be stronger during training and can result in faster convergence. However, it still suffers from the vanishing gradient problem for large input values.</p>
+<figure class="align-default" id="tanh">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/tanh.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/tanh.png" src="_build - Copy (2)/jupyter_execute/ch2/images/tanh.png" style="width: 350px;" /></a>
+<figcaption>
+<p><span class="caption-text">Tanh activation function: symmetric around zero, mapping inputs to the range (-1, 1).</span><a class="headerlink" href="#tanh" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="relu-activation">
+<h3>ReLU Activation<a class="headerlink" href="#relu-activation" title="Link to this heading">#</a></h3>
+<p>The ReLU (Rectified Linear Unit) function is defined as:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{ReLU}(z) = \max(0, z)
+\]</div>
+<p>It outputs zero for negative inputs and the input value itself for positive inputs. ReLU is computationally efficient and helps mitigate the vanishing gradient problem since gradients are either zero or one. However, it can lead to the <em>dying ReLU</em> problem, where some neurons output zero for all inputs, effectively becoming inactive during training.</p>
+<figure class="align-default" id="relu">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/ch2/images/relu.png"><img alt="_build - Copy (2)/jupyter_execute/ch2/images/relu.png" src="_build - Copy (2)/jupyter_execute/ch2/images/relu.png" style="width: 350px;" /></a>
+<figcaption>
+<p><span class="caption-text">ReLU activation function: outputs zero for negative inputs and the input value for positive inputs.</span><a class="headerlink" href="#relu" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Each activation function has trade-offs, and the choice depends on the problem and network architecture. Sigmoid and tanh are more suitable for shallow networks or the output layer, while ReLU (or its variants) is widely used in hidden layers of deep networks due to its efficiency and ability to avoid the vanishing gradient problem.</p>
+</section>
+</section>
+</section>
+<section id="predicting-stock-prices-using-artificial-neural-networks">
+<h1>Predicting Stock Prices Using Artificial Neural Networks<a class="headerlink" href="#predicting-stock-prices-using-artificial-neural-networks" title="Link to this heading">#</a></h1>
+<p>Neural networks can be used to model complex patterns in time series data, including stock price prediction. Unlike linear regression, which models relationships between input and output using a straight line, neural networks can capture non-linear relationships, making them well-suited for financial data where patterns are often complex and influenced by multiple factors.</p>
+<p>Stock price prediction is typically treated as a <em>regression problem</em>, where the goal is to predict the next value in a time series based on past values. Neural networks can handle this by learning complex dependencies and patterns in the historical data. A common method used for preparing time series data for neural networks is the <em>sliding window</em> approach.</p>
+<p>In the sliding window approach, we create a sequence of input-output pairs by:</p>
+<ul class="simple">
+<li><p>Taking a fixed-size window of past values as the input.</p></li>
+<li><p>Predicting the next value in the sequence as the output.</p></li>
+</ul>
+<p>For example, if the window size is 10, the model will use the last 10 days’ stock prices to predict the price on day 11. After making a prediction, the window “slides” forward by one step to predict the next value. This approach allows the model to learn patterns over time while maintaining the temporal order of the data.</p>
+<section id="loading-and-preprocessing-stock-data">
+<h2>Loading and Preprocessing Stock Data<a class="headerlink" href="#loading-and-preprocessing-stock-data" title="Link to this heading">#</a></h2>
+<p>To train the model, we first need to load stock data and scale it to a suitable range for training a neural network. Neural networks perform best when input data is scaled to a small range, such as [0, 1]. We will use the <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code> class from <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code> to normalize the data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">yfinance</span> <span class="k">as</span> <span class="nn">yf</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">from</span> <span class="nn">sklearn.preprocessing</span> <span class="kn">import</span> <span class="n">MinMaxScaler</span>
+
+<span class="c1"># Download stock data for Apple (AAPL)</span>
+<span class="n">ticker</span> <span class="o">=</span> <span class="s2">&quot;AAPL&quot;</span>
+<span class="n">start_date</span> <span class="o">=</span> <span class="s2">&quot;2020-01-01&quot;</span>
+<span class="n">end_date</span> <span class="o">=</span> <span class="s2">&quot;2025-01-01&quot;</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">yf</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">ticker</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">start_date</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end_date</span><span class="p">);</span>
+
+<span class="c1"># Use only the &#39;Close&#39; price</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">&#39;Close&#39;</span><span class="p">]]</span>
+
+<span class="c1"># Normalize data using MinMaxScaler (ensures values are between 0 and 1)</span>
+<span class="n">scaler</span> <span class="o">=</span> <span class="n">MinMaxScaler</span><span class="p">(</span><span class="n">feature_range</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close_Scaled&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;Close&#39;</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>YF.download() has changed argument auto_adjust default to True
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[*********************100%***********************]  1 of 1 completed
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">MinMaxScaler</span></code> rescales the data so that all values are between 0 and 1. This helps prevent large input values from dominating the training process and ensures that the neural network can handle the data more effectively. The <code class="docutils literal notranslate"><span class="pre">fit_transform()</span></code> method fits the scaler to the data (i.e., calculates the minimum and maximum values) and then transforms the data based on these values. By normalizing the data, the network’s learning process becomes more stable and efficient.</p>
+<p>The scaled data can be plotted to visually confirm that the values are now within the [0, 1] range:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close_Scaled&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Scaled Close Price&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Normalized Stock Prices&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/9996f08e1c9d5a4b171f7ce24a35659e905bb70d4e0de728072f3b0803f95d3b.png" src="../../../_images/9996f08e1c9d5a4b171f7ce24a35659e905bb70d4e0de728072f3b0803f95d3b.png" />
+</div>
+</div>
+</section>
+<section id="creating-training-data-for-the-mlp">
+<h2>Creating Training Data for the MLP<a class="headerlink" href="#creating-training-data-for-the-mlp" title="Link to this heading">#</a></h2>
+<p>Once the data is scaled, we need to convert the time-series stock price data into a supervised learning format suitable for neural networks. Specifically, we will use a sliding window approach to create a sequence of input-output pairs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">create_dataset</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">time_steps</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert time series data into supervised learning format (X -&gt; y)&quot;&quot;&quot;</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">-</span> <span class="n">time_steps</span><span class="p">):</span>
+        <span class="n">X</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">time_steps</span><span class="p">])</span>  <span class="c1"># Last `time_steps` days as input</span>
+        <span class="n">y</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="n">time_steps</span><span class="p">])</span>    <span class="c1"># Next day&#39;s price as output</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">create_dataset</span></code> function creates pairs of input and output data. The <code class="docutils literal notranslate"><span class="pre">data[i:i</span> <span class="pre">+</span> <span class="pre">time_steps]</span></code> line extracts a sliding window of <code class="docutils literal notranslate"><span class="pre">time_steps</span></code> values as the input. The next value in the sequence, <code class="docutils literal notranslate"><span class="pre">data[i</span> <span class="pre">+</span> <span class="pre">time_steps]</span></code>, becomes the target output. For example, if <code class="docutils literal notranslate"><span class="pre">time_steps</span> <span class="pre">=</span> <span class="pre">5</span></code>, the input would be the values at index <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">4]</span></code> and the target would be the value at index <code class="docutils literal notranslate"><span class="pre">5</span></code>. This sliding window pattern allows the model to learn sequential relationships in the data.</p>
+<p>After defining the function, we can create the training dataset:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">time_steps</span> <span class="o">=</span> <span class="mi">20</span>  <span class="c1"># Lookback period</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">create_dataset</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close_Scaled&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">time_steps</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The dataset is then split into training and testing sets, with 80% of the data used for training and 20% for testing:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">train_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.8</span><span class="p">)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span> <span class="o">=</span> <span class="n">X</span><span class="p">[:</span><span class="n">train_size</span><span class="p">],</span> <span class="n">X</span><span class="p">[</span><span class="n">train_size</span><span class="p">:]</span>
+<span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">train_size</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="n">train_size</span><span class="p">:]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Since <code class="docutils literal notranslate"><span class="pre">MLPRegressor</span></code> expects a 2D input, we need to flatten the input sequences:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X_train</span> <span class="o">=</span> <span class="n">X_train</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">X_train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">X_test</span> <span class="o">=</span> <span class="n">X_test</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">X_test</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">reshape</span></code> step flattens the input so that the neural network receives a 2D input where the first dimension is the number of samples and the second is the number of features (time steps).</p>
+</section>
+<section id="training-an-mlp-model">
+<h2>Training an MLP Model<a class="headerlink" href="#training-an-mlp-model" title="Link to this heading">#</a></h2>
+<p>To train the model, we use the <code class="docutils literal notranslate"><span class="pre">MLPRegressor</span></code> class from <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>. The <code class="docutils literal notranslate"><span class="pre">MLPRegressor</span></code> is a feedforward neural network designed for regression tasks. It works by passing the input through multiple hidden layers of neurons, applying activation functions at each layer, and optimizing the weights using backpropagation.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.neural_network</span> <span class="kn">import</span> <span class="n">MLPRegressor</span>
+
+<span class="n">mlp_model</span> <span class="o">=</span> <span class="n">MLPRegressor</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span>  <span class="c1"># Two hidden layers</span>
+                         <span class="n">activation</span><span class="o">=</span><span class="s1">&#39;relu&#39;</span><span class="p">,</span>
+                         <span class="n">solver</span><span class="o">=</span><span class="s1">&#39;adam&#39;</span><span class="p">,</span>
+                         <span class="n">max_iter</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+                         <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">mlp_model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">hidden_layer_sizes=(64,</span> <span class="pre">32)</span></code> parameter defines the architecture of the network, with two hidden layers of sizes 64 and 32. The <code class="docutils literal notranslate"><span class="pre">activation='relu'</span></code> specifies the activation function used in the hidden layers; ReLU is effective in deep networks because it reduces the vanishing gradient problem.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">solver='adam'</span></code> parameter controls the optimization algorithm used for training. Adam (Adaptive Moment Estimation) is widely used because it combines the advantages of both momentum and RMSProp, leading to faster and more stable convergence. The <code class="docutils literal notranslate"><span class="pre">max_iter=500</span></code> parameter sets the number of training iterations, and <code class="docutils literal notranslate"><span class="pre">random_state=42</span></code> ensures that the results are reproducible.</p>
+</section>
+<section id="evaluating-model-performance">
+<h2>Evaluating Model Performance<a class="headerlink" href="#evaluating-model-performance" title="Link to this heading">#</a></h2>
+<p>We can evaluate the model’s performance using Mean Absolute Error (MAE) and Mean Squared Error (MSE).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">mean_squared_error</span>
+
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">mlp_model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+
+<span class="c1"># Reverse scaling to get actual price values</span>
+<span class="n">y_test_actual</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">inverse_transform</span><span class="p">(</span><span class="n">y_test</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">y_pred_actual</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">inverse_transform</span><span class="p">(</span><span class="n">y_pred</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="n">mae</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test_actual</span><span class="p">,</span> <span class="n">y_pred_actual</span><span class="p">)</span>
+<span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test_actual</span><span class="p">,</span> <span class="n">y_pred_actual</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean Absolute Error (MAE): </span><span class="si">{</span><span class="n">mae</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Mean Squared Error (MSE): </span><span class="si">{</span><span class="n">mse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mean Absolute Error (MAE): 5.95
+Mean Squared Error (MSE): 53.62
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">inverse_transform()</span></code> function converts the scaled predictions back to the original scale. The <code class="docutils literal notranslate"><span class="pre">reshape(-1,</span> <span class="pre">1)</span></code> step ensures that the input format is consistent with the expected shape for <code class="docutils literal notranslate"><span class="pre">inverse_transform()</span></code>.</p>
+</section>
+<section id="forecasting-future-stock-prices">
+<h2>Forecasting Future Stock Prices<a class="headerlink" href="#forecasting-future-stock-prices" title="Link to this heading">#</a></h2>
+<p>We can use the trained model to make future predictions. Starting with the last <code class="docutils literal notranslate"><span class="pre">time_steps</span></code> values, we recursively predict the next value and update the input window:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">last_known</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close_Scaled&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="n">time_steps</span><span class="p">:]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">future_predictions</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">num_days</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_days</span><span class="p">):</span>
+    <span class="n">next_day</span> <span class="o">=</span> <span class="n">mlp_model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">last_known</span><span class="p">)</span>
+    <span class="n">future_predictions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_day</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">last_known</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">last_known</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:],</span> <span class="n">next_day</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">for</span></code> loop shifts the window forward after each prediction. The oldest value is removed, and the newest predicted value is appended to create the input for the next step.</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
+<p>We can now plot the predicted stock prices against the actual prices:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y_test_actual</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Actual Price&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y_pred_actual</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Predicted Price&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;MLP Stock Price Prediction&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/af0e9340fe8ab56e6aa8291d40a5e01d1e47b59c8e9d04ad8a0ca7951e2b7e73.png" src="../../../_images/af0e9340fe8ab56e6aa8291d40a5e01d1e47b59c8e9d04ad8a0ca7951e2b7e73.png" />
+</div>
+</div>
+<p>Once the future predictions have been generated, we need to convert them back to the original scale using the <code class="docutils literal notranslate"><span class="pre">inverse_transform()</span></code> function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert predictions back to original scale</span>
+<span class="n">future_prices</span> <span class="o">=</span> <span class="n">scaler</span><span class="o">.</span><span class="n">inverse_transform</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">future_predictions</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">reshape(-1,</span> <span class="pre">1)</span></code> step ensures that the input format matches the expected shape for <code class="docutils literal notranslate"><span class="pre">inverse_transform()</span></code>, which requires a 2D array. The <code class="docutils literal notranslate"><span class="pre">np.array(future_predictions)</span></code> converts the list of predictions into a NumPy array.</p>
+<p>We also need to create future dates to align the predictions with the time axis:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate future dates</span>
+<span class="n">future_dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">periods</span><span class="o">=</span><span class="n">num_days</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">pd.date_range()</span></code> function generates a sequence of dates starting from the last available date in the original dataset. The <code class="docutils literal notranslate"><span class="pre">[1:]</span></code> slice removes the starting date so that the predictions align correctly with the forecasted period.</p>
+<p>Next, we can create a DataFrame to store the future prices:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create DataFrame for plotting</span>
+<span class="n">future_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;Forecast&quot;</span><span class="p">:</span> <span class="n">future_prices</span><span class="o">.</span><span class="n">flatten</span><span class="p">()},</span> <span class="n">index</span><span class="o">=</span><span class="n">future_dates</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">flatten()</span></code> function converts the 2D array of predictions into a 1D array for easier plotting.</p>
+<p>Finally, we can plot the actual and predicted prices to visualize the model’s performance:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot future predictions</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:],</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">:],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Actual Price&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">future_df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">future_df</span><span class="p">[</span><span class="s2">&quot;Forecast&quot;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;MLP Forecast&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;MLP Future Stock Price Forecast&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/a16b79cc3dcfcf8d2ceb3cb1bf75e777fd2e37a13fb516228c75176000adcdc1.png" src="../../../_images/a16b79cc3dcfcf8d2ceb3cb1bf75e777fd2e37a13fb516228c75176000adcdc1.png" />
+</div>
+</div>
+<p>The last 100 actual values are plotted alongside the forecasted values. The dashed line distinguishes the forecasted values from the actual historical data. This helps to evaluate how well the model predicts future price movements.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./_build - Copy (2)\jupyter_execute\ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Artificial Neural Networks (ANN)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representation-in-neural-networks">Representation in Neural Networks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-activation-functions">Common Activation Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sigmoid-activation">Sigmoid Activation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tanh-activation">Tanh Activation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relu-activation">ReLU Activation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#predicting-stock-prices-using-artificial-neural-networks">Predicting Stock Prices Using Artificial Neural Networks</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-and-preprocessing-stock-data">Loading and Preprocessing Stock Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-training-data-for-the-mlp">Creating Training Data for the MLP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#training-an-mlp-model">Training an MLP Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluating-model-performance">Evaluating Model Performance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forecasting-future-stock-prices">Forecasting Future Stock Prices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">Results</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

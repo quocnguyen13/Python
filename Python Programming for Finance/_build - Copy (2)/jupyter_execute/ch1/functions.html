@@ -1,0 +1,1214 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Functions &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_build - Copy (2)/jupyter_execute/ch1/functions';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas.html">Chapter 2: Handling Panel Data with pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/numpy_brief.html">Chapter 3: Numerical Python with NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/visualisation.html">Chapter 4: Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas_ts.html">Chapter 5: Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/arima.html">Chapter 6: Timeseries Forecasting with ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch2/ml.html">Chapter 7: Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/text.html">Chapter 8: Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F_build - Copy (2)/jupyter_execute/ch1/functions.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_build - Copy (2)/jupyter_execute/ch1/functions.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Functions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Functions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-functions-in-python">Defining Functions in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encapsulating-repetitive-computations-into-functions">Encapsulating Repetitive Computations into Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-and-lifetime-of-variables">Scope and Lifetime of Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keyword-arguments-and-default-values">Keyword Arguments and Default Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-variable-length-arguments">Handling Variable-Length Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documenting-functions-with-docstrings">Documenting Functions with Docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anonymous-functions-and-functional-programming">Anonymous Functions and Functional Programming</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-map-filter-and-reduce-with-lambda-functions">Using <code class="docutils literal notranslate"><span class="pre">map()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter()</span></code>, and <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> with Lambda Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#map"><code class="docutils literal notranslate"><span class="pre">map()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#filter"><code class="docutils literal notranslate"><span class="pre">filter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reduce"><code class="docutils literal notranslate"><span class="pre">reduce()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-to-list-comprehensions">Connection to List Comprehensions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#higher-order-functions">Higher-Order Functions</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-custom-modules-in-python">Writing Custom Modules in Python</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-functions-in-modules">Defining Functions in Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-modules-in-python">Importing Modules in Python</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-from-a-subdirectory">Importing from a Subdirectory</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-matplotlib-example">Revisiting <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-packages">Installing Packages</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="functions">
+<h1>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h1>
+<p>In Python, a function is a reusable block of code that performs a specific task. Functions help make programs more organised, readable, and efficient by allowing code to be written once and used multiple times. So far, we have seen built-in functions like <code class="docutils literal notranslate"><span class="pre">print()</span></code> and <code class="docutils literal notranslate"><span class="pre">type()</span></code>, which perform simple operations like displaying output or determining the type of a variable.</p>
+<p>Functions are useful because they allow programmers to break down complex problems into smaller, manageable parts. Instead of repeating the same code multiple times, a function can be defined once and then called whenever needed. This not only makes programs easier to write and understand but also helps avoid errors and redundancy.</p>
+<figure class="align-default" id="func">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/images/func.png"><img alt="_build - Copy (2)/jupyter_execute/images/func.png" src="_build - Copy (2)/jupyter_execute/images/func.png" style="height: 150px;" /></a>
+<figcaption>
+<p><span class="caption-text">Illustration of how functions process inputs and produce outputs. The first function, <code class="docutils literal notranslate"><span class="pre">my_function(input)</span></code>, takes a single input and returns an output. The second function, <code class="docutils literal notranslate"><span class="pre">my_second_function(in1,</span> <span class="pre">in2)</span></code>, demonstrates a function that accepts multiple inputs. The dashed arrow highlights the distinction between <strong>parameters</strong> (placeholders within the function) and <strong>arguments</strong> (actual values passed when the function is called).</span><a class="headerlink" href="#func" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A function takes input, performs a task, and produces an output. The diagram above illustrates this concept: the first function, <code class="docutils literal notranslate"><span class="pre">my_function(input)</span></code>, receives an input, processes it, and generates an output. The second function, <code class="docutils literal notranslate"><span class="pre">my_second_function(in1,</span> <span class="pre">in2)</span></code>, takes multiple inputs and similarly produces an output. These inputs are known as arguments, which are the actual values passed to a function when it is executed. The function itself defines parameters, which act as placeholders for these values. Sometimes, functions may not require inputs or may not return outputs, depending on their purpose. We will explore more details about these aspects later. Now, let’s learn about how to define our own functions in Python.</p>
+<section id="defining-functions-in-python">
+<h2>Defining Functions in Python<a class="headerlink" href="#defining-functions-in-python" title="Link to this heading">#</a></h2>
+<p>In Python, functions are defined using the <code class="docutils literal notranslate"><span class="pre">def</span></code> keyword, followed by the function name, parentheses containing any parameters, and a colon. The function body is indented and contains the code to be executed. Below is a simple example of a function that takes a name as input and prints a greeting:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+<span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello, Alice!
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="encapsulating-repetitive-computations-into-functions">
+<h2>Encapsulating Repetitive Computations into Functions<a class="headerlink" href="#encapsulating-repetitive-computations-into-functions" title="Link to this heading">#</a></h2>
+<p>Previously, we computed compound interest manually by writing the formula multiple times when needed. This approach can become repetitive and error-prone. By defining a function, we can encapsulate this calculation and reuse it whenever needed:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compound_interest</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span> <span class="o">/</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">n</span><span class="p">))</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note here that the <code class="docutils literal notranslate"><span class="pre">return</span></code> statement is used to send back a result when the function is executed, instead of just printing it. This allows us to store the returned value in a variable and use it later. The values <code class="docutils literal notranslate"><span class="pre">principal</span></code>, <code class="docutils literal notranslate"><span class="pre">rate</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, and <code class="docutils literal notranslate"><span class="pre">n</span></code> inside the function are called parameters, which act like variables within the function. When we execute the function, we provide actual values (arguments) that replace these parameters, determining the final result of the computation.</p>
+<p>Calling a function means executing the block of code it defines with specific input values. When we call a function, we provide arguments that replace its parameters and trigger its computation. For example, using our <code class="docutils literal notranslate"><span class="pre">compound_interest</span></code> function, we can calculate the interest for a given principal, rate, and time by calling it with actual values:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">amount</span> <span class="o">=</span> <span class="n">compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>  <span class="c1"># Output: 1102.5</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1102.5
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">compound_interest(1000,</span> <span class="pre">5,</span> <span class="pre">2)</span></code> executes the function with <code class="docutils literal notranslate"><span class="pre">principal=1000</span></code>, <code class="docutils literal notranslate"><span class="pre">rate=5</span></code>, and <code class="docutils literal notranslate"><span class="pre">time=2</span></code>. The function processes these values and returns the result, which we store in <code class="docutils literal notranslate"><span class="pre">amount</span></code> and print to see the output.</p>
+<p>Instead of returning the result of the expression directly, we can first store the calculated value in a variable and then return that variable. This can improve readability and make debugging easier. For example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">loan_payment</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+    <span class="n">monthly_rate</span> <span class="o">=</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">12</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="n">months</span> <span class="o">=</span> <span class="n">years</span> <span class="o">*</span> <span class="mi">12</span>
+    <span class="n">payment</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">monthly_rate</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">monthly_rate</span><span class="p">)</span> <span class="o">**</span> <span class="o">-</span><span class="n">months</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">payment</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, the function first calculates <code class="docutils literal notranslate"><span class="pre">payment</span></code> and then returns it. This approach allows us to inspect intermediate values if needed and makes the function easier to understand.</p>
+</section>
+<section id="scope-and-lifetime-of-variables">
+<h2>Scope and Lifetime of Variables<a class="headerlink" href="#scope-and-lifetime-of-variables" title="Link to this heading">#</a></h2>
+<p>Scope in Python refers to the region of a program where a variable is accessible. Variables can either be local or global depending on where they are defined. A <strong>local variable</strong> is one that is declared inside a function and can only be used within that function. On the other hand, a <strong>global variable</strong> is declared outside of all functions and can be accessed from anywhere in the program. However, modifying a global variable inside a function requires the use of the <code class="docutils literal notranslate"><span class="pre">global</span></code> keyword:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">portfolio_value</span> <span class="o">=</span> <span class="mi">10000</span>
+
+<span class="k">def</span> <span class="nf">update_portfolio</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">portfolio_value</span>
+    <span class="n">portfolio_value</span> <span class="o">+=</span> <span class="n">amount</span>
+
+<span class="n">update_portfolio</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">portfolio_value</span><span class="p">)</span>  <span class="c1"># Output: 10500</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10500
+</pre></div>
+</div>
+</div>
+</div>
+<p>In the code above, <code class="docutils literal notranslate"><span class="pre">portfolio_value</span></code> is a <strong>global variable</strong>, meaning it is accessible throughout the entire program. However, variables declared inside a function, such as <code class="docutils literal notranslate"><span class="pre">amount</span></code>, are <strong>local variables</strong> and only exist within the function where they are defined.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">update_portfolio(amount)</span></code> is called, the function attempts to modify <code class="docutils literal notranslate"><span class="pre">portfolio_value</span></code>. Without the <code class="docutils literal notranslate"><span class="pre">global</span></code> keyword, Python would treat <code class="docutils literal notranslate"><span class="pre">portfolio_value</span></code> as a new local variable inside the function, rather than modifying the existing global one.</p>
+<p>Another example of using global variables is currency conversion. We can define a global dictionary that holds exchange rates and use a function to convert an amount from one currency to another. In this approach, USD is used as a baseline currency, meaning all conversions first convert the amount to USD before converting it to the target currency. This ensures consistency in conversion, especially when dealing with multiple exchange rates between different currency pairs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exchange_rates</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;USD&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="s2">&quot;GBP&quot;</span><span class="p">:</span> <span class="mf">0.75</span><span class="p">,</span>
+    <span class="s2">&quot;EUR&quot;</span><span class="p">:</span> <span class="mf">0.85</span><span class="p">,</span>
+    <span class="s2">&quot;JPY&quot;</span><span class="p">:</span> <span class="mf">110.0</span>
+<span class="p">}</span>
+
+<span class="k">def</span> <span class="nf">convert_currency</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">from_currency</span><span class="p">,</span> <span class="n">to_currency</span><span class="p">):</span>
+    <span class="c1"># Check if the provided currency codes exist in the exchange_rates dictionary</span>
+    <span class="k">if</span> <span class="n">from_currency</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exchange_rates</span> <span class="ow">or</span> <span class="n">to_currency</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exchange_rates</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;Invalid currency code&quot;</span>
+
+    <span class="n">amount_in_usd</span> <span class="o">=</span> <span class="n">amount</span> <span class="o">/</span> <span class="n">exchange_rates</span><span class="p">[</span><span class="n">from_currency</span><span class="p">]</span>  <span class="c1"># Convert to USD first</span>
+    <span class="n">converted_amount</span> <span class="o">=</span> <span class="n">amount_in_usd</span> <span class="o">*</span> <span class="n">exchange_rates</span><span class="p">[</span><span class="n">to_currency</span><span class="p">]</span>  <span class="c1"># Convert to target currency</span>
+    <span class="k">return</span> <span class="n">converted_amount</span>
+
+<span class="c1"># Example usage:</span>
+<span class="n">converted</span> <span class="o">=</span> <span class="n">convert_currency</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;GBP&quot;</span><span class="p">,</span> <span class="s2">&quot;EUR&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">converted</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>  <span class="c1"># Output: Converted amount in EUR</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>113.33
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="keyword-arguments-and-default-values">
+<h2>Keyword Arguments and Default Values<a class="headerlink" href="#keyword-arguments-and-default-values" title="Link to this heading">#</a></h2>
+<p>Default values in function parameters allow us to define functions that can be called with fewer arguments while maintaining flexibility. When a parameter has a default value, it is optional to specify it when calling the function. This can be useful in scenarios where there is a typical or commonly used value that can serve as a default, reducing redundancy in function calls and improving readability.</p>
+<p>For example, consider a function that calculates future savings growth. By default, we assume annual contributions are zero, but this can be adjusted as needed:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">future_savings</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">years</span><span class="p">,</span> <span class="n">annual_contribution</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">principal</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">years</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">annual_contribution</span>  <span class="c1"># Add annual contributions</span>
+        <span class="n">total</span> <span class="o">*=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>  <span class="c1"># Apply interest</span>
+    <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, calling <code class="docutils literal notranslate"><span class="pre">future_savings(1000,</span> <span class="pre">5,</span> <span class="pre">10)</span></code> assumes no additional contributions, while <code class="docutils literal notranslate"><span class="pre">future_savings(1000,</span> <span class="pre">5,</span> <span class="pre">10,</span> <span class="pre">500)</span></code> factors in a yearly contribution of 500. This approach makes the function adaptable to different financial planning scenarios without requiring unnecessary parameters in every function call.</p>
+</section>
+<section id="handling-variable-length-arguments">
+<h2>Handling Variable-Length Arguments<a class="headerlink" href="#handling-variable-length-arguments" title="Link to this heading">#</a></h2>
+<p>Sometimes, we may not know in advance how many arguments a function will receive. Python allows us to handle this using <code class="docutils literal notranslate"><span class="pre">*args</span></code> for a variable number of positional arguments and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> for a variable number of keyword arguments.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">*</span></code> before <code class="docutils literal notranslate"><span class="pre">args</span></code> collects all additional positional arguments into a tuple, allowing us to pass multiple values without explicitly defining each parameter. Similarly, <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> collects all additional keyword arguments into a dictionary, enabling flexible argument passing.</p>
+<p>For example, consider a function that calculates the total expenses from multiple values:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">total_expenses</span><span class="p">(</span><span class="o">*</span><span class="n">expenses</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">expenses</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">*expenses</span></code> allows us to pass any number of values when calling the function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">total_expenses</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>  <span class="c1"># Output: 175</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>175
+</pre></div>
+</div>
+</div>
+</div>
+<p>Similarly, <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> can be used to handle named parameters dynamically. For example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">display_prices</span><span class="p">(</span><span class="o">**</span><span class="n">items</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">item</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">items</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">: $</span><span class="si">{</span><span class="n">price</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Calling this function with multiple named arguments:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display_prices</span><span class="p">(</span><span class="n">apple</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">banana</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">orange</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>apple: $1.5
+banana: $0.75
+orange: $2.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>This flexibility allows functions to be more adaptable to different inputs without requiring fixed parameter definitions.</p>
+<p>It is possible to use both <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> in the same function, allowing it to accept any number of positional and keyword arguments simultaneously. This can be useful when writing highly flexible functions that can handle different input structures.</p>
+<p>For example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">flexible_function</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;a: </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">, b: </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Additional positional arguments: </span><span class="si">{</span><span class="n">args</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Additional keyword arguments: </span><span class="si">{</span><span class="n">kwargs</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Calling this function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">flexible_function</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a: 1, b: 2
+Additional positional arguments: (3, 4, 5)
+Additional keyword arguments: {&#39;name&#39;: &#39;Alice&#39;, &#39;age&#39;: 30}
+</pre></div>
+</div>
+</div>
+</div>
+<p>When using both <code class="docutils literal notranslate"><span class="pre">*args</span></code> and <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>, <code class="docutils literal notranslate"><span class="pre">*args</span></code> must appear before <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> in the function definition. This ensures that positional arguments are collected first, followed by named arguments. This pattern is useful when designing functions that need to accommodate a mix of standard, optional, and named arguments dynamically.</p>
+</section>
+<section id="documenting-functions-with-docstrings">
+<h2>Documenting Functions with Docstrings<a class="headerlink" href="#documenting-functions-with-docstrings" title="Link to this heading">#</a></h2>
+<p>A docstring is a special type of string used to document what a function does. It is written as the first statement inside a function and is enclosed in triple quotes (<code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code>). Docstrings help other programmers (or even your future self) understand the purpose and expected behavior of a function without needing to read through the entire implementation. Proper documentation helps clarify what a function does:</p>
+<p>Docstrings are also useful when using Python’s built-in <code class="docutils literal notranslate"><span class="pre">help()</span></code> function. The <code class="docutils literal notranslate"><span class="pre">help()</span></code> function retrieves the docstring of a function and displays it as documentation. This makes it easy to understand how to use a function without having to read its entire implementation.</p>
+<p>For example, calling <code class="docutils literal notranslate"><span class="pre">help(net_profit)</span></code> will display the function’s docstring:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">net_profit</span><span class="p">(</span><span class="n">revenue</span><span class="p">,</span> <span class="n">costs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculates net profit given total revenue and costs.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        revenue (float): Total income generated.</span>
+<span class="sd">        costs (float): Total expenses incurred.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        float: Net profit.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">revenue</span> <span class="o">-</span> <span class="n">costs</span>
+
+<span class="n">help</span><span class="p">(</span><span class="n">net_profit</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on function net_profit in module __main__:
+
+net_profit(revenue, costs)
+    Calculates net profit given total revenue and costs.
+    
+    Args:
+        revenue (float): Total income generated.
+        costs (float): Total expenses incurred.
+    
+    Returns:
+        float: Net profit.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Using docstrings with <code class="docutils literal notranslate"><span class="pre">help()</span></code> allows functions to be self-documenting, making it easier for others to understand and use them correctly. All built-in Python functions, as well as modules and libraries, have docstrings that describe their purpose and usage. The <code class="docutils literal notranslate"><span class="pre">help()</span></code> function can be used to retrieve this documentation for any built-in function or module.</p>
+<p>For example, to view the docstring of the built-in <code class="docutils literal notranslate"><span class="pre">len()</span></code> function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="nb">len</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on built-in function len in module builtins:
+
+len(obj, /)
+    Return the number of items in a container.
+</pre></div>
+</div>
+</div>
+</div>
+<p>This will display information about what <code class="docutils literal notranslate"><span class="pre">len()</span></code> does and how to use it. Similarly, we can use <code class="docutils literal notranslate"><span class="pre">help()</span></code> to get documentation for modules like <code class="docutils literal notranslate"><span class="pre">math</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
+<span class="n">help</span><span class="p">(</span><span class="n">math</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This displays a list of available functions within the <code class="docutils literal notranslate"><span class="pre">math</span></code> module along with descriptions of their functionality. This feature makes it easy to explore Python’s standard library and third-party modules without needing to refer to external documentation.</p>
+</section>
+<section id="anonymous-functions-and-functional-programming">
+<h2>Anonymous Functions and Functional Programming<a class="headerlink" href="#anonymous-functions-and-functional-programming" title="Link to this heading">#</a></h2>
+<p>In Python, an <strong>anonymous function</strong> is a function that does not have a name. These functions are typically small and used where defining a full function using <code class="docutils literal notranslate"><span class="pre">def</span></code> would be unnecessary. Python provides the <code class="docutils literal notranslate"><span class="pre">lambda</span></code> keyword to create anonymous functions.</p>
+<p>Anonymous functions are useful in cases where:</p>
+<ul class="simple">
+<li><p>A simple function is needed for a short period of time.</p></li>
+<li><p>The function is used as an argument to another function.</p></li>
+<li><p>Writing a full <code class="docutils literal notranslate"><span class="pre">def</span></code> function would make the code less concise.</p></li>
+</ul>
+<p>The basic syntax of a lambda function is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">lambda</span> <span class="n">arguments</span><span class="p">:</span> <span class="n">expression</span>
+</pre></div>
+</div>
+<p>For example, a lambda function that doubles a number:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">double</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># Output: 10</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10
+</pre></div>
+</div>
+</div>
+</div>
+<section id="using-map-filter-and-reduce-with-lambda-functions">
+<h3>Using <code class="docutils literal notranslate"><span class="pre">map()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter()</span></code>, and <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> with Lambda Functions<a class="headerlink" href="#using-map-filter-and-reduce-with-lambda-functions" title="Link to this heading">#</a></h3>
+<p>Lambda functions are commonly used with built-in functions like <code class="docutils literal notranslate"><span class="pre">map()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter()</span></code>, and <code class="docutils literal notranslate"><span class="pre">reduce()</span></code>. Now, let’s see what each of these functions does.</p>
+<section id="map">
+<h4><code class="docutils literal notranslate"><span class="pre">map()</span></code><a class="headerlink" href="#map" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">map()</span></code> function applies a function to all elements in a list and returns a new list with transformed values. It is useful when we need to apply an operation to multiple elements.</p>
+<p>Example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">squared_numbers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">numbers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squared_numbers</span><span class="p">)</span>  <span class="c1"># Output: [1, 4, 9, 16, 25]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[1, 4, 9, 16, 25]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="filter">
+<h4><code class="docutils literal notranslate"><span class="pre">filter()</span></code><a class="headerlink" href="#filter" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">filter()</span></code> function selects elements from a list based on a condition. It returns a new list with only the elements that satisfy the condition.</p>
+<p>Example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">even_numbers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">numbers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">even_numbers</span><span class="p">)</span>  <span class="c1"># Output: [10, 20, 30]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[10, 20, 30]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="reduce">
+<h4><code class="docutils literal notranslate"><span class="pre">reduce()</span></code><a class="headerlink" href="#reduce" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> function from the <code class="docutils literal notranslate"><span class="pre">functools</span></code> module is used to apply a function cumulatively to a list, reducing it to a single value.</p>
+<p>Example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">reduce</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">product</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">y</span><span class="p">,</span> <span class="n">numbers</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">product</span><span class="p">)</span>  <span class="c1"># Output: 120</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>120
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="connection-to-list-comprehensions">
+<h3>Connection to List Comprehensions<a class="headerlink" href="#connection-to-list-comprehensions" title="Link to this heading">#</a></h3>
+<p>While <code class="docutils literal notranslate"><span class="pre">map()</span></code> and <code class="docutils literal notranslate"><span class="pre">filter()</span></code> are useful, Python developers often prefer <strong>list comprehensions</strong> because they are more readable. For example, the previous <code class="docutils literal notranslate"><span class="pre">map()</span></code> example can be rewritten as:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">squared_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Similarly, the <code class="docutils literal notranslate"><span class="pre">filter()</span></code> example can be rewritten as:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">even_numbers</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numbers</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>However, <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> does not have a direct list comprehension equivalent, so it remains useful for cumulative operations.</p>
+</section>
+</section>
+<section id="higher-order-functions">
+<h2>Higher-Order Functions<a class="headerlink" href="#higher-order-functions" title="Link to this heading">#</a></h2>
+<p>A <strong>higher-order function</strong> is a function that either takes another function as an argument or returns a function as its result. This makes higher-order functions very useful for writing concise and flexible code, especially in cases where operations need to be applied dynamically.</p>
+<p>Higher-order functions allow us to:</p>
+<ul class="simple">
+<li><p>Make code more modular and reusable.</p></li>
+<li><p>Pass logic dynamically, making functions more flexible.</p></li>
+<li><p>Reduce redundancy when working with operations that need to be applied multiple times.</p></li>
+</ul>
+<p>A simple example of a higher-order function is passing a function as an argument to another function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">apply_operation</span><span class="p">(</span><span class="n">operation</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">operation</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="k">def</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">apply_operation</span><span class="p">(</span><span class="n">add</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># Output: 8</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">apply_operation</span><span class="p">(</span><span class="n">multiply</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>  <span class="c1"># Output: 15</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8
+15
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">apply_operation</span></code> takes a function (<code class="docutils literal notranslate"><span class="pre">operation</span></code>) and applies it to the given values <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. This allows for more flexible and reusable code.</p>
+<p>Another useful example of a higher-order function in finance is evaluating financial returns using different aggregation methods. Suppose we need to analyze a list of portfolio returns and determine the minimum, maximum, and an aggregated measure (such as mean, median, or another custom function). Instead of hardcoding a single aggregation method, we allow users to pass a function dynamically.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">statistics</span> <span class="kn">import</span> <span class="n">mean</span><span class="p">,</span> <span class="n">median</span>
+
+<span class="k">def</span> <span class="nf">analyze_returns</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span> <span class="n">aggregation_function</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the min, max, and applies a chosen aggregation function to a list of returns.&quot;&quot;&quot;</span>
+    <span class="n">min_return</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+    <span class="n">max_return</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+    <span class="n">aggregated_value</span> <span class="o">=</span> <span class="n">aggregation_function</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">min_return</span><span class="p">,</span> <span class="n">max_return</span><span class="p">,</span> <span class="n">aggregated_value</span>
+
+<span class="c1"># Example returns from an investment portfolio (in %)</span>
+<span class="n">portfolio_returns</span> <span class="o">=</span> <span class="p">[</span><span class="mf">5.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">6.7</span><span class="p">]</span>
+
+<span class="c1"># Using different aggregation methods</span>
+<span class="n">min_ret</span><span class="p">,</span> <span class="n">max_ret</span><span class="p">,</span> <span class="n">avg_ret</span> <span class="o">=</span> <span class="n">analyze_returns</span><span class="p">(</span><span class="n">portfolio_returns</span><span class="p">,</span> <span class="n">mean</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Min: </span><span class="si">{</span><span class="n">min_ret</span><span class="si">}</span><span class="s2">%, Max: </span><span class="si">{</span><span class="n">max_ret</span><span class="si">}</span><span class="s2">%, Average: </span><span class="si">{</span><span class="n">avg_ret</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+
+<span class="n">min_ret</span><span class="p">,</span> <span class="n">max_ret</span><span class="p">,</span> <span class="n">med_ret</span> <span class="o">=</span> <span class="n">analyze_returns</span><span class="p">(</span><span class="n">portfolio_returns</span><span class="p">,</span> <span class="n">median</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Min: </span><span class="si">{</span><span class="n">min_ret</span><span class="si">}</span><span class="s2">%, Max: </span><span class="si">{</span><span class="n">max_ret</span><span class="si">}</span><span class="s2">%, Median: </span><span class="si">{</span><span class="n">med_ret</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Min: -1.3%, Max: 6.7%, Average: 2.82%
+Min: -1.3%, Max: 6.7%, Median: 3.40%
+</pre></div>
+</div>
+</div>
+</div>
+<p>Higher-order functions become particularly useful when working with data, such as lists or DataFrames. When we discuss DataFrames later, being able to pass functions to other functions will be helpful for tasks like data cleaning and transformation.</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="writing-custom-modules-in-python">
+<h1>Writing Custom Modules in Python<a class="headerlink" href="#writing-custom-modules-in-python" title="Link to this heading">#</a></h1>
+<p>In Python, a <strong>module</strong> is simply a file containing Python code (e.g., functions, classes, or variables) that can be reused across different scripts. A <strong>package</strong>, on the other hand, is a collection of modules organized within a directory structure. Modules and packages allow us to structure our code to improve maintainability and reusability.</p>
+<p>Consider the following directory structure. In this example, we are structuring our project to include an <code class="docutils literal notranslate"><span class="pre">interest</span></code> module for financial calculations and a <code class="docutils literal notranslate"><span class="pre">finlib</span></code> library that acts as a collection of useful financial modules, including a <code class="docutils literal notranslate"><span class="pre">stock</span></code> module for handling portfolio-related operations. The intention is to organize related functionalities into separate modules, making them easier to manage and reuse across different projects.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>my_project/            # Root directory
+│-- interest.py       # A module in the root directory
+│-- finlib/           # A directory (not a package, just a folder)
+    │-- stock.py      # A module inside finlib
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">interest.py</span></code> contains functions for calculating <strong>compound</strong> and <strong>simple interest</strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stock.py</span></code> (inside <code class="docutils literal notranslate"><span class="pre">finlib/</span></code>) contains a function for calculating <strong>portfolio value</strong>.</p></li>
+</ul>
+<section id="defining-functions-in-modules">
+<h2>Defining Functions in Modules<a class="headerlink" href="#defining-functions-in-modules" title="Link to this heading">#</a></h2>
+<p>For simplicity, we define only a few representative functions within each module. The <code class="docutils literal notranslate"><span class="pre">interest.py</span></code> module contains functions for calculating simple and compound interest, while the <code class="docutils literal notranslate"><span class="pre">stock.py</span></code> module within <code class="docutils literal notranslate"><span class="pre">finlib</span></code> focuses on portfolio valuation.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">interest.py</span></code></strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compound</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculates compound interest&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">time</span>
+
+<span class="k">def</span> <span class="nf">simple</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">time</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculates simple interest&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">time</span>
+</pre></div>
+</div>
+<p><strong><code class="docutils literal notranslate"><span class="pre">stock.py</span></code> (Inside <code class="docutils literal notranslate"><span class="pre">finlib/</span></code>)</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">portfolio</span><span class="p">(</span><span class="n">stocks</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculates portfolio value&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>  <span class="c1"># Example: {&#39;AAPL&#39;: 150, &#39;GOOGL&#39;: 2000}</span>
+</pre></div>
+</div>
+</section>
+<section id="importing-modules-in-python">
+<h2>Importing Modules in Python<a class="headerlink" href="#importing-modules-in-python" title="Link to this heading">#</a></h2>
+<p>Python allows importing modules using different approaches. Let’s explore multiple ways to import the <code class="docutils literal notranslate"><span class="pre">interest.py</span></code> and <code class="docutils literal notranslate"><span class="pre">stock.py</span></code> modules.</p>
+<p><strong>Importing a Module Normally</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">interest</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">interest</span><span class="o">.</span><span class="n">compound</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Here, we import the entire <code class="docutils literal notranslate"><span class="pre">interest</span></code> module and access its functions using <code class="docutils literal notranslate"><span class="pre">interest.function_name</span></code>.</p>
+<p><strong>Importing a Module with an Alias</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">interest</span> <span class="k">as</span> <span class="nn">intr</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">intr</span><span class="o">.</span><span class="n">compound</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>We use <code class="docutils literal notranslate"><span class="pre">as</span></code> to create an alias (<code class="docutils literal notranslate"><span class="pre">intr</span></code>), making the function call more concise.</p>
+<p><strong>Importing a Specific Function from a Module</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">interest</span> <span class="kn">import</span> <span class="n">compound</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">compound</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>This imports only the <code class="docutils literal notranslate"><span class="pre">compound</span></code> function, allowing direct usage without prefixing it with <code class="docutils literal notranslate"><span class="pre">interest.</span></code> However, be cautious when using this approach, as it may lead to name conflicts if multiple modules define functions with the same name.</p>
+<section id="importing-from-a-subdirectory">
+<h3>Importing from a Subdirectory<a class="headerlink" href="#importing-from-a-subdirectory" title="Link to this heading">#</a></h3>
+<p>Since <code class="docutils literal notranslate"><span class="pre">stock.py</span></code> is inside <code class="docutils literal notranslate"><span class="pre">finlib/</span></code>, we need to import it accordingly. The <code class="docutils literal notranslate"><span class="pre">finlib</span></code> directory can be thought of as a hypothetical finance library containing useful modules related to financial calculations, similar to how real-world Python libraries organize related functionality into packages.</p>
+<p><strong>Importing the Whole Module</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">finlib.stock</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">finlib</span><span class="o">.</span><span class="n">stock</span><span class="o">.</span><span class="n">portfolio</span><span class="p">({</span><span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="s1">&#39;GOOGL&#39;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">}))</span>
+</pre></div>
+</div>
+<p>Here, we reference the full path (<code class="docutils literal notranslate"><span class="pre">finlib.stock</span></code>) to access the <code class="docutils literal notranslate"><span class="pre">portfolio</span></code> function. This notation, known as <strong>dot notation</strong>, mirrors the directory structure, where <code class="docutils literal notranslate"><span class="pre">finlib</span></code> is the folder (or package), and <code class="docutils literal notranslate"><span class="pre">stock</span></code> is the module within it. Python uses this structure to locate and organize code in a way that reflects how files are stored in the filesystem.</p>
+<p><strong>Importing the Module Directly</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">finlib</span> <span class="kn">import</span> <span class="n">stock</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stock</span><span class="o">.</span><span class="n">portfolio</span><span class="p">({</span><span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="s1">&#39;GOOGL&#39;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">}))</span>
+</pre></div>
+</div>
+<p>Now, we can use <code class="docutils literal notranslate"><span class="pre">stock.portfolio()</span></code> without mentioning <code class="docutils literal notranslate"><span class="pre">finlib.stock</span></code>.</p>
+<p><strong>Importing a Module with an Alias</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">finlib</span> <span class="kn">import</span> <span class="n">stock</span> <span class="k">as</span> <span class="n">stk</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stk</span><span class="o">.</span><span class="n">portfolio</span><span class="p">({</span><span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="s1">&#39;GOOGL&#39;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">}))</span>
+</pre></div>
+</div>
+<p>We shorten <code class="docutils literal notranslate"><span class="pre">stock</span></code> to <code class="docutils literal notranslate"><span class="pre">stk</span></code> using an alias.</p>
+<p><strong>Importing a Specific Function</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">finlib.stock</span> <span class="kn">import</span> <span class="n">portfolio</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">portfolio</span><span class="p">({</span><span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mi">150</span><span class="p">,</span> <span class="s1">&#39;GOOGL&#39;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">}))</span>
+</pre></div>
+</div>
+<p>This imports only the <code class="docutils literal notranslate"><span class="pre">portfolio</span></code> function, so it can be used without referencing <code class="docutils literal notranslate"><span class="pre">stock</span></code>.</p>
+</section>
+</section>
+<section id="revisiting-matplotlib-example">
+<h2>Revisiting <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> Example<a class="headerlink" href="#revisiting-matplotlib-example" title="Link to this heading">#</a></h2>
+<p>Python’s standard and third-party libraries follow the same modular structure. A common example is importing the <code class="docutils literal notranslate"><span class="pre">pyplot</span></code> module from the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> package:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+</pre></div>
+</div>
+<p>Here:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> is a package (a directory with multiple modules).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyplot</span></code> is a module inside <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plt</span></code> is an alias for easier access.</p></li>
+</ul>
+<p>This import allows us to use <code class="docutils literal notranslate"><span class="pre">plt</span></code> for plotting without typing <code class="docutils literal notranslate"><span class="pre">matplotlib.pyplot</span></code> each time.</p>
+<p>Below is an example directory structure of <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (not complete but representative):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>matplotlib/
+│-- __init__.py
+│-- pyplot.py
+│-- figure.py
+│-- axes/
+    │-- _axes.py
+│-- lines.py
+│-- patches.py
+│-- colors.py
+│-- transforms.py
+│-- font_manager.py
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>When we use <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">matplotlib.pyplot</span> <span class="pre">as</span> <span class="pre">plt</span></code>, Python looks for <code class="docutils literal notranslate"><span class="pre">pyplot.py</span></code> inside the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> package.</p></li>
+<li><p>This structure is similar to our custom module <code class="docutils literal notranslate"><span class="pre">finlib.stock</span></code>, reinforcing how Python organizes code.</p></li>
+</ul>
+</section>
+<section id="installing-packages">
+<h2>Installing Packages<a class="headerlink" href="#installing-packages" title="Link to this heading">#</a></h2>
+<p>Python has a vast ecosystem of third-party libraries that can be installed using package managers like <code class="docutils literal notranslate"><span class="pre">pip</span></code> and <code class="docutils literal notranslate"><span class="pre">conda</span></code>.</p>
+<p><strong>Using pip</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span></code> (Python Package Installer) is the default tool for managing Python packages. To install a package, run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>matplotlib
+</pre></div>
+</div>
+<p>This command downloads and installs the latest version of <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> from the Python Package Index (PyPI).</p>
+<p>To upgrade an installed package:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>matplotlib
+</pre></div>
+</div>
+<p>To list installed packages:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>list
+</pre></div>
+</div>
+<p><strong>Using conda</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">conda</span></code> is another package manager, mainly used in data science and machine learning environments (e.g., Anaconda distribution). To install a package with <code class="docutils literal notranslate"><span class="pre">conda</span></code>, use:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>matplotlib
+</pre></div>
+</div>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">pip</span></code>, <code class="docutils literal notranslate"><span class="pre">conda</span></code> manages both Python packages and dependencies like libraries and system-level requirements.</p>
+<div class="tip admonition">
+<p class="admonition-title">Command Prompt</p>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span></code> and <code class="docutils literal notranslate"><span class="pre">conda</span></code> commands are executed in a <strong>command prompt</strong> or <strong>terminal</strong>. The command prompt (also known as the command line or shell) is a text-based interface where users can execute commands to manage files, install packages, and run programs.</p>
+<p>If you have <strong>Anaconda</strong> installed, you can use the <strong>Anaconda Prompt</strong>, which is a specialized command line interface that supports both <code class="docutils literal notranslate"><span class="pre">pip</span></code> and <code class="docutils literal notranslate"><span class="pre">conda</span></code>.</p>
+<figure class="align-default" id="anaconda">
+<a class="reference internal image-reference" href="_build - Copy (2)/jupyter_execute/images/anaconda.png"><img alt="_build - Copy (2)/jupyter_execute/images/anaconda.png" src="_build - Copy (2)/jupyter_execute/images/anaconda.png" style="height: 250px;" /></a>
+<figcaption>
+<p><span class="caption-text">The image shows the Anaconda Prompt, a command-line interface used for managing Python environments and packages. The command <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">matplotlib</span></code> is used to install the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> library, a popular Python library for data visualisation. The <code class="docutils literal notranslate"><span class="pre">(base)</span></code> prefix indicates that the base Anaconda environment is active.</span><a class="headerlink" href="#anaconda" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>To open the command prompt:</p>
+<ul class="simple">
+<li><p><strong>Windows</strong>: Search for <code class="docutils literal notranslate"><span class="pre">cmd</span></code> or <code class="docutils literal notranslate"><span class="pre">Anaconda</span> <span class="pre">Prompt</span></code> in the Start menu.</p></li>
+<li><p><strong>Mac/Linux</strong>: Use the <strong>Terminal</strong> application.</p></li>
+</ul>
+<p>Using <code class="docutils literal notranslate"><span class="pre">pip</span></code> or <code class="docutils literal notranslate"><span class="pre">conda</span></code> in the command prompt allows you to install and manage Python libraries globally or within a virtual environment.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./_build - Copy (2)\jupyter_execute\ch1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Functions</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-functions-in-python">Defining Functions in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encapsulating-repetitive-computations-into-functions">Encapsulating Repetitive Computations into Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope-and-lifetime-of-variables">Scope and Lifetime of Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keyword-arguments-and-default-values">Keyword Arguments and Default Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-variable-length-arguments">Handling Variable-Length Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documenting-functions-with-docstrings">Documenting Functions with Docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anonymous-functions-and-functional-programming">Anonymous Functions and Functional Programming</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-map-filter-and-reduce-with-lambda-functions">Using <code class="docutils literal notranslate"><span class="pre">map()</span></code>, <code class="docutils literal notranslate"><span class="pre">filter()</span></code>, and <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> with Lambda Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#map"><code class="docutils literal notranslate"><span class="pre">map()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#filter"><code class="docutils literal notranslate"><span class="pre">filter()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reduce"><code class="docutils literal notranslate"><span class="pre">reduce()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-to-list-comprehensions">Connection to List Comprehensions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#higher-order-functions">Higher-Order Functions</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-custom-modules-in-python">Writing Custom Modules in Python</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-functions-in-modules">Defining Functions in Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-modules-in-python">Importing Modules in Python</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-from-a-subdirectory">Importing from a Subdirectory</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-matplotlib-example">Revisiting <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-packages">Installing Packages</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

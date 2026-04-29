@@ -1,0 +1,1604 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Essentials of Pandas for Time Series Analysis &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_build - Copy (2)/jupyter_execute/ch2/pandas_ts';</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../../../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch1/intro.html">Chapter 1: Foundations of Python Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ch1/control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ch1/loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/functions.html">Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/oop.html">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch1/exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas.html">Introduction to Pandas DataFrame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/pandas_ts.html">Essentials of Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../ch2/arima.html">Introduction to ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../ch2/ml.html">Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F_build - Copy (2)/jupyter_execute/ch2/pandas_ts.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/_build - Copy (2)/jupyter_execute/ch2/pandas_ts.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Essentials of Pandas for Time Series Analysis</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-datetime-objects">Working with DateTime Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-strings-to-datetime-format">Converting Strings to Datetime Format</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-a-datetime-index">Setting a Datetime Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-time-series-data">Resampling Time Series Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-lag-features">Creating Lag Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-rolling-statistics">Calculating Rolling Statistics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fetching-financial-data-with-yfinance">Fetching Financial Data with yFinance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-asfreq-for-setting-a-regular-time-series-frequency">Using <code class="docutils literal notranslate"><span class="pre">asfreq()</span></code> for Setting a Regular Time Series Frequency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-missing-data-forward-filling-and-interpolation">Handling Missing Data: Forward-Filling and Interpolation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-multiindex-and-dropping-a-level">Working with MultiIndex and Dropping a Level</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-series-transformations-with-yfinance-data">Time Series Transformations with yFinance Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lag-and-difference-transformations">Lag and Difference Transformations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rolling-statistics-for-trend-analysis">Rolling Statistics for Trend Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#expanding-window-for-cumulative-analysis">Expanding Window for Cumulative Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-data-to-monthly-frequency">Resampling Data to Monthly Frequency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-stock-data-with-mplfinance">Visualizing Stock Data with mplfinance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chart-types-and-styles-in-mplfinance">Chart Types and Styles in mplfinance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#merging-external-data-adding-bank-of-england-inflation-data">Merging External Data: Adding Bank of England Inflation Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-loading-and-inspecting-the-data">Step 1: Loading and Inspecting the Data</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-formatting-the-date-column">Step 2: Formatting the Date Column</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-selecting-relevant-columns">Step 3: Selecting Relevant Columns</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-aligning-inflation-data-to-a-daily-frequency">Step 4: Aligning Inflation Data to a Daily Frequency</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-merging-inflation-data-with-stock-data">Step 5: Merging Inflation Data with Stock Data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="essentials-of-pandas-for-time-series-analysis">
+<h1>Essentials of Pandas for Time Series Analysis<a class="headerlink" href="#essentials-of-pandas-for-time-series-analysis" title="Link to this heading">#</a></h1>
+<p>Time series data is ubiquitous in finance, economics, engineering, and many other fields. Pandas provides extensive functionality to work with time series data efficiently. This section introduces the essential features of pandas for handling time series data, covering indexing, resampling, rolling statistics, missing value handling, and basic forecasting preparation.</p>
+<section id="working-with-datetime-objects">
+<h2>Working with DateTime Objects<a class="headerlink" href="#working-with-datetime-objects" title="Link to this heading">#</a></h2>
+<section id="converting-strings-to-datetime-format">
+<h3>Converting Strings to Datetime Format<a class="headerlink" href="#converting-strings-to-datetime-format" title="Link to this heading">#</a></h3>
+<p>Time series data often includes timestamps stored as strings, such as when loading data from CSV files where dates may be stored in text format. Pandas provides <code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code> to convert them into datetime objects, which enable date-based indexing and operations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">mode</span><span class="o">.</span><span class="n">chained_assignment</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># Create a simple dataset with date strings</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="s1">&#39;2023-01-02&#39;</span><span class="p">,</span> <span class="s1">&#39;2023-01-03&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">]}</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># Convert &#39;date&#39; column to datetime format</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="p">)</span>  <span class="c1"># Verify data types</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date     datetime64[ns]
+value             int64
+dtype: object
+        date  value
+0 2023-01-01     10
+1 2023-01-02     20
+2 2023-01-03     15
+</pre></div>
+</div>
+</div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">pd.to_datetime(df['date'])</span></code> is applied, the <code class="docutils literal notranslate"><span class="pre">date</span></code> column is overwritten, converting string representations of dates into proper datetime objects. This transformation enables time-based indexing and operations. As can be seen from the output of <code class="docutils literal notranslate"><span class="pre">df.dtypes</span></code>, the <code class="docutils literal notranslate"><span class="pre">date</span></code> column is now of type <code class="docutils literal notranslate"><span class="pre">datetime64[ns]</span></code> instead of the original string format, allowing efficient handling of time series data.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">format</span></code> parameter is commonly used when working with date and time data in pandas, particularly in functions like <code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code>. It allows users to specify the exact structure of date strings, which improves parsing speed and ensures correctness when dealing with different date formats.</p>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">format</span></code> parameter is useful when:</p>
+<ul class="simple">
+<li><p>The default date parsing is incorrect or ambiguous.</p></li>
+<li><p>Performance is a concern, as specifying a format can speed up date conversion.</p></li>
+<li><p>The dataset contains non-standard date formats that pandas does not recognize automatically.</p></li>
+</ul>
+<p>For example, suppose we have a dataset where dates are formatted as <code class="docutils literal notranslate"><span class="pre">YYYY/MM/DD</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="c1"># Sample dataset with a custom date format</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;2024/03/01&#39;</span><span class="p">,</span> <span class="s1">&#39;2024/03/02&#39;</span><span class="p">,</span> <span class="s1">&#39;2024/03/03&#39;</span><span class="p">],</span> <span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">]}</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># Convert date column using a specified format</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;date&#39;</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;%Y/%m/</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>date     datetime64[ns]
+value             int64
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here, we explicitly set <code class="docutils literal notranslate"><span class="pre">format='%Y/%m/%d'</span></code> to match the input format, ensuring accurate parsing. Without specifying the format, pandas might misinterpret the order of year, month, and day if different locales or formats are used in the dataset.</p>
+<p>Below is a table of commonly used format codes for datetime parsing:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Format Code</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%Y</span></code></p></td>
+<td><p>Four-digit year</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2024</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%y</span></code></p></td>
+<td><p>Two-digit year</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%m</span></code></p></td>
+<td><p>Month (zero-padded)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">03</span></code> (March)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%d</span></code></p></td>
+<td><p>Day of the month (zero-padded)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">07</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%H</span></code></p></td>
+<td><p>Hour (24-hour format)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">14</span></code> (2 PM)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%I</span></code></p></td>
+<td><p>Hour (12-hour format)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">02</span></code> (2 AM/PM)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%p</span></code></p></td>
+<td><p>AM or PM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AM</span></code> / <code class="docutils literal notranslate"><span class="pre">PM</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%M</span></code></p></td>
+<td><p>Minute</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">45</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%S</span></code></p></td>
+<td><p>Second</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="setting-a-datetime-index">
+<h2>Setting a Datetime Index<a class="headerlink" href="#setting-a-datetime-index" title="Link to this heading">#</a></h2>
+<p>Using a datetime index is crucial for working with time series data efficiently. When we set a datetime column as the index, pandas enables fast and intuitive slicing, filtering, and analysis based on time intervals. This is particularly useful when dealing with large datasets where operations such as resampling, rolling calculations, and time-based groupings are required.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set the datetime column as the index</span>
+<span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            value
+date             
+2024-03-01     10
+2024-03-02     15
+2024-03-03     20
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="resampling-time-series-data">
+<h2>Resampling Time Series Data<a class="headerlink" href="#resampling-time-series-data" title="Link to this heading">#</a></h2>
+<p>Resampling allows changing the frequency of time series data (e.g., from daily to monthly), making it easier to analyze trends and patterns at different granularities. For example, resampling daily stock prices to a monthly frequency provides a clearer picture of long-term trends by smoothing out daily fluctuations. Pandas provides the <code class="docutils literal notranslate"><span class="pre">.resample()</span></code> method for this purpose, enabling users to aggregate or interpolate data as needed for analysis.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a time series dataset</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">]},</span>
+                   <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">))</span>
+
+<span class="c1"># Resample from daily to 2-day frequency (mean aggregation)</span>
+<span class="n">df_resampled</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;2D&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_resampled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            value
+2023-01-01   15.0
+2023-01-03   22.5
+2023-01-05   25.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">pd.date_range(start='2023-01-01',</span> <span class="pre">periods=5,</span> <span class="pre">freq='D')</span></code> generates a sequence of five daily timestamps, which serve as the index for our dataset. The <code class="docutils literal notranslate"><span class="pre">df.resample('2D').mean()</span></code> operation then changes the frequency of the data from daily to every two days. The argument <code class="docutils literal notranslate"><span class="pre">'2D'</span></code> specifies that the data should be grouped into two-day intervals. Instead of keeping individual daily values, it aggregates the <code class="docutils literal notranslate"><span class="pre">value</span></code> column by computing its mean for each two-day period.</p>
+<p>This transformation is useful for smoothing short-term fluctuations and analyzing data at different granularities, which helps with trend detection and aggregation. The <code class="docutils literal notranslate"><span class="pre">.mean()</span></code> function is commonly used to average values within each resampled period, but other aggregation methods such as <code class="docutils literal notranslate"><span class="pre">.sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">.max()</span></code>, <code class="docutils literal notranslate"><span class="pre">.min()</span></code>, and <code class="docutils literal notranslate"><span class="pre">.median()</span></code> can be used depending on the analytical needs.</p>
+<p>Below is a table of commonly used resampling frequency strings and their meanings:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Frequency String</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>‘D’</p></td>
+<td><p>Daily frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘W’</p></td>
+<td><p>Weekly frequency (end of week)</p></td>
+</tr>
+<tr class="row-even"><td><p>‘M’</p></td>
+<td><p>Monthly frequency (end of month)</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘Q’</p></td>
+<td><p>Quarterly frequency (end of quarter)</p></td>
+</tr>
+<tr class="row-even"><td><p>‘Y’</p></td>
+<td><p>Yearly frequency (end of year)</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘H’</p></td>
+<td><p>Hourly frequency</p></td>
+</tr>
+<tr class="row-even"><td><p>‘T’</p></td>
+<td><p>Minute-level frequency</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘S’</p></td>
+<td><p>Second-level frequency</p></td>
+</tr>
+<tr class="row-even"><td><p>‘2D’</p></td>
+<td><p>Every two days</p></td>
+</tr>
+<tr class="row-odd"><td><p>‘5T’</p></td>
+<td><p>Every five minutes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In cases where multiple columns need to be aggregated using different functions, the <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> method provides flexibility. Instead of applying a single function like <code class="docutils literal notranslate"><span class="pre">.mean()</span></code>, we can specify different functions for different columns.</p>
+<p>For example, consider a dataset with multiple numerical columns:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create a sample dataset with multiple columns</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;value1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">],</span>
+    <span class="s1">&#39;value2&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">))</span>
+
+<span class="c1"># Resample and apply different aggregation functions</span>
+<span class="n">df_resampled</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;2D&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s1">&#39;value1&#39;</span><span class="p">:</span> <span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;value2&#39;</span><span class="p">:</span> <span class="s1">&#39;sum&#39;</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_resampled</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            value1  value2
+2023-01-01    15.0      15
+2023-01-03    22.5      35
+2023-01-05    25.0      10
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">.resample('2D')</span></code> groups the data into two-day intervals, effectively reducing the granularity of the dataset. Instead of applying a single aggregation function to all columns, the <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> method allows different operations to be applied to different columns. The dictionary passed to <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> specifies that the <code class="docutils literal notranslate"><span class="pre">mean()</span></code> function should be applied to <code class="docutils literal notranslate"><span class="pre">value1</span></code>, calculating the average value within each two-day interval, while <code class="docutils literal notranslate"><span class="pre">sum()</span></code> is applied to <code class="docutils literal notranslate"><span class="pre">value2</span></code>, summing up the values in the same interval. This method is particularly useful when working with datasets that contain multiple features with different analytical requirements. It provides flexibility in summarizing time series data efficiently, ensuring that each column is aggregated in a manner that aligns with the nature of the data and the desired analysis.</p>
+</section>
+<section id="creating-lag-features">
+<h2>Creating Lag Features<a class="headerlink" href="#creating-lag-features" title="Link to this heading">#</a></h2>
+<p>Lag features are essential for modeling time-dependent patterns, especially in predictive modeling where past values influence future values. In time series forecasting, models such as ARIMA (AutoRegressive Integrated Moving Average) rely heavily on lagged observations to capture underlying trends and patterns. ARIMA models assume that future values in a series can be explained as a function of past values (autoregression), the degree of differencing needed to make the series stationary (integration), and past forecast errors (moving average). Creating lag features in pandas allows for encoding such dependencies in a dataset, making it easier to train models that can identify trends, seasonality, and autocorrelation within the data. These features are particularly useful when working with financial, economic, and sensor data, where the past significantly influences the future.</p>
+<p>In pandas, two common methods to create lag-based features are <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code>. The <code class="docutils literal notranslate"><span class="pre">.shift(n)</span></code> function moves values down by <code class="docutils literal notranslate"><span class="pre">n</span></code> periods, introducing a lag, while <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code> computes the difference between a value and its previous value <code class="docutils literal notranslate"><span class="pre">n</span></code> periods before. The <code class="docutils literal notranslate"><span class="pre">.diff()</span></code> function is useful for transforming a non-stationary series into a stationary one by removing trends.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="c1"># Create a sample time series dataset</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">]},</span>
+                   <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s1">&#39;2023-01-01&#39;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">&#39;D&#39;</span><span class="p">))</span>
+
+<span class="c1"># Create a one-day lag feature</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;lag_1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Compute first-order difference</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;diff_1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            value  lag_1  diff_1
+2023-01-01     10    NaN     NaN
+2023-01-02     20   10.0    10.0
+2023-01-03     15   20.0    -5.0
+2023-01-04     30   15.0    15.0
+2023-01-05     25   30.0    -5.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">.shift(1)</span></code> is applied, it moves each value in the <code class="docutils literal notranslate"><span class="pre">value</span></code> column down by one row, creating a new column <code class="docutils literal notranslate"><span class="pre">lag_1</span></code> that represents the previous day’s value. This transformation allows models to learn from past values and is useful in predictive modeling. The <code class="docutils literal notranslate"><span class="pre">.shift(n)</span></code> function accepts an argument <code class="docutils literal notranslate"><span class="pre">n</span></code>, where increasing <code class="docutils literal notranslate"><span class="pre">n</span></code> shifts the values further back in time. For example, <code class="docutils literal notranslate"><span class="pre">.shift(2)</span></code> would create a two-day lag feature, which can be useful for models that need to account for longer-term dependencies.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">.diff(1)</span></code> function, on the other hand, computes the difference between consecutive days. This transformation is particularly helpful in time series analysis, as it helps stabilize a series by removing trends and making it more suitable for models that assume stationarity. Similar to <code class="docutils literal notranslate"><span class="pre">.shift()</span></code>, the argument <code class="docutils literal notranslate"><span class="pre">n</span></code> in <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code> controls how far back the difference is calculated. A <code class="docutils literal notranslate"><span class="pre">.diff(2)</span></code> would compute the difference between a value and the value two days earlier, which can be useful for identifying multi-day changes in trends. By combining <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code> with different arguments, we can create a diverse set of features that enhance time series modeling and forecasting.</p>
+<p>By combining <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code>, we can create multiple lag features and differenced series to enhance time series analysis, ensuring that meaningful patterns and relationships in the data are effectively captured. Lagged values created with <code class="docutils literal notranslate"><span class="pre">.shift(n)</span></code> help identify temporal dependencies by providing past values as input features, which can be particularly useful in forecasting models such as ARIMA (AutoRegressive Integrated Moving Average) or machine learning models like Random Forest and  neural networks. By incorporating lagged values, these models can better predict future observations based on historical trends.</p>
+<p>Differencing with <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code>, on the other hand, is primarily used to transform non-stationary time series into stationary ones by removing trends. Many time series models, including ARIMA, assume that the underlying data is stationary. By applying <code class="docutils literal notranslate"><span class="pre">.diff(n)</span></code>, we can stabilize the mean of the series, making it more suitable for forecasting. Without these transformations, time series models may struggle to capture underlying patterns effectively, leading to poor predictive performance.</p>
+</section>
+<section id="calculating-rolling-statistics">
+<h2>Calculating Rolling Statistics<a class="headerlink" href="#calculating-rolling-statistics" title="Link to this heading">#</a></h2>
+<p>Rolling windows are a fundamental technique in time series analysis that allow the calculation of moving averages, variances, and other statistics over a specified window of past observations. This method is useful for smoothing short-term fluctuations and identifying trends in data. </p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute a 3-day moving average</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;rolling_mean_3&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            value  lag_1  diff_1  rolling_mean_3
+2023-01-01     10    NaN     NaN             NaN
+2023-01-02     20   10.0    10.0             NaN
+2023-01-03     15   20.0    -5.0       15.000000
+2023-01-04     30   15.0    15.0       21.666667
+2023-01-05     25   30.0    -5.0       23.333333
+</pre></div>
+</div>
+</div>
+</div>
+<p>When the <code class="docutils literal notranslate"><span class="pre">.rolling(window=3).mean()</span></code> function is applied, it computes a moving average over a window of three consecutive observations. The rolling window moves across the dataset, taking the average of the last three values at each step. This technique helps smooth short-term fluctuations, making trends and patterns in time series data more apparent.</p>
+<p>One important aspect to consider is that the resulting dataset retains the same number of rows as the original, but the first few values will be <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. This occurs because a full three-value window is not available for computation at the start of the dataset. Specifically, the first two rows will have <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values since the rolling window requires at least three data points to compute a valid mean. This behavior ensures consistency in data alignment while preserving the original indexing of the time series.</p>
+<p>In addition to computing the mean, rolling windows can be used with other functions to analyze different aspects of time series data. For example, rolling standard deviation helps assess the variability of a series over time, which is crucial for detecting periods of high volatility in financial markets. Rolling minimum and maximum values can be used to track local trends and identify outliers.</p>
+<p>Another important application is checking for stationarity, a key assumption in many time series models such as ARIMA. A stationary series has a constant mean and variance over time. By applying <code class="docutils literal notranslate"><span class="pre">.rolling().std()</span></code>, we can observe how variability changes across the series. If the rolling mean and standard deviation remain relatively stable, the series is likely stationary. If they change significantly, differencing or other transformations may be necessary to stabilize the series.</p>
+<p>For example, we can compute rolling mean and standard deviation to check stationarity:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute rolling mean and standard deviation</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;rolling_mean&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;rolling_std&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s1">&#39;rolling_mean&#39;</span><span class="p">,</span> <span class="s1">&#39;rolling_std&#39;</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            rolling_mean  rolling_std
+2023-01-01           NaN          NaN
+2023-01-02           NaN          NaN
+2023-01-03           NaN          NaN
+2023-01-04           NaN          NaN
+2023-01-05          20.0     7.905694
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, a rolling window of size 5 is applied to compute both the rolling mean and standard deviation. The results can be used to visually inspect whether the mean and variance remain constant over time, which is an essential step in determining whether a series requires transformation before applying time series forecasting models.</p>
+<p>Expanding windows are another useful tool in time series analysis, allowing for cumulative calculations over time rather than a fixed-size rolling window. Unlike rolling windows, which apply a fixed-length window that moves across the data, an expanding window starts from the beginning of the series and increases in size with each step. This method is particularly useful for computing cumulative statistics such as cumulative averages, cumulative sums, and cumulative standard deviations, which provide insights into how a time series evolves over time.</p>
+<p>For example, an expanding mean can be used to calculate the running average of a dataset, which helps track long-term trends while incorporating all past observations:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute an expanding mean</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;expanding_mean&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;value&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">expanding</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            value  lag_1  diff_1  rolling_mean_3  rolling_mean  rolling_std  \
+2023-01-01     10    NaN     NaN             NaN           NaN          NaN   
+2023-01-02     20   10.0    10.0             NaN           NaN          NaN   
+2023-01-03     15   20.0    -5.0       15.000000           NaN          NaN   
+2023-01-04     30   15.0    15.0       21.666667           NaN          NaN   
+2023-01-05     25   30.0    -5.0       23.333333          20.0     7.905694   
+
+            expanding_mean  
+2023-01-01           10.00  
+2023-01-02           15.00  
+2023-01-03           15.00  
+2023-01-04           18.75  
+2023-01-05           20.00  
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">.expanding().mean()</span></code> computes the cumulative mean from the start of the dataset to the current row. Unlike a rolling mean, which considers only a fixed number of past observations, the expanding mean includes all prior values, continuously updating as new data points are added. This approach is especially useful in financial applications where cumulative trends in stock prices, revenue, or sales figures are analyzed to detect long-term growth patterns. Expanding statistics can also be applied to cumulative sums, minimum, and maximum values, depending on the analytical needs of the dataset.</p>
+</section>
+<section id="fetching-financial-data-with-yfinance">
+<h2>Fetching Financial Data with yFinance<a class="headerlink" href="#fetching-financial-data-with-yfinance" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">yfinance</span></code> module provides a convenient way to fetch historical market data from Yahoo Finance, making it an essential tool for time series analysis in financial applications. This library allows users to retrieve stock prices, trading volumes, and other financial metrics over customizable date ranges. It is particularly useful for studying trends, volatility, and building forecasting models for financial markets.</p>
+<p>To demonstrate its functionality, we will retrieve stock data for Apple (AAPL) and Microsoft (MSFT), display basic information, and plot the closing prices.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">yfinance</span> <span class="k">as</span> <span class="nn">yf</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+
+<span class="c1"># Fetch stock data for Apple (AAPL) and Microsoft (MSFT)</span>
+<span class="n">tickers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;AAPL&#39;</span><span class="p">,</span> <span class="s1">&#39;MSFT&#39;</span><span class="p">]</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">yf</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">tickers</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s1">&#39;2024-01-01&#39;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;2025-01-01&#39;</span><span class="p">)</span>
+
+<span class="c1"># Display DataFrame information</span>
+<span class="n">df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># Plot closing prices for both stocks</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">][</span><span class="s1">&#39;AAPL&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;AAPL Close&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">][</span><span class="s1">&#39;MSFT&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;MSFT Close&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Closing Prices of AAPL and MSFT&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Date&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Price (USD)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>YF.download() has changed argument auto_adjust default to True
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[                       0%                       ]
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[*********************100%***********************]  2 of 2 completed
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;pandas.core.frame.DataFrame&#39;&gt;
+DatetimeIndex: 252 entries, 2024-01-02 to 2024-12-31
+Data columns (total 10 columns):
+ #   Column          Non-Null Count  Dtype  
+---  ------          --------------  -----  
+ 0   (Close, AAPL)   252 non-null    float64
+ 1   (Close, MSFT)   252 non-null    float64
+ 2   (High, AAPL)    252 non-null    float64
+ 3   (High, MSFT)    252 non-null    float64
+ 4   (Low, AAPL)     252 non-null    float64
+ 5   (Low, MSFT)     252 non-null    float64
+ 6   (Open, AAPL)    252 non-null    float64
+ 7   (Open, MSFT)    252 non-null    float64
+ 8   (Volume, AAPL)  252 non-null    int64  
+ 9   (Volume, MSFT)  252 non-null    int64  
+dtypes: float64(8), int64(2)
+memory usage: 21.7 KB
+Price            Close                    High                     Low  \
+Ticker            AAPL        MSFT        AAPL        MSFT        AAPL   
+Date                                                                     
+2024-01-02  184.532089  367.380615  187.315382  372.363289  182.792533   
+2024-01-03  183.150391  367.113159  184.770668  369.748136  182.335277   
+2024-01-04  180.824341  364.478180  181.997291  369.589635  179.800489   
+2024-01-05  180.098694  364.289948  181.669266  368.559394  179.094727   
+2024-01-08  184.452560  371.164673  184.492330  371.669884  180.416793   
+
+Price                         Open                Volume            
+Ticker            MSFT        AAPL        MSFT      AAPL      MSFT  
+Date                                                                
+2024-01-02  363.319185  186.033072  370.342474  82488700  25258600  
+2024-01-03  365.042827  183.120571  365.538123  58414500  23083500  
+2024-01-04  363.715435  181.062899  367.182505  71983600  20901500  
+2024-01-05  363.051708  180.903872  365.498470  62303300  20987000  
+2024-01-08  365.538121  181.003268  365.825371  59144500  23134000  
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<img alt="../../../_images/094a80bbcdd8787ba2b019601da128f9b24f2854dc53a4f9dd9f45158b04d8cc.png" src="../../../_images/094a80bbcdd8787ba2b019601da128f9b24f2854dc53a4f9dd9f45158b04d8cc.png" />
+</div>
+</div>
+<p>When fetching data for multiple tickers, <code class="docutils literal notranslate"><span class="pre">yfinance</span></code> returns a DataFrame with a <strong>MultiIndex</strong> structure, where the first level contains different stock attributes (e.g., Open, High, Low, Close, Volume) and the second level contains the tickers. This structure allows efficient storage and retrieval of multiple assets within the same dataset.</p>
+<p>To access specific columns in a MultiIndex DataFrame, we use tuple-based indexing. For example, <code class="docutils literal notranslate"><span class="pre">df['Close']['AAPL']</span></code> retrieves the closing price of Apple, while <code class="docutils literal notranslate"><span class="pre">df['Close']['MSFT']</span></code> retrieves Microsoft’s closing price.</p>
+<p>This approach is useful when handling multiple assets in portfolio analysis, relative performance comparisons, or risk assessments. The ability to fetch and structure financial data efficiently using <code class="docutils literal notranslate"><span class="pre">yfinance</span></code> makes it a valuable tool for analysts working with time series models in finance.</p>
+<p>When working with a MultiIndex DataFrame, selecting a single column level such as <code class="docutils literal notranslate"><span class="pre">df['Close']</span></code> returns a DataFrame containing only the closing prices of all tickers. The result retains the MultiIndex structure, where the remaining level corresponds to the tickers. This allows easy operations across all tickers for a given attribute, such as computing the daily average closing price across multiple stocks.</p>
+<p>Alternatively, selecting a single ticker using <code class="docutils literal notranslate"><span class="pre">df['AAPL']</span></code> returns a DataFrame where only the stock-specific attributes (Open, High, Low, Close, Volume) remain. In this case, the MultiIndex is reduced to a standard single-level column structure, making it easier to work with individual stock data.</p>
+<section id="using-asfreq-for-setting-a-regular-time-series-frequency">
+<h3>Using <code class="docutils literal notranslate"><span class="pre">asfreq()</span></code> for Setting a Regular Time Series Frequency<a class="headerlink" href="#using-asfreq-for-setting-a-regular-time-series-frequency" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code> method in pandas is used to set a specific frequency for time series data. It ensures that the time series has a regular interval, which is useful for analysis, forecasting, and interpolation of missing data. Unlike <code class="docutils literal notranslate"><span class="pre">.resample()</span></code>, which performs aggregation, <code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code> simply enforces a fixed frequency without modifying the existing values.</p>
+<p>For example, setting a daily frequency ensures that all dates are present in the index, filling any gaps that may exist:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set frequency to daily</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Price            Close                    High                     Low  \
+Ticker            AAPL        MSFT        AAPL        MSFT        AAPL   
+Date                                                                     
+2024-01-02  184.532089  367.380615  187.315382  372.363289  182.792533   
+2024-01-03  183.150391  367.113159  184.770668  369.748136  182.335277   
+2024-01-04  180.824341  364.478180  181.997291  369.589635  179.800489   
+2024-01-05  180.098694  364.289948  181.669266  368.559394  179.094727   
+2024-01-06         NaN         NaN         NaN         NaN         NaN   
+...                ...         ...         ...         ...         ...   
+2024-12-27  255.309296  429.668457  258.415896  434.349074  252.782075   
+2024-12-28         NaN         NaN         NaN         NaN         NaN   
+2024-12-29         NaN         NaN         NaN         NaN         NaN   
+2024-12-30  251.923019  423.979858  253.221595  426.694417  250.474615   
+2024-12-31  250.144974  420.656525  253.001833  425.876070  249.156056   
+
+Price                         Open                  Volume              
+Ticker            MSFT        AAPL        MSFT        AAPL        MSFT  
+Date                                                                    
+2024-01-02  363.319185  186.033072  370.342474  82488700.0  25258600.0  
+2024-01-03  365.042827  183.120571  365.538123  58414500.0  23083500.0  
+2024-01-04  363.715435  181.062899  367.182505  71983600.0  20901500.0  
+2024-01-05  363.051708  180.903872  365.498470  62303300.0  20987000.0  
+2024-01-06         NaN         NaN         NaN         NaN         NaN  
+...                ...         ...         ...         ...         ...  
+2024-12-27  425.496829  257.546826  433.730320  42355300.0  18117700.0  
+2024-12-28         NaN         NaN         NaN         NaN         NaN  
+2024-12-29         NaN         NaN         NaN         NaN         NaN  
+2024-12-30  421.055729  251.952985  425.207408  35557500.0  13158700.0  
+2024-12-31  419.818209  252.162760  425.247326  39480700.0  13246500.0  
+
+[365 rows x 10 columns]
+</pre></div>
+</div>
+</div>
+</div>
+<p>In cases where the frequency of the dataset is unknown, pandas provides the <code class="docutils literal notranslate"><span class="pre">pd.infer_freq()</span></code> function to automatically detect the most appropriate frequency. This is particularly useful when working with datasets that may have irregular time intervals.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Infer and apply the detected frequency</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">infer_freq</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>By applying <code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code>, we ensure that the dataset maintains a consistent frequency. If missing dates exist in the original dataset, they will appear in the new DataFrame with <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values. These gaps can then be handled using forward-filling, interpolation, or other missing data techniques.</p>
+<p>To visualize the effect of missing data after applying <code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code>, we can plot the time series data. Any missing values will appear as gaps or discontinuities in the plotted lines.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plot closing prices after setting frequency</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">][</span><span class="s1">&#39;AAPL&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;AAPL Close&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">][</span><span class="s1">&#39;MSFT&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;MSFT Close&#39;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Closing Prices of AAPL and MSFT (Adjusted Frequency)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Date&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Price (USD)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/ebcdc310c4b18ad15cfcfd5c5410e9ec8f86a5d122f0884639915e3653581008.png" src="../../../_images/ebcdc310c4b18ad15cfcfd5c5410e9ec8f86a5d122f0884639915e3653581008.png" />
+</div>
+</div>
+<p>After setting the frequency with <code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code>, any missing dates will be introduced as <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values in the dataset. When plotting, these <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values manifest as discontinuities or gaps in the line charts. This is particularly important in financial analysis, where missing trading days (such as weekends or holidays) can affect the interpretation of trends. The presence of gaps indicates periods with missing data, which may require interpolation or forward-filling techniques to ensure a continuous time series for analysis and modeling.</p>
+</section>
+<section id="handling-missing-data-forward-filling-and-interpolation">
+<h3>Handling Missing Data: Forward-Filling and Interpolation<a class="headerlink" href="#handling-missing-data-forward-filling-and-interpolation" title="Link to this heading">#</a></h3>
+<p>When missing values appear after setting a regular frequency using <code class="docutils literal notranslate"><span class="pre">.asfreq()</span></code>, they can be handled using forward-filling (<code class="docutils literal notranslate"><span class="pre">ffill()</span></code>) or interpolation methods. Forward-filling propagates the last valid value forward, ensuring continuity in the dataset, whereas interpolation estimates missing values based on trends in the surrounding data.</p>
+<p>For example, we can use forward-filling to propagate the most recent available data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Forward-fill missing values</span>
+<span class="n">df_ffill</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">ffill</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_ffill</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Price            Close                    High                     Low  \
+Ticker            AAPL        MSFT        AAPL        MSFT        AAPL   
+Date                                                                     
+2024-01-02  184.532089  367.380615  187.315382  372.363289  182.792533   
+2024-01-03  183.150391  367.113159  184.770668  369.748136  182.335277   
+2024-01-04  180.824341  364.478180  181.997291  369.589635  179.800489   
+2024-01-05  180.098694  364.289948  181.669266  368.559394  179.094727   
+2024-01-06  180.098694  364.289948  181.669266  368.559394  179.094727   
+...                ...         ...         ...         ...         ...   
+2024-12-27  255.309296  429.668457  258.415896  434.349074  252.782075   
+2024-12-28  255.309296  429.668457  258.415896  434.349074  252.782075   
+2024-12-29  255.309296  429.668457  258.415896  434.349074  252.782075   
+2024-12-30  251.923019  423.979858  253.221595  426.694417  250.474615   
+2024-12-31  250.144974  420.656525  253.001833  425.876070  249.156056   
+
+Price                         Open                  Volume              
+Ticker            MSFT        AAPL        MSFT        AAPL        MSFT  
+Date                                                                    
+2024-01-02  363.319185  186.033072  370.342474  82488700.0  25258600.0  
+2024-01-03  365.042827  183.120571  365.538123  58414500.0  23083500.0  
+2024-01-04  363.715435  181.062899  367.182505  71983600.0  20901500.0  
+2024-01-05  363.051708  180.903872  365.498470  62303300.0  20987000.0  
+2024-01-06  363.051708  180.903872  365.498470  62303300.0  20987000.0  
+...                ...         ...         ...         ...         ...  
+2024-12-27  425.496829  257.546826  433.730320  42355300.0  18117700.0  
+2024-12-28  425.496829  257.546826  433.730320  42355300.0  18117700.0  
+2024-12-29  425.496829  257.546826  433.730320  42355300.0  18117700.0  
+2024-12-30  421.055729  251.952985  425.207408  35557500.0  13158700.0  
+2024-12-31  419.818209  252.162760  425.247326  39480700.0  13246500.0  
+
+[365 rows x 10 columns]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Alternatively, interpolation can be used to estimate missing values based on linear trends:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Interpolate missing values</span>
+<span class="n">df_interp</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.interpolate()</span></code> method in pandas provides several interpolation techniques to estimate missing values based on surrounding data points. Unlike forward-filling, which simply propagates the last known value, interpolation attempts to predict missing values using mathematical methods. The choice of interpolation method depends on the nature of the data and the desired accuracy.</p>
+<p>Here are some commonly used interpolation methods:</p>
+<ol class="arabic">
+<li><p><strong>Linear Interpolation (Default):</strong> Estimates missing values by assuming a straight-line relationship between known points.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_interp_linear</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Time Interpolation:</strong> Similar to linear interpolation but considers time-based indexing.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_interp_time</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Polynomial Interpolation:</strong> Uses polynomial functions to estimate missing values, which can be useful for data with curvature.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_interp_poly</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;polynomial&#39;</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Spline Interpolation:</strong> Fits a smooth spline function through the data.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_interp_spline</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;spline&#39;</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Nearest Interpolation:</strong> Assigns missing values to the nearest known value.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_interp_nearest</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;nearest&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Each interpolation method provides a different way to estimate missing values. Linear interpolation is the most commonly used as it provides a simple and effective estimate. Polynomial and spline methods are useful for more complex patterns, but they require careful tuning to avoid overfitting. Time-based interpolation is particularly useful when working with datetime-indexed data, as it accounts for the actual time differences between observations. Nearest interpolation, on the other hand, is effective when dealing with categorical or discrete data where filling missing values with the closest known value makes sense.</p>
+</section>
+<section id="working-with-multiindex-and-dropping-a-level">
+<h3>Working with MultiIndex and Dropping a Level<a class="headerlink" href="#working-with-multiindex-and-dropping-a-level" title="Link to this heading">#</a></h3>
+<p>When working with multiple tickers in <code class="docutils literal notranslate"><span class="pre">yfinance</span></code>, the returned DataFrame has a MultiIndex structure, where the first level represents the stock attributes (such as Open, High, Low, Close, and Volume), and the second level contains the ticker symbols. While this structure is useful for analyzing multiple stocks together, it can make operations on a single ticker more cumbersome. To simplify the DataFrame, we can use <code class="docutils literal notranslate"><span class="pre">.droplevel()</span></code> to remove one of the index levels and work with a standard single-index DataFrame.</p>
+<p>For example, if we want to focus on only Apple (AAPL) and remove the ticker level from the column index, we can do the following:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Drop the ticker level and keep only the attributes</span>
+<span class="n">df_aapl</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">xs</span><span class="p">(</span><span class="s1">&#39;AAPL&#39;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df_aapl</span><span class="o">.</span><span class="n">ffill</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Price            Close        High         Low        Open      Volume
+Date                                                                  
+2024-01-02  184.532089  187.315382  182.792533  186.033072  82488700.0
+2024-01-03  183.150391  184.770668  182.335277  183.120571  58414500.0
+2024-01-04  180.824341  181.997291  179.800489  181.062899  71983600.0
+2024-01-05  180.098694  181.669266  179.094727  180.903872  62303300.0
+2024-01-06  180.098694  181.669266  179.094727  180.903872  62303300.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.xs('AAPL',</span> <span class="pre">level=1,</span> <span class="pre">axis=1)</span></code> function extracts the data for AAPL by selecting the second level (ticker symbols) and dropping it from the column index. The resulting DataFrame retains only the first level (Open, High, Low, Close, Volume) as column names, making it easier to analyze the stock’s historical performance without the complexity of a MultiIndex. This approach is useful when focusing on a single stock within a dataset that contains multiple tickers.</p>
+</section>
+</section>
+<section id="time-series-transformations-with-yfinance-data">
+<h2>Time Series Transformations with yFinance Data<a class="headerlink" href="#time-series-transformations-with-yfinance-data" title="Link to this heading">#</a></h2>
+<p>In this section, we apply various time series transformations to historical stock prices retrieved using <code class="docutils literal notranslate"><span class="pre">yfinance</span></code>. We demonstrate how these techniques help uncover trends, reduce noise, and prepare the data for models such as ARIMA and other forecasting approaches. We also highlight the significance of these transformations in making the time series stationary, a key requirement for many statistical models.</p>
+<section id="lag-and-difference-transformations">
+<h3>Lag and Difference Transformations<a class="headerlink" href="#lag-and-difference-transformations" title="Link to this heading">#</a></h3>
+<p>Earlier, we introduced lagging and differencing as fundamental techniques in time series analysis. Now, let’s apply these transformations specifically to Apple’s stock closing prices. Lagging helps capture dependencies on past values, while differencing is often used to remove trends and make a series stationary, which is a key assumption for many forecasting models such as ARIMA.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create lag and difference features</span>
+<span class="n">df_aapl</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;Lag_3&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">df_aapl</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;Diff_1&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Plot Close Price vs Lag Feature</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Close Price&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Lag_3&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Lag 3&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Close Price vs Lag Feature&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/ad544ff3a7e20e453ba1c35c4b0d9991b01349187316ab1bed3c73f4912402fa.png" src="../../../_images/ad544ff3a7e20e453ba1c35c4b0d9991b01349187316ab1bed3c73f4912402fa.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.shift(3)</span></code> function moves each value in the <code class="docutils literal notranslate"><span class="pre">Close</span></code> column three time steps backward, creating a lagged series. This feature can help models learn dependencies on previous values. The <code class="docutils literal notranslate"><span class="pre">.diff(1)</span></code> function computes the first-order difference, subtracting each value from the one preceding it. </p>
+</section>
+<section id="rolling-statistics-for-trend-analysis">
+<h3>Rolling Statistics for Trend Analysis<a class="headerlink" href="#rolling-statistics-for-trend-analysis" title="Link to this heading">#</a></h3>
+<p>Rolling windows allow the calculation of moving averages and standard deviations, which smooth short-term fluctuations and help identify underlying trends.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute Rolling Mean &amp; Standard Deviation</span>
+<span class="n">df_aapl</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;Rolling_Mean_50&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">df_aapl</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s1">&#39;Rolling_Std_12&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+
+<span class="c1"># Plot Moving Averages</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Close Price&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Rolling_Mean_50&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;50-day Moving Average&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Moving Average (50-day)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/ea5335c1817b0df4e9c323e34c84f8ad3b2975e158351376176ce3ae7c7ffe0b.png" src="../../../_images/ea5335c1817b0df4e9c323e34c84f8ad3b2975e158351376176ce3ae7c7ffe0b.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.rolling(window=50).mean()</span></code> function calculates a 50-day moving average, smoothing out price fluctuations and revealing long-term trends. The <code class="docutils literal notranslate"><span class="pre">.rolling(window=12).std()</span></code> computes the rolling standard deviation, which indicates volatility over a 12-day window. These rolling statistics are commonly used in technical analysis for trend detection.</p>
+</section>
+<section id="expanding-window-for-cumulative-analysis">
+<h3>Expanding Window for Cumulative Analysis<a class="headerlink" href="#expanding-window-for-cumulative-analysis" title="Link to this heading">#</a></h3>
+<p>Unlike rolling windows, which have a fixed size, expanding windows start from the first observation and progressively include all subsequent values.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Compute Expanding Mean</span>
+<span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Expanding_Mean&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">expanding</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Plot Expanding Mean</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Close Price&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_aapl</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Expanding_Mean&#39;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Expanding Mean&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Expanding Mean of Close Price&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/bd1fe3b7c0b2312fd9cb81250b4ac36a8b24bbf1926f1268c361a966a8270b58.png" src="../../../_images/bd1fe3b7c0b2312fd9cb81250b4ac36a8b24bbf1926f1268c361a966a8270b58.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">.expanding().mean()</span></code> function computes the cumulative average from the beginning of the series to each point. This transformation helps reveal the long-term trend by continuously incorporating all past values. Expanding statistics are useful for tracking historical price movement and understanding how averages evolve over time.</p>
+</section>
+<section id="resampling-data-to-monthly-frequency">
+<h3>Resampling Data to Monthly Frequency<a class="headerlink" href="#resampling-data-to-monthly-frequency" title="Link to this heading">#</a></h3>
+<p>As discussed earlier, resampling allows us to change the frequency of time series data, making it easier to analyze trends at different time intervals. Applying this concept to Apple’s stock price, we can aggregate daily prices to a monthly frequency, which helps smooth out short-term fluctuations and highlight broader trends. This approach is especially useful in financial analysis, where monthly trends can provide a clearer picture of a stock’s movement than noisy daily data.</p>
+<p>The following code resamples the closing price of Apple (AAPL) to a monthly frequency using the <code class="docutils literal notranslate"><span class="pre">.resample('M').mean()</span></code> method, which computes the average closing price for each month:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Resample to Monthly Data</span>
+<span class="n">df_monthly</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="p">[</span><span class="s1">&#39;Close&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s1">&#39;ME&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Plot Monthly Resampled Data</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_monthly</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">df_monthly</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Monthly Close Price&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Monthly Resampled Close Price&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Date&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Price (USD)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/7a0daa2cbaad537237d6a9309c84fb0918089172e2c304c1e5d08be4dcd933bf.png" src="../../../_images/7a0daa2cbaad537237d6a9309c84fb0918089172e2c304c1e5d08be4dcd933bf.png" />
+</div>
+</div>
+</section>
+<section id="visualizing-stock-data-with-mplfinance">
+<h3>Visualizing Stock Data with mplfinance<a class="headerlink" href="#visualizing-stock-data-with-mplfinance" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">mplfinance</span></code> module provides a specialized way to visualize financial time series data, including candlestick charts that are commonly used in technical analysis. Unlike <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, which requires manual formatting for financial plots, <code class="docutils literal notranslate"><span class="pre">mplfinance</span></code> simplifies the process by handling date-based indexing and stock price visualization seamlessly.</p>
+<p>We will use <code class="docutils literal notranslate"><span class="pre">mplfinance</span></code> to plot two months of Apple (AAPL) stock data from <code class="docutils literal notranslate"><span class="pre">df_aapl</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">mplfinance</span> <span class="k">as</span> <span class="nn">mpf</span>
+
+<span class="c1"># Select three months of data</span>
+<span class="n">df_subset</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">&#39;2024-01-01&#39;</span><span class="p">:</span><span class="s1">&#39;2024-03-01&#39;</span><span class="p">]</span>
+<span class="n">df_subset</span><span class="o">.</span><span class="n">ffill</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Convert DataFrame to required format (index should be datetime, columns: Open, High, Low, Close, Volume)</span>
+<span class="n">mpf</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df_subset</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">&#39;candle&#39;</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">&#39;charles&#39;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;AAPL Stock Price (Jan-Mar 2024)&#39;</span><span class="p">,</span>
+         <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;Price (USD)&#39;</span><span class="p">,</span> <span class="n">volume</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">mav</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../../_images/a1def4097c91fac75f166db0af6dbe13c396f5b7b6cc12e059efcfb1783d18c7.png" src="../../../_images/a1def4097c91fac75f166db0af6dbe13c396f5b7b6cc12e059efcfb1783d18c7.png" />
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">type='candle'</span></code> specifies a candlestick chart, which is useful for financial analysis as it shows open, high, low, and close prices.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">style='charles'</span></code> applies a clean visual style for better readability.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">title='AAPL</span> <span class="pre">Stock</span> <span class="pre">Price</span> <span class="pre">(Jan-Mar</span> <span class="pre">2024)'</span></code> sets a descriptive title for the chart.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ylabel='Price</span> <span class="pre">(USD)'</span></code> labels the y-axis with appropriate units.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">volume=True</span></code> includes a volume subplot at the bottom of the chart, indicating trading activity.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mav=(10,</span> <span class="pre">20)</span></code> overlays moving averages with 10-day and 20-day windows, helping identify trends.</p></li>
+</ul>
+</section>
+<section id="chart-types-and-styles-in-mplfinance">
+<h3>Chart Types and Styles in mplfinance<a class="headerlink" href="#chart-types-and-styles-in-mplfinance" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">mplfinance</span></code> module offers various chart types and styles that allow for customized visualization of financial data. Below is a table outlining some of the commonly used chart types and styles:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Chart Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'candle'</span></code></p></td>
+<td><p>A candlestick chart displaying Open, High, Low, and Close (OHLC) values, commonly used in stock market analysis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'ohlc'</span></code></p></td>
+<td><p>An OHLC bar chart, similar to candlestick charts but using bars instead of filled candlesticks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'line'</span></code></p></td>
+<td><p>A simple line chart showing the closing price over time.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'renko'</span></code></p></td>
+<td><p>A Renko chart that focuses on price movement rather than time intervals, useful for identifying trends.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'pnf'</span></code></p></td>
+<td><p>Point and Figure (PnF) charts, which help filter out insignificant price movements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Similarly, <code class="docutils literal notranslate"><span class="pre">mplfinance</span></code> provides different styles to enhance the appearance of financial charts:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Style</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'classic'</span></code></p></td>
+<td><p>Default matplotlib styling with basic colors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'charles'</span></code></p></td>
+<td><p>A clean and minimalistic style.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'yahoo'</span></code></p></td>
+<td><p>Mimics Yahoo Finance chart colors and aesthetics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">'blueskies'</span></code></p></td>
+<td><p>A visually appealing light blue theme.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">'nightclouds'</span></code></p></td>
+<td><p>A dark mode theme suitable for low-light viewing.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="merging-external-data-adding-bank-of-england-inflation-data">
+<h3>Merging External Data: Adding Bank of England Inflation Data<a class="headerlink" href="#merging-external-data-adding-bank-of-england-inflation-data" title="Link to this heading">#</a></h3>
+<p>In financial analysis, it is often useful to merge external economic indicators such as inflation rates with stock market data. Suppose we have monthly interest data from the Bank of England (BoE) stored in a CSV file. We can load this data, ensure that the date format is correctly interpreted, and merge it with our Apple stock dataset (<code class="docutils literal notranslate"><span class="pre">df_aapl</span></code>).</p>
+<section id="step-1-loading-and-inspecting-the-data">
+<h4>Step 1: Loading and Inspecting the Data<a class="headerlink" href="#step-1-loading-and-inspecting-the-data" title="Link to this heading">#</a></h4>
+<p>First, we load the inflation data using pandas and inspect its structure:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load Bank of England inflation data</span>
+<span class="n">boe_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;boe_interest.csv&quot;</span><span class="p">)</span>
+
+<span class="c1"># Check dataset structure</span>
+<span class="n">boe_df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">boe_df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">FileNotFoundError</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1"># Load Bank of England inflation data</span>
+<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">boe_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;boe_interest.csv&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="c1"># Check dataset structure</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="n">boe_df</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+
+<span class="nn">File ~\AppData\Local\anaconda3\envs\lubs\lib\site-packages\pandas\io\parsers\readers.py:1026,</span> in <span class="ni">read_csv</span><span class="nt">(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, verbose, skip_blank_lines, parse_dates, infer_datetime_format, keep_date_col, date_parser, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, delim_whitespace, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1013</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1014</span>     <span class="n">dialect</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1015</span>     <span class="n">delimiter</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1022</span>     <span class="n">dtype_backend</span><span class="o">=</span><span class="n">dtype_backend</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1023</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1024</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1026</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
+
+<span class="nn">File ~\AppData\Local\anaconda3\envs\lubs\lib\site-packages\pandas\io\parsers\readers.py:620,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
+<span class="g g-Whitespace">    </span><span class="mi">617</span> <span class="n">_validate_names</span><span class="p">(</span><span class="n">kwds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;names&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">619</span> <span class="c1"># Create the parser.</span>
+<span class="ne">--&gt; </span><span class="mi">620</span> <span class="n">parser</span> <span class="o">=</span> <span class="n">TextFileReader</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">622</span> <span class="k">if</span> <span class="n">chunksize</span> <span class="ow">or</span> <span class="n">iterator</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">623</span>     <span class="k">return</span> <span class="n">parser</span>
+
+<span class="nn">File ~\AppData\Local\anaconda3\envs\lubs\lib\site-packages\pandas\io\parsers\readers.py:1620,</span> in <span class="ni">TextFileReader.__init__</span><span class="nt">(self, f, engine, **kwds)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1617</span>     <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;has_index_names&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwds</span><span class="p">[</span><span class="s2">&quot;has_index_names&quot;</span><span class="p">]</span>
+<span class="g g-Whitespace">   </span><span class="mi">1619</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="p">:</span> <span class="n">IOHandles</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="ne">-&gt; </span><span class="mi">1620</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_engine</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="p">)</span>
+
+<span class="nn">File ~\AppData\Local\anaconda3\envs\lubs\lib\site-packages\pandas\io\parsers\readers.py:1880,</span> in <span class="ni">TextFileReader._make_engine</span><span class="nt">(self, f, engine)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1878</span>     <span class="k">if</span> <span class="s2">&quot;b&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mode</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1879</span>         <span class="n">mode</span> <span class="o">+=</span> <span class="s2">&quot;b&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1880</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="o">=</span> <span class="n">get_handle</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1881</span>     <span class="n">f</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1882</span>     <span class="n">mode</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1883</span>     <span class="n">encoding</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1884</span>     <span class="n">compression</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;compression&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1885</span>     <span class="n">memory_map</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;memory_map&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1886</span>     <span class="n">is_text</span><span class="o">=</span><span class="n">is_text</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1887</span>     <span class="n">errors</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding_errors&quot;</span><span class="p">,</span> <span class="s2">&quot;strict&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1888</span>     <span class="n">storage_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;storage_options&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1889</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1890</span> <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="g g-Whitespace">   </span><span class="mi">1891</span> <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="o">.</span><span class="n">handle</span>
+
+<span class="nn">File ~\AppData\Local\anaconda3\envs\lubs\lib\site-packages\pandas\io\common.py:873,</span> in <span class="ni">get_handle</span><span class="nt">(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)</span>
+<span class="g g-Whitespace">    </span><span class="mi">868</span> <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">869</span>     <span class="c1"># Check whether the filename is to be opened in binary mode.</span>
+<span class="g g-Whitespace">    </span><span class="mi">870</span>     <span class="c1"># Binary mode does not support &#39;encoding&#39; and &#39;newline&#39;.</span>
+<span class="g g-Whitespace">    </span><span class="mi">871</span>     <span class="k">if</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">encoding</span> <span class="ow">and</span> <span class="s2">&quot;b&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">mode</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">872</span>         <span class="c1"># Encoding</span>
+<span class="ne">--&gt; </span><span class="mi">873</span>         <span class="n">handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">874</span>             <span class="n">handle</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">875</span>             <span class="n">ioargs</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">876</span>             <span class="n">encoding</span><span class="o">=</span><span class="n">ioargs</span><span class="o">.</span><span class="n">encoding</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">877</span>             <span class="n">errors</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">878</span>             <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">879</span>         <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">880</span>     <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">881</span>         <span class="c1"># Binary mode</span>
+<span class="g g-Whitespace">    </span><span class="mi">882</span>         <span class="n">handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span>
+
+<span class="ne">FileNotFoundError</span>: [Errno 2] No such file or directory: &#39;boe_interest.csv&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p>This reveals that the <code class="docutils literal notranslate"><span class="pre">Date</span> <span class="pre">Changed</span></code> column is detected as an object (string) rather than a datetime format. </p>
+</section>
+<section id="step-2-formatting-the-date-column">
+<h4>Step 2: Formatting the Date Column<a class="headerlink" href="#step-2-formatting-the-date-column" title="Link to this heading">#</a></h4>
+<p>We use <code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code> with the appropriate format string (<code class="docutils literal notranslate"><span class="pre">%d</span> <span class="pre">%b</span> <span class="pre">%y</span></code>) to ensure correct parsing:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert the date column to datetime format</span>
+<span class="n">boe_df</span><span class="p">[</span><span class="s2">&quot;Date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">boe_df</span><span class="p">[</span><span class="s2">&quot;Date Changed&quot;</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%d</span><span class="s2"> %b %y&quot;</span><span class="p">)</span>
+<span class="n">boe_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;Date&#39;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, the <code class="docutils literal notranslate"><span class="pre">Date</span></code> column is correctly stored as a datetime object, allowing for time-based operations.</p>
+</section>
+<section id="step-3-selecting-relevant-columns">
+<h4>Step 3: Selecting Relevant Columns<a class="headerlink" href="#step-3-selecting-relevant-columns" title="Link to this heading">#</a></h4>
+<p>We now extract only the necessary columns for merging:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">boe_df</span> <span class="o">=</span> <span class="n">boe_df</span><span class="p">[</span><span class="s2">&quot;Rate&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-aligning-inflation-data-to-a-daily-frequency">
+<h4>Step 4: Aligning Inflation Data to a Daily Frequency<a class="headerlink" href="#step-4-aligning-inflation-data-to-a-daily-frequency" title="Link to this heading">#</a></h4>
+<p>Since the inflation data is reported on a monthly basis, it lacks values for most of the daily stock market dates. To ensure compatibility with the stock dataset, we need to align the inflation data to a daily frequency while carrying forward the last available value.</p>
+<p>To do this, we first use the <code class="docutils literal notranslate"><span class="pre">.asfreq('D')</span></code> method to explicitly set a daily frequency. This creates new rows for all missing days, with <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values where inflation data does not exist. We then apply <code class="docutils literal notranslate"><span class="pre">.ffill()</span></code> (forward-fill) to propagate the last known inflation rate to these newly created rows.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Set inflation data to daily frequency and forward-fill missing values</span>
+<span class="n">boe_df</span> <span class="o">=</span> <span class="n">boe_df</span><span class="o">.</span><span class="n">asfreq</span><span class="p">(</span><span class="s1">&#39;D&#39;</span><span class="p">)</span>
+<span class="n">boe_df</span><span class="o">.</span><span class="n">ffill</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.asfreq('D')</span></code>: Ensures that every single day is represented in the dataset, even if no new inflation data was reported on that day.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.ffill()</span></code>: Copies the most recent available inflation value forward, filling in missing values until the next reported data point.</p></li>
+</ul>
+<p>By forward-filling, we maintain consistency with stock market data while preserving the most recently available economic indicator. This ensures that each trading day has a valid inflation rate, allowing for seamless integration with daily financial data.</p>
+</section>
+<section id="step-5-merging-inflation-data-with-stock-data">
+<h4>Step 5: Merging Inflation Data with Stock Data<a class="headerlink" href="#step-5-merging-inflation-data-with-stock-data" title="Link to this heading">#</a></h4>
+<p>Now that the inflation data has been formatted correctly and aligned to a daily frequency, we can merge it with the Apple stock dataset (<code class="docutils literal notranslate"><span class="pre">df_aapl</span></code>). The merging process ensures that for each trading day in the stock dataset, the corresponding inflation rate is available.</p>
+<p>We perform the merge using the <code class="docutils literal notranslate"><span class="pre">merge()</span></code> function, aligning the inflation data with the stock data based on the <code class="docutils literal notranslate"><span class="pre">Date</span></code> index:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Merge inflation data into the stock dataset</span>
+<span class="n">df_aapl</span> <span class="o">=</span> <span class="n">df_aapl</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">boe_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;Date&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_aapl</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>                 Close        High         Low        Open      Volume  \
+Date                                                                     
+2024-01-02  184.532089  187.315382  182.792533  186.033072  82488700.0   
+2024-01-03  183.150391  184.770668  182.335277  183.120571  58414500.0   
+2024-01-04  180.824356  181.997307  179.800504  181.062914  71983600.0   
+2024-01-05  180.098709  181.669281  179.094742  180.903888  62303300.0   
+2024-01-06  180.098709  181.669281  179.094742  180.903888  62303300.0   
+...                ...         ...         ...         ...         ...   
+2024-12-27  255.309296  258.415896  252.782075  257.546826  42355300.0   
+2024-12-28  255.309296  258.415896  252.782075  257.546826  42355300.0   
+2024-12-29  255.309296  258.415896  252.782075  257.546826  42355300.0   
+2024-12-30  251.923019  253.221595  250.474615  251.952985  35557500.0   
+2024-12-31  250.144974  253.001833  249.156056  252.162760  39480700.0   
+
+                 Lag_3    Diff_1  Rolling_Mean_50  Rolling_Std_12  \
+Date                                                                
+2024-01-02         NaN       NaN              NaN             NaN   
+2024-01-03         NaN -1.381699              NaN             NaN   
+2024-01-04         NaN -2.326035              NaN             NaN   
+2024-01-05  184.532089 -0.725647              NaN             NaN   
+2024-01-06  183.150391  0.000000              NaN             NaN   
+...                ...       ...              ...             ...   
+2024-12-27  257.916443 -3.426208       239.599964        3.381985   
+2024-12-28  257.916443  0.000000       240.171935        3.230041   
+2024-12-29  258.735504  0.000000       240.743907        3.213729   
+2024-12-30  255.309296 -3.386276       241.248152        2.569961   
+2024-12-31  255.309296 -1.778046       241.771377        2.452429   
+
+            Expanding_Mean  Rate  
+Date                              
+2024-01-02      184.532089  5.25  
+2024-01-03      183.841240  5.25  
+2024-01-04      182.835612  5.25  
+2024-01-05      182.151386  5.25  
+2024-01-06      181.740851  5.25  
+...                    ...   ...  
+2024-12-27      206.143558  4.75  
+2024-12-28      206.279375  4.75  
+2024-12-29      206.414443  4.75  
+2024-12-30      206.539467  4.75  
+2024-12-31      206.658934  4.75  
+
+[365 rows x 11 columns]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notice the inclusion of the Rate column.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">on=&quot;Date&quot;</span></code>: Specifies that merging should occur based on the <code class="docutils literal notranslate"><span class="pre">Date</span></code> column.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">how=&quot;left&quot;</span></code>: Ensures that all Apple stock data is retained, even if no corresponding inflation data exists for some dates.</p></li>
+</ul>
+<p>Since Apple stock data is recorded daily and inflation data is monthly (but forward-filled to daily), this merge ensures that every trading day in the stock dataset includes the most recent inflation value. If an inflation rate was not available for a specific date before forward-filling, it would appear as <code class="docutils literal notranslate"><span class="pre">NaN</span></code> in the merged dataset, indicating missing data.</p>
+</section>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./_build - Copy (2)\jupyter_execute\ch2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-datetime-objects">Working with DateTime Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-strings-to-datetime-format">Converting Strings to Datetime Format</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-a-datetime-index">Setting a Datetime Index</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-time-series-data">Resampling Time Series Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-lag-features">Creating Lag Features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculating-rolling-statistics">Calculating Rolling Statistics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fetching-financial-data-with-yfinance">Fetching Financial Data with yFinance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-asfreq-for-setting-a-regular-time-series-frequency">Using <code class="docutils literal notranslate"><span class="pre">asfreq()</span></code> for Setting a Regular Time Series Frequency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-missing-data-forward-filling-and-interpolation">Handling Missing Data: Forward-Filling and Interpolation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-multiindex-and-dropping-a-level">Working with MultiIndex and Dropping a Level</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-series-transformations-with-yfinance-data">Time Series Transformations with yFinance Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lag-and-difference-transformations">Lag and Difference Transformations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rolling-statistics-for-trend-analysis">Rolling Statistics for Trend Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#expanding-window-for-cumulative-analysis">Expanding Window for Cumulative Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-data-to-monthly-frequency">Resampling Data to Monthly Frequency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-stock-data-with-mplfinance">Visualizing Stock Data with mplfinance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chart-types-and-styles-in-mplfinance">Chart Types and Styles in mplfinance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#merging-external-data-adding-bank-of-england-inflation-data">Merging External Data: Adding Bank of England Inflation Data</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-loading-and-inspecting-the-data">Step 1: Loading and Inspecting the Data</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-formatting-the-date-column">Step 2: Formatting the Date Column</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-selecting-relevant-columns">Step 3: Selecting Relevant Columns</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-aligning-inflation-data-to-a-daily-frequency">Step 4: Aligning Inflation Data to a Daily Frequency</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-merging-inflation-data-with-stock-data">Step 5: Merging Inflation Data with Stock Data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Object-Oriented Programming &#8212; Python Programming for Finance</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/oop';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Exception Handling" href="exceptions.html" />
+    <link rel="prev" title="Functions" href="functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../welcome.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Python Programming for Finance - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Python Programming for Finance - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../welcome.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Chapter 1: Foundations of Python Programming</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="intro_programming.html">Introduction to Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basics.html">Python Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="strings.html">Introduction to Strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_structure.html">Introduction to Collections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="control_structures.html">Control Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="conditionals.html">Conditionals and If Statements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="loops.html">Loop Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="list_comp.html">List Comprehension</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="functions.html">Functions</a></li>
+
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Object-Oriented Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions.html">Exception Handling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/pandas.html">Introduction to Pandas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/numpy_brief.html">Introduction to NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/visualisation.html">Introduction to Plotting with Matplotlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/pandas_ts.html">Essentials of Pandas for Time Series Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/arima.html">Introduction to ARIMA</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/ml.html">Introduction to Machine Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ols.html">Introduction to Linear Regression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/logit.html">Introduction to Logistic Regression</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ann.html">Artificial Neural Networks</a></li>
+
+
+
+
+<li class="toctree-l2"><a class="reference internal" href="../ch2/ann2.html">Comparing Multiple Classification Algorithms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/hyper.html">Hyperparameter Tuning for Classification Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../ch2/text.html">Text Analytics</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fch1/oop.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/ch1/oop.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Object-Oriented Programming</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes-and-objects">Classes and Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-a-class-in-python">Defining a Class in Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instantiating-objects">Instantiating Objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods">Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">Inheritance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#method-overriding">Method Overriding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-in-classes-in-python">Built-in Classes in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-classes-and-methods-in-python">Inspecting Classes and Methods in Python</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="object-oriented-programming">
+<h1>Object-Oriented Programming<a class="headerlink" href="#object-oriented-programming" title="Link to this heading">#</a></h1>
+<p>Object-Oriented Programming (OOP) is a programming paradigm that organises code into reusable structures called “objects.” These objects bundle together data (<em>attributes</em>) and behaviours (<em>methods</em>) in a way that reflects real-world entities. OOP is widely used in software development, including in many useful Python libraries such as <code class="docutils literal notranslate"><span class="pre">scikit-learn</span></code>, which we will later use for introductory machine learning. Understanding OOP will help you better grasp how these libraries work and how to use them effectively.</p>
+<p>OOP offers several advantages:</p>
+<ul class="simple">
+<li><p><strong>Modularity</strong>: Code is organised into logical units, making it easier to manage.</p></li>
+<li><p><strong>Reusability</strong>: Objects and classes can be reused, reducing redundancy.</p></li>
+<li><p><strong>Scalability</strong>: Large applications can be structured in a way that makes them maintainable.</p></li>
+<li><p><strong>Encapsulation</strong>: Data and methods are bundled together, improving security and reducing dependencies between different parts of a program.</p></li>
+</ul>
+<section id="classes-and-objects">
+<h2>Classes and Objects<a class="headerlink" href="#classes-and-objects" title="Link to this heading">#</a></h2>
+<p>A <em>class</em> is a blueprint for creating objects. It defines a set of attributes (variables) and methods (functions) that an object will have. Think of a class as a template for a bank account – every account follows the same structure but holds different data, such as the account holder’s name and balance.</p>
+<p>An <em>object</em> is an instance of a class, meaning it is a specific realisation of the template. For example, a <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> class defines what every bank account should have (attributes like balance, and methods like deposit and withdraw), but each object represents an individual account, such as Alice’s savings account with a balance of £1000.</p>
+<section id="defining-a-class-in-python">
+<h3>Defining a Class in Python<a class="headerlink" href="#defining-a-class-in-python" title="Link to this heading">#</a></h3>
+<p>In Python, we define a class using the <code class="docutils literal notranslate"><span class="pre">class</span></code> keyword, followed by the class name. A class typically contains attributes and methods.</p>
+<ul class="simple">
+<li><p><strong>Attributes</strong>: Data stored within an object (e.g., account balance).</p></li>
+<li><p><strong>Methods</strong>: Functions defined within a class that operate on attributes (e.g., deposit money).</p></li>
+</ul>
+<p>Below is an example of a class named <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> that represents a bank account. This class has two attributes: <code class="docutils literal notranslate"><span class="pre">account_holder</span></code>, which stores the name of the account owner, and <code class="docutils literal notranslate"><span class="pre">balance</span></code>, which tracks the account’s funds. It also includes methods such as <code class="docutils literal notranslate"><span class="pre">deposit()</span></code> for adding money to the balance and <code class="docutils literal notranslate"><span class="pre">withdraw()</span></code> for deducting funds while ensuring sufficient balance.</p>
+<p>Example Python Code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Defining a simple BankAccount class</span>
+<span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_holder</span> <span class="o">=</span> <span class="n">account_holder</span>  <span class="c1"># Attribute</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>  <span class="c1"># Attribute</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>  <span class="c1"># Method to update balance</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Deposited </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">. New balance: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-=</span> <span class="n">amount</span>  <span class="c1"># Accessing instance attribute using self</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Withdrew </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">. New balance: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Insufficient funds&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> class from the previous example consists of several key components that define its structure and behaviour:</p>
+<ul class="simple">
+<li><p><strong>Attributes (instance variables)</strong>: These are variables that store data specific to an instance of a class. In <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>, <code class="docutils literal notranslate"><span class="pre">account_holder</span></code> and <code class="docutils literal notranslate"><span class="pre">balance</span></code> are attributes that hold information about the account owner and the available funds, respectively.</p></li>
+<li><p><strong>Methods (functions inside a class)</strong>: These are functions that define the behaviour of the class and operate on the object’s attributes. In <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>, <code class="docutils literal notranslate"><span class="pre">deposit()</span></code> and <code class="docutils literal notranslate"><span class="pre">withdraw()</span></code> are methods that allow interaction with the account balance.</p></li>
+<li><p><strong>The Constructor</strong>: This special method, which is called <code class="docutils literal notranslate"><span class="pre">__init__</span></code> is automatically called when an object is created. It initialises the attributes of an instance. In <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>, it sets <code class="docutils literal notranslate"><span class="pre">account_holder</span></code> and <code class="docutils literal notranslate"><span class="pre">balance</span></code> when a new account is created.</p></li>
+<li><p><strong>The <code class="docutils literal notranslate"><span class="pre">self</span></code> Keyword</strong>: Represents the instance of the class and allows access to its attributes and methods. For example, in <code class="docutils literal notranslate"><span class="pre">deposit()</span></code>, <code class="docutils literal notranslate"><span class="pre">self.balance</span></code> refers to the balance of the specific instance calling the method. When calling <code class="docutils literal notranslate"><span class="pre">deposit(500)</span></code>, Python implicitly passes <code class="docutils literal notranslate"><span class="pre">self</span></code>, so we only need to provide the <code class="docutils literal notranslate"><span class="pre">amount</span></code> parameter.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Python, special methods (also called <em>dunder</em> methods, short for <em>double underscore</em> methods) are prefixed and suffixed with double underscores (<code class="docutils literal notranslate"><span class="pre">__</span></code>). These methods define how objects of a class behave in certain situations and allow customization of built-in operations and seamless integration with Python’s built-in functions and operations. For example, the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method that we saw in an earlier example is a constructor that runs automatically when an object is created.</p>
+<p>Other common special methods include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__str__()</span></code>: Defines how an object is represented as a string (used by print()).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__repr__()</span></code>: Provides an official string representation of the object.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__len__()</span></code>: Allows the use of len(obj) on a class instance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__call__()</span></code>: Makes an object behave like a function.</p></li>
+</ul>
+</div>
+</section>
+<section id="instantiating-objects">
+<h3>Instantiating Objects<a class="headerlink" href="#instantiating-objects" title="Link to this heading">#</a></h3>
+<p>Once a class is defined, we create objects (instances) of that class using the class name followed by parentheses. This process is called <em>instantiation</em>. The syntax for instantiation is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">object_name</span> <span class="o">=</span> <span class="n">ClassName</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">ClassName</span></code> is the name of the class, and <code class="docutils literal notranslate"><span class="pre">arguments</span></code> are any values required by the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method (constructor). Instantiation initializes an object with attributes and makes its methods available for use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">alice_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="n">bob_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">alice_account</span><span class="o">.</span><span class="n">account_holder</span><span class="p">)</span>  <span class="c1"># Output: Alice</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bob_account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>  <span class="c1"># Output: 500</span>
+</pre></div>
+</div>
+<p>Each object has its own data, even though they are instances of the same class.</p>
+</section>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading">#</a></h2>
+<p>Methods are functions defined inside a class that operate on the object’s attributes. Methods work on an instance of a class by using a special parameter called <code class="docutils literal notranslate"><span class="pre">self</span></code>. The <code class="docutils literal notranslate"><span class="pre">self</span></code> parameter acts as a reference to the instance of the class itself, allowing access to its attributes and other methods. When defining a method inside a class, <code class="docutils literal notranslate"><span class="pre">self</span></code> must be the first parameter, but it is not explicitly passed when calling the method because Python automatically provides it, as we will see in an example later.</p>
+<p>Here, <code class="docutils literal notranslate"><span class="pre">self.balance</span></code> ensures that each object maintains its own balance, independent of other instances. When calling <code class="docutils literal notranslate"><span class="pre">account.deposit(500)</span></code>, we only pass the <code class="docutils literal notranslate"><span class="pre">amount</span></code>, and Python implicitly provides <code class="docutils literal notranslate"><span class="pre">self</span></code> as the instance <code class="docutils literal notranslate"><span class="pre">account</span></code>.</p>
+<p>Here are some examples of calling methods on objects:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating an instance of BankAccount</span>
+<span class="n">alice_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+
+<span class="c1"># Calling the deposit method</span>
+<span class="n">alice_account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>  <span class="c1"># Deposited 500. New balance: 1500</span>
+
+<span class="c1"># Calling the withdraw method</span>
+<span class="n">alice_account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>  <span class="c1"># Withdrew 300. New balance: 1200</span>
+<span class="n">alice_account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span>  <span class="c1"># Insufficient funds</span>
+</pre></div>
+</div>
+</section>
+<section id="inheritance">
+<h2>Inheritance<a class="headerlink" href="#inheritance" title="Link to this heading">#</a></h2>
+<p>Inheritance allows a new class (child) to acquire the properties and behaviours of an existing class (parent). Instead of creating a new class from scratch and duplicating functionality, inheritance allows us to extend and modify the behaviour of an existing class while reusing its core structure. This approach helps in reducing redundancy, improving maintainability, and promoting code reusability.</p>
+<p>For instance, consider the <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> class we introduced earlier. If we want to create a <code class="docutils literal notranslate"><span class="pre">SavingsAccount</span></code> with an interest rate feature, rather than rewriting all the functionalities of <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>, we can simply inherit from it and extend its capabilities. This way, we retain the essential features of a bank account while adding new ones specific to savings accounts.</p>
+<p>Example: A <code class="docutils literal notranslate"><span class="pre">SavingsAccount</span></code> class inheriting from <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">SavingsAccount</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">interest_rate</span><span class="o">=</span><span class="mf">0.02</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">account_holder</span><span class="p">,</span> <span class="n">balance</span><span class="p">)</span>  <span class="c1"># Inherit from BankAccount</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span> <span class="o">=</span> <span class="n">interest_rate</span>  <span class="c1"># New attribute</span>
+
+    <span class="k">def</span> <span class="nf">apply_interest</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">interest</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">interest</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Interest applied: </span><span class="si">{</span><span class="n">interest</span><span class="si">}</span><span class="s2">. New balance: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">super()</span></code> calls the parent class’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method. This is necessary because whenever a child class is created, an instance of the parent class is also created and maintained in the background. By using <code class="docutils literal notranslate"><span class="pre">super()</span></code>, the child class ensures that the parent’s initialization logic runs, setting up any attributes or methods inherited from the parent. This allows the child class to extend functionality without redefining shared behaviour, promoting code reuse and reducing redundancy.</p></li>
+<li><p>The child class extends functionality by adding new attributes (<code class="docutils literal notranslate"><span class="pre">interest_rate</span></code>) and methods (<code class="docutils literal notranslate"><span class="pre">apply_interest</span></code>).</p></li>
+</ul>
+</section>
+<section id="method-overriding">
+<h2>Method Overriding<a class="headerlink" href="#method-overriding" title="Link to this heading">#</a></h2>
+<p>A child class can <em>override</em> a method from its parent class to change its behaviour. This means that while the child class inherits the method from the parent, it provides a new <em>implementation</em> that modifies or extends the original functionality. For example, in the <code class="docutils literal notranslate"><span class="pre">PremiumAccount</span></code> class below, the <code class="docutils literal notranslate"><span class="pre">withdraw</span></code> method is overridden to allow an overdraft limit. Instead of simply checking if the withdrawal amount is less than or equal to the balance (as in <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>), the overridden method now also considers an additional <code class="docutils literal notranslate"><span class="pre">overdraft_limit</span></code> before allowing a withdrawal.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">PremiumAccount</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">):</span>
+    <span class="n">overdraft_limit</span> <span class="o">=</span> <span class="mi">500</span>  <span class="c1"># Class attribute shared by all instances</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+</span> <span class="n">PremiumAccount</span><span class="o">.</span><span class="n">overdraft_limit</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-=</span> <span class="n">amount</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Withdrew </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">. New balance: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Withdrawal exceeds overdraft limit&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Note that classes can also have class attributes, which are shared across all instances of the class. These are useful for storing values that are common across all objects of that class rather than being unique to each instance. In the previous example, by defining <code class="docutils literal notranslate"><span class="pre">overdraft_limit</span></code> at the class level, all instances of <code class="docutils literal notranslate"><span class="pre">PremiumAccount</span></code> share the same overdraft policy. This avoids unnecessary duplication and ensures consistency across all accounts of this type. If needed, this value can be modified at the class level to apply to all instances.</p>
+<p>Class-level variables can be modified directly on the class itself, which affects all instances, or they can be overridden on a per-instance basis.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Modifying at the class level</span>
+<span class="n">PremiumAccount</span><span class="o">.</span><span class="n">overdraft_limit</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># This change applies to all instances</span>
+
+<span class="c1"># Creating instances</span>
+<span class="n">account1</span> <span class="o">=</span> <span class="n">PremiumAccount</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">account2</span> <span class="o">=</span> <span class="n">PremiumAccount</span><span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="mi">1500</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">account1</span><span class="o">.</span><span class="n">overdraft_limit</span><span class="p">)</span>  <span class="c1"># Output: 1000</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account2</span><span class="o">.</span><span class="n">overdraft_limit</span><span class="p">)</span>  <span class="c1"># Output: 1000</span>
+
+<span class="c1"># Modifying at the instance level</span>
+<span class="n">account1</span><span class="o">.</span><span class="n">overdraft_limit</span> <span class="o">=</span> <span class="mi">750</span>  <span class="c1"># This change applies only to account1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">account1</span><span class="o">.</span><span class="n">overdraft_limit</span><span class="p">)</span>  <span class="c1"># Output: 750</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account2</span><span class="o">.</span><span class="n">overdraft_limit</span><span class="p">)</span>  <span class="c1"># Output: 1000</span>
+</pre></div>
+</div>
+<p>Here, modifying <code class="docutils literal notranslate"><span class="pre">PremiumAccount.overdraft_limit</span></code> changes the value for all instances. However, when <code class="docutils literal notranslate"><span class="pre">account1.overdraft_limit</span></code> is modified directly, it only affects that specific instance, demonstrating how class attributes can be adjusted globally or overridden individually.</p>
+</section>
+<section id="built-in-classes-in-python">
+<h2>Built-in Classes in Python<a class="headerlink" href="#built-in-classes-in-python" title="Link to this heading">#</a></h2>
+<p>Before introducing OOP, we have already used lists, tuples, dictionaries, and strings extensively. These are actually objects of built-in Python classes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">([]))</span>  <span class="c1"># &lt;class &#39;list&#39;&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(()))</span>  <span class="c1"># &lt;class &#39;tuple&#39;&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">({}))</span>  <span class="c1"># &lt;class &#39;dict&#39;&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">))</span>  <span class="c1"># &lt;class &#39;str&#39;&gt;</span>
+</pre></div>
+</div>
+<p>Each of these data structures is an instance of a built-in class and comes with numerous methods.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a list object using the list constructor</span>
+<span class="n">my_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>  <span class="c1"># Equivalent to my_list = [1, 2, 3]</span>
+
+<span class="c1"># Calling the append() method on the my_list object</span>
+<span class="n">my_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>  <span class="c1"># Adds an element to the list</span>
+
+<span class="c1"># Printing the updated list</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">my_list</span><span class="p">)</span>  <span class="c1"># Output: [1, 2, 3, 4]</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">my_list</span></code> is an instance of the built-in <code class="docutils literal notranslate"><span class="pre">list</span></code> class. When calling <code class="docutils literal notranslate"><span class="pre">append(4)</span></code>, Python automatically passes <code class="docutils literal notranslate"><span class="pre">self</span></code>, the instance <code class="docutils literal notranslate"><span class="pre">my_list</span></code>, allowing it to modify its internal state. This follows the object-oriented paradigm where objects encapsulate both data (the list elements) and behavior (methods like <code class="docutils literal notranslate"><span class="pre">append</span></code>).</p>
+</section>
+<section id="inspecting-classes-and-methods-in-python">
+<h2>Inspecting Classes and Methods in Python<a class="headerlink" href="#inspecting-classes-and-methods-in-python" title="Link to this heading">#</a></h2>
+<p>In the earlier section on functions, we introduced docstrings as a way to describe what a function does. The same principle applies to classes and methods. Adding docstrings helps clarify the purpose of a class or method, making it easier for others (or yourself) to understand when revisiting the code later.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A class representing a bank account with deposit and withdrawal functionality.&quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize a new bank account with an account holder and an initial balance.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_holder</span> <span class="o">=</span> <span class="n">account_holder</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Add the specified amount to the balance.&quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Deposited </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">. New balance: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Deduct the specified amount from the balance if funds are sufficient.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-=</span> <span class="n">amount</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Withdrew </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2">. New balance: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Insufficient funds&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Docstrings make it easy to retrieve documentation using Python’s <code class="docutils literal notranslate"><span class="pre">help()</span></code> function:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">help</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">))</span>  <span class="c1"># Displays the class docstring</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">help</span><span class="p">(</span><span class="n">BankAccount</span><span class="o">.</span><span class="n">deposit</span><span class="p">))</span>  <span class="c1"># Displays the docstring for the deposit method</span>
+</pre></div>
+</div>
+<p>Python also provides several built-in functions to inspect classes and objects. </p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">dir()</span></code></strong>: Lists all attributes and methods of an object or class.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">help()</span></code></strong>: Displays documentation for an object.</p></li>
+</ul>
+<p>In Jupyter notebooks and the Python interactive terminal, <code class="docutils literal notranslate"><span class="pre">help()</span></code> allows users to quickly retrieve class or method documentation, while <code class="docutils literal notranslate"><span class="pre">dir()</span></code> can be used to explore available attributes and methods dynamically. This makes debugging and learning new libraries more efficient.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">))</span>  <span class="c1"># Shows all available attributes and methods for the class</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">help</span><span class="p">(</span><span class="n">BankAccount</span><span class="o">.</span><span class="n">deposit</span><span class="p">))</span>  <span class="c1"># Shows documentation for the deposit method</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Functions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="exceptions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Exception Handling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes-and-objects">Classes and Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-a-class-in-python">Defining a Class in Python</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#instantiating-objects">Instantiating Objects</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#methods">Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">Inheritance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#method-overriding">Method Overriding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#built-in-classes-in-python">Built-in Classes in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-classes-and-methods-in-python">Inspecting Classes and Methods in Python</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nabi Omidvar
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
